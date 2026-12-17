@@ -133,6 +133,48 @@ catch up|a recupera, a ajunge din urmă|I missed a week of classes, so I need to
 end up|a ajunge (până la urmă) să|We got lost and ended up in a different town.|Ne-am rătăcit și am ajuns până la urmă în alt oraș.|ended up|end up + -ing: I ended up paying for everyone.
 put off|a amâna|Don't put off going to the dentist.|Nu amâna mersul la dentist.|put off|put off + -ing.
 `, 'B1'),
+...PV(`
+come across as|a părea, a da impresia că e|He comes across as arrogant, but he's actually very shy.|Pare arogant, dar de fapt e foarte timid.|comes across as|Diferit de come across (a da peste).
+bring about|a provoca, a aduce (o schimbare)|The internet has brought about huge changes in society.|Internetul a adus schimbări uriașe în societate.|brought about
+fall through|a eșua, a pica (un plan)|Our plans to buy the house fell through.|Planurile noastre de a cumpăra casa au picat.|fell through
+get across|a transmite (o idee)|She found it hard to get her message across.|I-a fost greu să-și transmită mesajul.|get her message across|Separabil: get your point across.
+get round to|a ajunge (în sfârșit) să faci ceva|I finally got round to fixing the bike.|Am apucat în sfârșit să repar bicicleta.|got round to|În SUA: get around to.
+go along with|a fi de acord cu, a accepta|I went along with the plan, although I had doubts.|Am acceptat planul, deși aveam îndoieli.|went along with
+hold back|a(-și) reține, a ascunde (emoții)|She couldn't hold back her tears.|Nu și-a putut reține lacrimile.|hold back
+lay off|a disponibiliza (angajați)|The factory laid off two hundred workers.|Fabrica a disponibilizat două sute de muncitori.|laid off
+live up to|a fi la înălțimea (așteptărilor)|The film didn't live up to my expectations.|Filmul n-a fost la înălțimea așteptărilor mele.|live up to
+make out|a desluși, a distinge|I could just make out a figure in the fog.|Abia am putut desluși o siluetă în ceață.|make out|Și: I can't make out what he's saying.
+own up|a recunoaște (o vină)|Nobody owned up to breaking the window.|Nimeni n-a recunoscut că a spart geamul.|owned up|own up TO + -ing.
+pull off|a reuși (ceva dificil)|It was a risky plan, but they pulled it off.|A fost un plan riscant, dar au reușit.|pulled it off
+put forward|a propune (o idee, un plan)|She put forward an interesting proposal.|A propus o idee interesantă.|put forward
+run into|a da peste (cineva); a întâmpina (probleme)|I ran into an old friend at the airport.|Am dat peste un vechi prieten la aeroport.|ran into|Și: We ran into problems with the software.
+set back|a întârzia, a da înapoi (un proiect)|The bad weather set the project back by two weeks.|Vremea rea a întârziat proiectul cu două săptămâni.|set the project back
+stand out|a ieși în evidență|Her red coat made her stand out in the crowd.|Haina ei roșie a făcut-o să iasă în evidență în mulțime.|stand out
+step down|a se retrage (dintr-o funcție)|The CEO stepped down after the scandal.|Directorul general s-a retras după scandal.|stepped down
+take in|a înțelege, a asimila; a păcăli|It was a lot of information to take in.|Au fost multe informații de asimilat.|take in|Și: Don't be taken in by his charm. (nu te lăsa păcălit)
+talk into|a convinge (pe cineva) să facă ceva|My friend talked me into running a marathon.|Prietenul meu m-a convins să alerg un maraton.|talked me into|Opusul: talk somebody out of something.
+talk out of|a convinge (pe cineva) să NU facă ceva|My parents talked me out of leaving university.|Părinții m-au convins să nu abandonez facultatea.|talked me out of
+think over|a cântări, a se gândi bine|I need a few days to think it over.|Am nevoie de câteva zile să mă gândesc bine.|think it over
+turn out|a se dovedi, a ieși (într-un fel)|The party turned out to be really fun.|Petrecerea s-a dovedit foarte distractivă.|turned out|turn out + to be / that…
+wear off|a trece (efectul)|The painkillers are starting to wear off.|Efectul analgezicelor începe să treacă.|wear off
+back down|a da înapoi (într-o dispută)|The government refused to back down.|Guvernul a refuzat să dea înapoi.|back down
+brush up on|a reîmprospăta (cunoștințe)|I need to brush up on my French before the trip.|Trebuie să-mi reîmprospătez franceza înainte de călătorie.|brush up on
+call off|a anula|The match was called off because of the snow.|Meciul a fost anulat din cauza zăpezii.|called off
+fall apart|a se destrăma, a se strica|Their marriage fell apart after a few years.|Căsnicia lor s-a destrămat după câțiva ani.|fell apart
+get down to|a se apuca serios de|Let's get down to business.|Hai să trecem la treabă.|get down to
+give in|a ceda|After hours of arguing, he finally gave in.|După ore de ceartă, a cedat în sfârșit.|gave in
+iron out|a rezolva (detalii, probleme mici)|We need to iron out a few problems before the launch.|Trebuie să rezolvăm câteva probleme înainte de lansare.|iron out
+kick off|a începe (un meci, un eveniment)|The match kicks off at three.|Meciul începe la trei.|kicks off
+opt out|a renunța, a se retrage (dintr-un sistem)|You can opt out of the newsletter at any time.|Te poți dezabona de la newsletter oricând.|opt out|opt out OF something.
+play down|a minimaliza|The minister played down the problem.|Ministrul a minimalizat problema.|played down|Opusul: play up (a exagera).
+see through|a nu se lăsa păcălit de|I saw through his excuses immediately.|Am înțeles imediat că scuzele lui erau false.|saw through
+settle in|a se acomoda|It took the kids a few weeks to settle in at their new school.|Copiilor le-au trebuit câteva săptămâni să se acomodeze la noua școală.|settle in
+sum up|a rezuma|To sum up, the project was a success.|Pe scurt, proiectul a fost un succes.|sum up
+weigh up|a cântări (avantaje, dezavantaje)|Weigh up the pros and cons before you decide.|Cântărește avantajele și dezavantajele înainte să decizi.|Weigh up
+wipe out|a distruge complet, a nimici|The disease wiped out the whole population of frogs.|Boala a nimicit toată populația de broaște.|wiped out
+come up against|a se confrunta cu|We came up against a lot of opposition.|Ne-am confruntat cu multă opoziție.|came up against
+stick to|a se ține de (un plan, o regulă)|Let's stick to the plan.|Hai să ne ținem de plan.|stick to
+`, 'B2'),
 ];
 
 
@@ -263,7 +305,7 @@ MINI.art.push(
 MINI.prep.push(
   M3('I\'m not used ___ getting up so early.', ['to', 'with', 'at'], 'to', 'be used to + -ing.'),
   M3('She succeeded ___ passing the exam.', ['in', 'to', 'at'], 'in'),
-  M3('He apologised ___ being late.', ['for', 'about', 'of'], 'for'),
+  M3('He {apologised|apologized} ___ being late.', ['for', 'about', 'of'], 'for'),
   M3('I\'m responsible ___ the marketing team.', ['for', 'of', 'about'], 'for'),
   M3('We\'re looking forward ___ the holidays.', ['to', 'for', 'at'], 'to'),
   M3('She insisted ___ paying for dinner.', ['on', 'to', 'for'], 'on'),
@@ -286,3 +328,45 @@ MINI.adj.push(
   M3('Care e corect?', ['a ten-minute walk', 'a ten-minutes walk'], 'a ten-minute walk', 'Adjectivele compuse cu număr nu au plural.'),
   M3('Care e corect?', ['He\'s the least patient person I know.', 'He\'s the less patient person I know.'], 'He\'s the least patient person I know.'),
 );
+
+// ---------------- B2
+const M4 = (q, opts, a, ex = '') => M(q, opts, a, ex, 'B2');
+MINI.art.push(
+  M4('___ unemployed often find it hard to get a loan.', ['The', '–', 'An', 'A'], 'The', 'the + adjectiv = grup de oameni.'),
+  M4('___ life is too short to worry about small things.', ['–', 'The', 'A', 'An'], '–', 'Concept abstract, în general: fără articol.'),
+  M4('___ life of a soldier is very hard.', ['The', '–', 'A', 'An'], 'The', 'Specific (of…): the.'),
+  M4('She gave me ___ excellent advice.', ['–', 'an', 'a', 'the'], '–', 'advice e nenumărabil.'),
+  M4('___ computer has changed the way we work.', ['The', '–', 'A', 'An'], 'The', 'Invenția ca întreg: the + singular.'),
+  M4('He was elected ___ president in 2020.', ['–', 'the', 'a', 'an'], '–', 'Funcție unică după elect/appoint: fără articol.'),
+  M4('I\'ve been studying English for ___ hour and a half.', ['an', 'a', 'the', '–'], 'an'),
+  M4('She plays ___ violin in an orchestra.', ['the', '–', 'a', 'an'], 'the'),
+  M4('We stayed at ___ Hilton in Prague.', ['the', '–', 'a', 'an'], 'the', 'Hoteluri, muzee, teatre: the.'),
+  M4('They sailed across ___ Pacific.', ['the', '–', 'a', 'an'], 'the', 'Oceane, mări, râuri: the.'),
+);
+MINI.prep.push(
+  M4('She has a talent ___ languages.', ['for', 'in', 'of'], 'for'),
+  M4('There\'s no point ___ waiting any longer.', ['in', 'of', 'to'], 'in', 'There\'s no point in + -ing.'),
+  M4('He takes pride ___ his work.', ['in', 'of', 'on'], 'in', 'take pride IN, dar be proud OF.'),
+  M4('The decision is ___ the manager.', ['up to', 'up for', 'on to'], 'up to', 'It\'s up to you = depinde de tine.'),
+  M4('I\'m not familiar ___ this software.', ['with', 'to', 'of'], 'with'),
+  M4('She objected ___ being treated like a child.', ['to', 'for', 'against'], 'to', 'object to + -ing.'),
+  M4('We have no alternative ___ {cancelling|canceling} the trip.', ['but', 'than', 'to'], 'but'),
+  M4('The book is based ___ a true story.', ['on', 'in', 'of'], 'on'),
+  M4('He was sentenced ___ ten years in prison.', ['to', 'for', 'at'], 'to'),
+  M4('There has been a rise ___ unemployment.', ['in', 'of', 'at'], 'in'),
+  M4('Prices rose ___ 5% last year.', ['by', 'with', 'of'], 'by'),
+  M4('I came ___ an old photo while I was tidying up.', ['across', 'over', 'into'], 'across'),
+);
+MINI.adj.push(
+  M4('Care e corect?', ['It\'s by far the best restaurant in town.', 'It\'s by far best restaurant in town.', 'It\'s far the best restaurant in town.'], 'It\'s by far the best restaurant in town.'),
+  M4('Care e corect?', ['The flat is twice as big as ours.', 'The flat is twice bigger as ours.', 'The flat is two times as bigger as ours.'], 'The flat is twice as big as ours.'),
+  M4('Care e corect?', ['The more I read, the better I get.', 'More I read, more better I get.', 'The more I read, the more better I get.'], 'The more I read, the better I get.'),
+  M4('Care e corect?', ['It\'s getting harder and harder.', 'It\'s getting more hard and hard.', 'It\'s getting hard and harder.'], 'It\'s getting harder and harder.'),
+  M4('Ordinea corectă:', ['a stunning eighteenth-century stone castle', 'an eighteenth-century stunning stone castle', 'a stone stunning eighteenth-century castle'], 'a stunning eighteenth-century stone castle', 'Părere – vârstă – material.'),
+  M4('Ordinea corectă:', ['a pair of elegant long black leather boots', 'a pair of long elegant black leather boots', 'a pair of black elegant long leather boots'], 'a pair of elegant long black leather boots', 'Părere – mărime – culoare – material.'),
+  M4('Care e corect?', ['She\'s nowhere near as experienced as him.', 'She\'s nowhere near experienced as him.', 'She\'s nowhere as near experienced than him.'], 'She\'s nowhere near as experienced as him.'),
+  M4('Care e corect?', ['It\'s a highly successful company.', 'It\'s a high successful company.', 'It\'s a highly success company.'], 'It\'s a highly successful company.', 'highly = foarte (cu adjective ca successful, likely, recommended).'),
+  M4('Care e corect?', ['I was utterly exhausted.', 'I was very exhausted utterly.', 'I was utter exhausted.'], 'I was utterly exhausted.', 'Adjective extreme (exhausted, amazing) merg cu absolutely / utterly, nu cu very.'),
+  M4('Care e corect?', ['The test was absolutely impossible.', 'The test was very impossible.', 'The test was a bit impossible.'], 'The test was absolutely impossible.'),
+);
+
