@@ -10,7 +10,7 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 | 3 | B1 | ✅ gata | 1.0.3 |
 | 4 | B2 | ✅ gata | 1.0.4 |
 | 5 | C1 | ✅ gata | 1.0.5 |
-| 6 | Examene Cambridge (A2 Key, B1 Preliminary, B2 First, C1 Advanced) + test de plasare | ○ | |
+| 6 | Examene Cambridge (A2 Key, B1 Preliminary, B2 First, C1 Advanced) + test de plasare | ✅ gata | 1.0.6 |
 | 7 | Capcane RO→EN, cultură UK/US, pronunție | ○ | |
 | 8 | Vorbire (role-play, Speaking) + finisare | ○ | |
 
@@ -57,6 +57,12 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - `conj.js`: pasivul legat și de c1-12; `app.js`: nivelul implicit după ultima lecție = C1.
 - Script de verificare folosit (în /tmp, nu în repo): duplicate față de lista `cut -d'|' -f1` din vocab_* + căutare de ortografie GB nemarcată (-ise, -our, centre, cancelled…).
 
+## Etapa 6 — ce s-a adăugat (examene)
+- **Simulări Cambridge** în `exam_a2.js`, `exam_b1.js`, `exam_b2.js`, `exam_c1.js` (adunate în `exams.js`): A2 Key (60 min), B1 Preliminary (75), B2 First (90), C1 Advanced (100). Fiecare: 3 texte Reading (anunțuri/texte multiple/articol/extras), 2 Listening (ascultare de 2 ori), 14–16 exerciții **Use of English** în formatul examenului (`use`: multiple-choice cloze, open cloze; de la B2 și word formation + key word transformation) + 6 gramatică din lecții + 6 vocabular, **Writing** cu text model (e-mail 25–45 / 80–110, eseu 140–190 / 220–260).
+- `app.js`: `examUseItems()`; Use of English = exercițiile de examen + gramatică/vocabular amestecate; testul de plasare ia acum și 2 exerciții de examen pe nivel (A2–C1). Secțiunea „Examen și test de plasare” apare acum în Antrenament și „Examenul de nivel” în fiecare nivel A2–C1.
+- Teste noi: ≥12 exerciții `use`/examen, mc cu răspunsul printre opțiuni, key word transformation conține cuvântul-cheie, ≥3 Reading + 2 Listening, model de scriere în limitele de lungime, toate cele 4 examene prezente.
+- Formatul unui exercițiu de examen: `{ t: 'type'|'mc', part, q (HTML permis: <br>, <b>), a: [...], opts?, ex? }`; texte ca în `texts_*.js` dar fără `ch`/`dict`, id-uri `x-<nivel>-r1/l1`.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.
@@ -68,4 +74,4 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Semnare: doar din GitHub Secrets (`SIGNING.md`).
 
 ## Următorul pas
-Etapa 6: examene Cambridge (A2 Key, B1 Preliminary, B2 First, C1 Advanced) în `exams.js` (reading, listening, writing cu model, gramatică din lecții) + test de plasare A1→C1 (UI-ul există deja în app.js, secțiunea e ascunsă cât `EXAMS` e gol). Versiune 1.0.6.
+Etapa 7: capcane RO→EN (`traps.js`: falși prieteni actual/eventually/sensible/library…, greșeli tipice I am agree/since 5 years/informations/make-do), cultură UK/US (`culture.js`), pronunție (`pronunciation.js`: th, w/v, ship/sheep, schwa, accent, -ed/-s, litere mute, UK vs US). UI-ul există; secțiunile sunt ascunse cât datele sunt goale. Versiune 1.0.7.

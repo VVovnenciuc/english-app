@@ -1494,9 +1494,9 @@ function ExamHub() {
   const hist = (St.S().exams || []).slice().reverse();
   const pl = St.S().placement;
   view.innerHTML = `
-    <button class="step" id="plc"><span class="ic">🧭</span><span class="st"><b>Test de plasare</b><span class="muted">~10 min · gramatică + vocabular A1→C1${pl ? ` · ultimul rezultat: <b>${pl.level}</b>` : ''}</span></span><span class="chev">›</span></button>
+    <button class="step" id="plc"><span class="ic">🧭</span><span class="st"><b>Test de plasare</b><span class="muted">~10 min · gramatică, vocabular și exerciții de examen A1→C1${pl ? ` · ultimul rezultat: <b>${pl.level}</b>` : ''}</span></span><span class="chev">›</span></button>
     <h3 class="sec">Simulare examen (model Cambridge English)</h3>
-    <p class="muted small">4 părți: Reading, Listening, Use of English (gramatică + vocabular), Writing. Fără feedback pe parcurs, cu cronometru; rezultatul la final. Promovat: ≥ 60% la fiecare parte.</p>
+    <p class="muted small">4 părți: Reading, Listening, Use of English (cloze, word formation, key word transformation, gramatică, vocabular), Writing cu text model. Fără feedback pe parcurs, cu cronometru; rezultatul la final. Promovat: ≥ 60% la fiecare parte.</p>
     ${Object.keys(EXAMS).map((l) => { const last = hist.find((h) => h.level === l); return `<button class="step" data-ex="${l}"><span class="ic">🎓</span><span class="st"><b>${esc(EXAMS[l].name || l)}</b><span class="muted">${EXAMS[l].mins} min${last ? ` · ultima dată ${last.total}% ${last.pass ? '✅' : '❌'}` : ''}</span></span><span class="chev">›</span></button>`; }).join('')}
     ${hist.length ? `<h3 class="sec">Istoric</h3><div class="card">${hist.slice(0, 10).map((h) => `<div class="row-line"><b>${h.level}</b> · ${new Date(h.date).toLocaleDateString('ro-RO')} · ${h.total}% ${h.pass ? '✅' : '❌'} <span class="muted small">(${Object.entries(h.sec).map(([k, v]) => `${EX_SECT[k].split(' ')[0]} ${v}%`).join(' · ')})</span></div>`).join('')}</div>` : ''}`;
   $('#plc').onclick = () => go(Placement);
@@ -1528,6 +1528,10 @@ function examGrammarItems(level, n) {
 function examVocabItems(level, n) {
   return shuffle(WORDS.filter((w) => w.level === level && w.pack === 'daily')).slice(0, n).map((w) => ({ ...mcDeItem(w), exam: true, tag: 'Vocabulary', rule: 'ex:' + level }));
 }
+// exerciții în formatul examenului (cloze, word formation, key word transformation)
+function examUseItems(level, n = 99) {
+  return shuffle((EXAMS[level]?.use || []).map((e, i) => ({ ...e, id: `x:${level}:${i}`, rule: 'ex:' + level, exam: true, tag: e.part }))).slice(0, n);
+}
 function examTextItems(t, level, withCtx) {
   return textQuestions(t, withCtx).map((it) => ({ ...it, rule: 'ex:' + level, exam: true, tag: t.kind }));
 }
@@ -1557,7 +1561,7 @@ async function ExamRun(level) {
       <ol class="qlist">
         <li><b>Reading</b>: ${X.reading.length} texte, ${X.reading.reduce((n, t) => n + t.q.length, 0)} întrebări</li>
         <li><b>Listening</b>: ${X.listening.length} texte, ascultare de ${X.plays === 1 ? 'o dată' : X.plays + ' ori'}</li>
-        <li><b>Use of English</b>: 10 gramatică + 8 vocabular</li>
+        <li><b>Use of English</b>: ${X.use?.length ? `${X.use.length} exerciții în formatul examenului (${[...new Set(X.use.map((u) => u.part))].join(', ')}) + ` : ''}6 gramatică + 6 vocabular</li>
         <li><b>Writing</b>: ${X.writing.words[0]}–${X.writing.words[1]} cuvinte${AI.configured() ? ', corectat de AI' : ', autoevaluare cu text model'}</li>
       </ol>
       <p class="muted small">Timp recomandat: ${X.mins} min. Nu primești feedback pe parcurs. Nu ieși din aplicație în timpul ascultării.</p></div>
@@ -1580,7 +1584,7 @@ async function ExamRun(level) {
   }
   sec.listening = pctOf(s); all = addSum(all, s);
   // Use of English
-  s = await runSession(tok, [...examGrammarItems(level, 10), ...examVocabItems(level, 8)], { label: '🧩 Use of English', exam: true });
+  s = await runSession(tok, [...examUseItems(level), ...shuffle([...examGrammarItems(level, 6), ...examVocabItems(level, 6)])], { label: '🧩 Use of English', exam: true });
   sec.use = pctOf(s); all = addSum(all, s);
   // Writing
   sec.writing = await examWriting(tok, level, X.writing);
@@ -1812,7 +1816,7 @@ async function Placement() {
   const res = {};
   const PL = ['A1', 'A2', 'B1', 'B2', 'C1'].filter((l) => grammarPool(l).length >= 6);
   for (const lv of PL) {
-    const items = shuffle([...examGrammarItems(lv, 6), ...examVocabItems(lv, 4)]).map((it) => ({ ...it, tag: `Test de plasare · ${lv}`, rule: 'ex:plasare' }));
+    const items = shuffle([...examGrammarItems(lv, EXAMS[lv]?.use ? 5 : 6), ...examVocabItems(lv, EXAMS[lv]?.use ? 3 : 4), ...examUseItems(lv, 2)]).map((it) => ({ ...it, tag: `Test de plasare · ${lv}`, rule: 'ex:plasare' }));
     const sum = await runSession(tok, items, { label: `🧭 ${lv}`, exam: true });
     res[lv] = pctOf(sum);
     if (res[lv] < 50) break;

@@ -93,6 +93,20 @@ for (const [lv, X] of Object.entries(EXAMS)) {
     for (const q of t.q) if ((q[0] === 'tf' && typeof q[3] !== 'boolean') || (q[0] === 'mc' && (q[3].length < 3 || new Set(q[3]).size !== q[3].length)) || !q[2]) err('întrebare examen greșită ' + t.id + ': ' + q[1]);
   }
 }
+for (const [lv, X] of Object.entries(EXAMS)) {
+  if (!X.use || X.use.length < 12) err('prea puține exerciții Use of English în examen ' + lv);
+  if (!X.writing.en || !X.writing.ro || !X.writing.points?.length || X.writing.words?.length !== 2) err('sarcină de scriere examen incompletă ' + lv);
+  const mw = X.writing.model.split(/\s+/).length;
+  if (mw < X.writing.words[0] * 0.8 || mw > X.writing.words[1] * 1.35) wrn(`model examen ${lv}: ${mw} cuvinte (cerut ${X.writing.words})`);
+  if (X.reading.length < 3 || X.listening.length < 2) err('examen cu prea puține texte ' + lv);
+  for (const u of X.use) {
+    if (!u.part || !u.q || !u.a?.length || !['type', 'mc'].includes(u.t)) err('exercițiu examen incomplet ' + lv + ': ' + u.q);
+    if (u.t === 'mc' && (!u.opts.includes(u.a[0]) || new Set(u.opts).size !== u.opts.length)) err('exercițiu examen mc greșit ' + lv + ': ' + u.q);
+    if (u.t === 'type' && /<b>[A-Z]+<\/b>/.test(u.q) && !u.a.every((x) => x.toLowerCase().includes(u.q.match(/<b>([A-Z]+)<\/b>/)[1].toLowerCase()))) err('key word transformation fără cuvântul-cheie ' + lv + ': ' + u.q);
+  }
+  const ids = [...X.reading, ...X.listening].map((t) => t.id); if (new Set(ids).size !== ids.length) err('id-uri de text duplicate în examen ' + lv);
+}
+if (Object.keys(EXAMS).join() !== 'A2,B1,B2,C1') err('examenele Cambridge lipsesc: ' + Object.keys(EXAMS));
 for (const lv of new Set(LESSONS.map((l) => l.level))) {
   const gp = Object.values(GITEM).filter((e) => LESSON[e.id.split(':')[1]]?.level === lv && (e.t === 'mc' || e.t === 'type'));
   if (gp.length < 20) err(`prea puține exerciții de gramatică pentru examen/plasare ${lv}: ${gp.length}`);
