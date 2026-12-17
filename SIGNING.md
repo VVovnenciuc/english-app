@@ -29,4 +29,4 @@ Repo `english-app` → **Settings → Secrets and variables → Actions → New 
 Apoi șterge `vvenglish.b64` de pe disc.
 
 ## 4. Build
-**Actions → Build APK → Run workflow** (sau un tag `v1.0.x`). APK-ul semnat apare în **Releases**.
+**Actions → Build APK → Run workflow** (sau un commit pe main cu `[release]` în mesaj, sau un tag `v1.0.x`). APK-ul semnat apare în **Releases**.

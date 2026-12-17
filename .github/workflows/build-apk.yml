@@ -24,7 +24,8 @@ jobs:
 
   build:
     needs: test
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    # release: tag v*, „Run workflow” sau un commit pe main cu [release] în mesaj (tagul v<versiune> se creează automat)
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || (github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release]'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -130,5 +131,6 @@ jobs:
           body: |
             Descarcă fișierul .apk de mai jos pe telefon și deschide-l ca să instalezi / actualizezi aplicația.
             Progresul se păstrează la actualizare.
+          target_commitish: ${{ github.sha }}
           files: VVEnglish-*.apk
           make_latest: true
