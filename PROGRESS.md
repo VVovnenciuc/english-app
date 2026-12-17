@@ -10,7 +10,7 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 | 3 | B1 | ✅ gata | 1.0.3 |
 | 4 | B2 | ✅ gata | 1.0.4 |
 | 5 | C1 | ✅ gata | 1.0.5 |
-| 6 | Examene Cambridge (A2 Key, B1 Preliminary, B2 First, C1 Advanced) + test de plasare | ✅ gata | 1.0.6 |
+| 6 | Examene Cambridge (A2 Key, B1 Preliminary, B2 First, C1 Advanced) + test de plasare | ✅ gata (release) | 1.0.6 |
 | 7 | Capcane RO→EN, cultură UK/US, pronunție | ○ | |
 | 8 | Vorbire (role-play, Speaking) + finisare | ○ | |
 
