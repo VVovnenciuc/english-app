@@ -173,7 +173,7 @@ export const TENSES = [
     use: 'Situații ireale în trecut, regrete: <i>If I had known, I would have helped you.</i>',
     form: '<b>would have + participiul trecut</b>', notes: ['În propoziția cu if: <b>had + participiu</b> (Past Perfect).'],
     signal: 'if … had …, otherwise' },
-  { id: 'passive', name: 'Passive', ro: 'diateza pasivă', level: 'B1', group: 'Pasiv', passive: true, lessons: ['a2-20', 'b1-13', 'b2-09'],
+  { id: 'passive', name: 'Passive', ro: 'diateza pasivă', level: 'B1', group: 'Pasiv', passive: true, lessons: ['a2-20', 'b1-13', 'b2-09', 'c1-12'],
     use: 'Când contează <b>acțiunea</b>, nu cine o face: <i>The database is backed up every night. The bridge was built in 1900.</i>',
     form: '<b>be</b> (în timpul dorit) + <b>participiul trecut</b>',
     notes: ['is built · was built · has been built · will be built · is being built · must be built.', 'Cine face acțiunea: <b>by</b> + persoană: <i>written by Shakespeare</i>.'],

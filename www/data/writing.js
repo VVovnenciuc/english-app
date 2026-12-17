@@ -338,4 +338,170 @@ Nevertheless, apps have some important limitations. Most of them focus on vocabu
 However, the internet also offers solutions to this problem. Video calls with online tutors or language exchange partners make it possible to talk to native speakers from home. In other words, technology itself is not the problem; the way we use it is.
 
 In conclusion, I believe it is possible to learn a language online, provided that learners are disciplined and find regular opportunities to speak. Without real conversation, however, they are unlikely to become fluent.` },
+// ---------------- C1 (stil C1 Advanced: eseu, scrisoare/e-mail, propunere, raport, recenzie — 220–260 de cuvinte)
+{ id: 'w-c1-1', ch: 'k-c1-1', level: 'C1', title: 'Can people really change?', words: [220, 260],
+  en: 'Your class has attended a lecture on personality. You have made the notes below. Write an essay discussing TWO of the factors in your notes, explaining which one has more influence on who we become and giving reasons. Notes: genes and temperament · upbringing and family · experiences in adult life.',
+  ro: 'Clasa ta a participat la o prelegere despre personalitate. Ai notițele de mai jos. Scrie un eseu în care discuți DOI dintre factori, explicând care are o influență mai mare asupra a ceea ce devenim și argumentând. Note: gene și temperament · educația și familia · experiențele din viața adultă.',
+  points: ['C1 Advanced Part 1: essay — introduction, two factors, conclusion with your choice', 'use hedging: it would seem that, tend to, to some extent', 'use at least one inversion or cleft sentence for emphasis'],
+  model: `It is often said that people never really change. However, recent research suggests that personality is far more flexible than we tend to assume. This essay considers two factors that shape who we become: upbringing and experiences in adult life.
+
+There is little doubt that our early years leave a lasting mark. Children who grow up in a warm, stable home tend to develop higher self-esteem, while those who experience neglect may carry their insecurities into adulthood. Parents also pass on values and habits, often without {realising|realizing} it. To some extent, then, our upbringing provides the foundations on which everything else is built.
+
+Nevertheless, it would be a mistake to see these foundations as a prison. What many people underestimate is the power of adult experience. A demanding job, living abroad or becoming a parent can transform even the most deeply rooted habits. Not only do such experiences teach us new skills, but they also force us to question the stories we have told ourselves about who we are. A shy teenager may, after years of managing a team, become a confident and assertive leader.
+
+On balance, I would argue that adult experience has the greater influence. Upbringing certainly shapes our starting point, but it does not determine where we end up. Provided that we are willing to step outside our comfort zone, change remains possible at any age. Personality, in other words, is less a fixed fact than an ongoing process.` },
+{ id: 'w-c1-2', ch: 'k-c1-2', level: 'C1', title: 'A proposal for better meetings', words: [220, 260],
+  en: 'You work for an international company. Your manager has asked staff to submit proposals for improving the way teams work together. Write a proposal describing the current problems with meetings and communication, suggesting specific changes and explaining how they would benefit the company.',
+  ro: 'Lucrezi pentru o companie internațională. Managerul a cerut angajaților propuneri pentru îmbunătățirea modului în care lucrează echipele împreună. Scrie o propunere care descrie problemele actuale cu ședințele și comunicarea, sugerează schimbări concrete și explică beneficiile pentru companie.',
+  points: ['use a title and headings (Introduction, Current situation, Recommendations, Conclusion)', 'use a formal, impersonal style (It is recommended that…, should be…)', 'use the subjunctive at least once (I suggest that each meeting be…)'],
+  model: `Proposal: Making our meetings more effective
+
+Introduction
+The aim of this proposal is to outline the main problems with internal meetings and to recommend a number of practical changes.
+
+Current situation
+According to a recent staff survey, employees spend an average of eleven hours a week in meetings, many of which are considered unnecessary. Meetings frequently overrun, decisions are rarely recorded, and remote colleagues often find it difficult to contribute. As a result, morale has fallen and deadlines are increasingly missed.
+
+Recommendations
+Firstly, I suggest that every meeting be limited to thirty minutes unless there is a clear reason for it to last longer. Each invitation should include an agenda and a list of decisions to be made, so that participants can prepare in advance.
+
+Secondly, it is recommended that one morning a week be kept completely meeting-free. This would give staff an uninterrupted block of time to concentrate on complex tasks.
+
+Finally, a short written summary should be circulated after every meeting, indicating who is responsible for each action. This would improve accountability and ensure that colleagues in other time zones are kept informed.
+
+Conclusion
+Implementing these measures would require little investment, yet the benefits could be considerable. Shorter, better-prepared meetings would free up valuable time, reduce frustration and, ultimately, increase productivity. I would therefore strongly recommend that the changes be introduced on a trial basis for three months, after which their effectiveness could be reviewed.` },
+{ id: 'w-c1-3', ch: 'k-c1-3', level: 'C1', title: 'Genetic testing: who should know?', words: [220, 260],
+  en: 'Your class has been discussing medical ethics. Write an essay discussing TWO of the issues below, explaining which you think is more important and giving reasons. Notes: patients\' right to know · patients\' right not to know · protection from discrimination by employers and insurers.',
+  ro: 'La ore ați discutat despre etica medicală. Scrie un eseu în care discuți DOUĂ dintre problemele de mai jos, explicând care ți se pare mai importantă și argumentând. Note: dreptul pacienților de a ști · dreptul pacienților de a nu ști · protecția împotriva discriminării de către angajatori și asigurători.',
+  points: ['present both sides before giving your opinion', 'use formal structures: it is essential that…, were…to…, should…', 'use advanced conditionals with inversion (Had…, Were…)'],
+  model: `Thanks to recent advances in genetics, a simple test can now reveal whether a person is likely to develop a serious illness later in life. This raises difficult ethical questions, two of which I will consider here.
+
+The first concerns the patient's right to know. Supporters of full disclosure argue that adults should be treated as capable of making their own decisions. Knowing that you are at risk may allow you to change your lifestyle, plan your finances or have regular check-ups. To withhold such information, they claim, is both paternalistic and potentially dangerous.
+
+Equally important, however, is the need to protect people from discrimination. Were employers or insurance companies given access to genetic data, they might refuse to hire or insure those considered high-risk. Such a situation would not only be deeply unfair, but it would also discourage people from being tested at all, thereby undermining the very benefits that testing is meant to bring.
+
+In my view, protection from discrimination is the more pressing issue. The right to know means little if exercising it could cost you your job. It is therefore essential that governments introduce strict laws ensuring that genetic information remain confidential and that it never be used to deny anyone employment or insurance. Had such safeguards been in place from the beginning, public trust in genetic testing would almost certainly be higher today. Only when people feel safe will they be able to make truly free choices about their own health.` },
+{ id: 'w-c1-4', ch: 'k-c1-4', level: 'C1', title: 'Equal opportunities in education', words: [220, 260],
+  en: 'You have read an article claiming that “where you are born decides your future”. Write a letter to the editor of the newspaper responding to the article, giving your opinion and suggesting what could be done to give all young people equal opportunities.',
+  ro: 'Ai citit un articol care susține că „locul în care te naști îți decide viitorul”. Scrie o scrisoare către redactorul ziarului ca răspuns la articol, cu părerea ta și sugestii despre ce s-ar putea face ca toți tinerii să aibă șanse egale.',
+  points: ['formal letter: Dear Editor, … Yours faithfully', 'use inversion for emphasis (Not only…, Rarely…)', 'use cleft sentences (What we need is…, It is… that…)'],
+  model: `Dear Editor,
+
+I am writing in response to your recent article “Born to fail?”, which argued that a child's postcode largely determines their future. While I agree with much of what was said, I believe the article underestimated what can be done to change the situation.
+
+There is no doubt that inequality starts early. Not only do children from deprived areas have fewer resources at school, but they are also less likely to have role models who have been to university or worked in professional jobs. As your article rightly pointed out, what holds them back is often not ability but expectation.
+
+However, it is not inevitable that this pattern continue. What we need, first and foremost, is better support in the early years, when the gap between rich and poor children first appears. Free, high-quality nurseries would make a far bigger difference than many of the expensive schemes introduced later.
+
+Secondly, employers and universities have a responsibility too. Rarely do students from disadvantaged backgrounds have access to unpaid internships or influential contacts. Paid work experience {programmes|programs} and mentoring by professionals could help to level the playing field.
+
+Finally, it is the attitude of society as a whole that must change. Talent is distributed equally; opportunity is not. Until we accept this, the “postcode lottery” will continue to waste the potential of thousands of young people every year.
+
+Yours faithfully,
+Ana Martins` },
+{ id: 'w-c1-5', ch: 'k-c1-5', level: 'C1', title: 'Report: shopping habits', words: [220, 260],
+  en: 'The town council has asked you to write a report on how young people\'s shopping habits have changed in recent years. In your report, describe the main changes, explain their effects on local businesses and make recommendations for helping the high street.',
+  ro: 'Primăria ți-a cerut un raport despre felul în care s-au schimbat obiceiurile de cumpărături ale tinerilor în ultimii ani. În raport, descrie principalele schimbări, explică efectele asupra afacerilor locale și fă recomandări pentru sprijinirea străzii comerciale.',
+  points: ['report: title, headings, formal and objective tone', 'use {nominalisation|nominalization} (a decline in, the growth of…)', 'use emphasis and ellipsis to avoid repetition'],
+  model: `Report on changing shopping habits among young people
+
+Introduction
+This report examines how the shopping habits of people aged 16–25 have changed, the effects of these changes on local businesses and possible measures to support the town {centre|center}. It is based on a survey of 200 young residents and interviews with eight shop owners.
+
+Main changes
+The most significant trend is the growth of online shopping. Almost 80% of respondents buy clothes and electronics online at least once a month, compared with fewer than half five years ago. At the same time, there has been a marked increase in the use of second-hand apps, largely for financial and environmental reasons.
+
+Effects on local businesses
+These changes have led to a sharp decline in visits to traditional shops. Several clothing stores have closed, and those that remain report lower sales. Interestingly, however, cafés and independent shops offering a unique experience have performed considerably better.
+
+Recommendations
+Firstly, the council should support events such as weekend markets and pop-up shops, which give young people a reason to visit the {centre|center}. Secondly, local shops could be encouraged to develop an online presence, so that customers can browse online and collect in person. Finally, I would recommend reducing parking charges and improving cycle lanes.
+
+Conclusion
+Young people do still value the high street, but primarily as a place to meet and spend time rather than simply to shop. If the town {centre|center} is to survive, it must adapt accordingly.` },
+{ id: 'w-c1-6', ch: 'k-c1-6', level: 'C1', title: 'Social media and public debate', words: [220, 260],
+  en: 'Your class has watched a documentary about social media. Write an essay discussing TWO of the effects below, explaining which is the more serious and giving reasons. Notes: the spread of misinformation · echo chambers and {polarisation|polarization} · new opportunities for ordinary people to be heard.',
+  ro: 'La ore ați văzut un documentar despre rețelele sociale. Scrie un eseu în care discuți DOUĂ dintre efectele de mai jos, explicând care e mai grav și argumentând. Note: răspândirea informațiilor false · camerele de ecou și polarizarea · noi oportunități pentru oamenii obișnuiți de a fi auziți.',
+  points: ['use {nominalisation|nominalization} and passive structures (It is widely believed that…)', 'use C1 adverbs: arguably, admittedly, inevitably', 'balance arguments before concluding'],
+  model: `Social media has transformed the way we receive information and express our opinions. While its benefits are undeniable, its effects on public debate have become a matter of growing concern. This essay considers two of these effects.
+
+The first is the rapid spread of misinformation. False stories, particularly those that provoke anger or fear, are shared far more widely than careful, accurate reporting. By the time a claim has been fact-checked, it has often been seen by millions of people. The consequences can be serious, ranging from the rejection of vaccines to the undermining of trust in elections.
+
+Arguably even more damaging, however, is the creation of echo chambers. Algorithms are designed to show users content they are likely to agree with. Inevitably, people become surrounded by opinions that confirm their existing beliefs, while opposing views appear increasingly extreme or foolish. The result is a {polarised|polarized} society in which compromise becomes almost impossible.
+
+Admittedly, misinformation causes more immediate harm, and its effects are easier to measure. Nevertheless, I believe echo chambers pose the greater long-term threat. Misinformation can, at least in theory, be corrected; a society that has lost the ability to listen to opposing views cannot easily recover it. Moreover, echo chambers make people more vulnerable to false information in the first place.
+
+In conclusion, the solution lies not only in better regulation but also in education. Unless people learn to question their sources and seek out different perspectives, social media will continue to divide rather than connect us.` },
+{ id: 'w-c1-7', ch: 'k-c1-7', level: 'C1', title: 'Review: a book that stayed with me', words: [220, 260],
+  en: 'An international arts magazine has invited readers to send in reviews of a book or film that “stayed with them long after the end”. Write a review, briefly describing the work, explaining what made it memorable and saying who would enjoy it.',
+  ro: 'O revistă internațională de artă îi invită pe cititori să trimită recenzii despre o carte sau un film care „i-a urmărit mult după final”. Scrie o recenzie: descrie pe scurt opera, explică ce a făcut-o memorabilă și spune cui i-ar plăcea.',
+  points: ['engage the reader with an interesting opening', 'use participle clauses (Having read…, Set in…)', 'use precise adjectives: poignant, understated, gripping, far-fetched'],
+  model: `A quiet masterpiece: The Remains of the Day
+
+Some novels shout for your attention; others whisper. Having read Kazuo Ishiguro's The Remains of the Day for the first time at university, I assumed it was simply a gentle story about an English butler. Only years later, when I reread it, did I {realise|realize} how devastating it really is.
+
+Set in 1956, the novel follows Stevens, a butler who has devoted his entire life to serving a wealthy lord. During a short trip across the English countryside, he reflects on his past, gradually revealing, without ever quite admitting it, that his loyalty was misplaced and that he allowed the one chance of love in his life to slip away.
+
+What makes the book so memorable is its understated style. Stevens is the narrator, and he is a master of avoiding the truth. As a result, the reader has to read between the lines, noticing what he does not say. The effect is poignant rather than sentimental: there are no dramatic speeches, just small moments of painful recognition.
+
+Admittedly, the slow pace will not suit everyone. Readers looking for a gripping plot may find it frustrating, and one or two passages about the duties of a butler do drag. However, those who are prepared to be patient will be richly rewarded.
+
+I would recommend the novel to anyone interested in memory, regret and the stories we tell ourselves in order to live with our choices. It is a book that grows in your mind long after you have closed it.` },
+{ id: 'w-c1-8', ch: 'k-c1-8', level: 'C1', title: 'A greener city {centre|center}', words: [220, 260],
+  en: 'Your local council is planning to close part of the city {centre|center} to cars. Write a proposal to the council evaluating the plan, suggesting how it could be improved and explaining how it would benefit residents.',
+  ro: 'Primăria plănuiește să închidă o parte din centrul orașului pentru mașini. Scrie o propunere către primărie care evaluează planul, sugerează cum ar putea fi îmbunătățit și explică beneficiile pentru locuitori.',
+  points: ['use headings and a formal register', 'use advanced verb patterns: it\'s high time, would rather, I recommend that… be…', 'use comparisons: nowhere near, every bit as, considerably'],
+  model: `Proposal: Creating a car-free city {centre|center}
+
+Introduction
+The purpose of this proposal is to evaluate the council's plan to {pedestrianise|pedestrianize} the historic {centre|center} and to suggest ways in which it could be made more successful.
+
+Evaluation of the plan
+The plan has clear advantages. Air pollution in the {centre|center} is considerably higher than in other parts of the city, and the narrow streets are dangerous for pedestrians and cyclists. Experience from cities such as Pontevedra and Ghent suggests that removing cars can bring people back to the {centre|center}, benefiting both residents and local businesses.
+
+However, the current plan is nowhere near ambitious enough in terms of public transport. Unless alternatives are every bit as convenient as driving, many people will simply shop elsewhere, and the {centre|center} could become emptier rather than livelier.
+
+Recommendations
+Firstly, I recommend that bus services be increased, particularly in the evenings and at weekends. Secondly, secure bicycle parking and a city bike-sharing scheme should be introduced before the closure takes effect. Thirdly, exceptions must be made for disabled drivers and for deliveries early in the morning.
+
+Benefits for residents
+If these measures are adopted, residents would enjoy cleaner air, quieter streets and safer conditions for children. Local shops and cafés could use the extra space for outdoor seating, creating a more attractive environment.
+
+Conclusion
+It is high time the city reduced its dependence on cars. With the improvements suggested above, the plan could transform the {centre|center} into a place where people genuinely want to spend their time.` },
+{ id: 'w-c1-9', ch: 'k-c1-9', level: 'C1', title: 'Should history be rewritten?', words: [220, 260],
+  en: 'Your class has been discussing statues and monuments to controversial historical figures. Write an essay discussing TWO of the options below, explaining which is the best and giving reasons. Notes: removing the statues · keeping them unchanged · adding information about their history.',
+  ro: 'La ore ați discutat despre statuile și monumentele unor personaje istorice controversate. Scrie un eseu în care discuți DOUĂ dintre opțiunile de mai jos, explicând care e cea mai bună și argumentând. Note: îndepărtarea statuilor · păstrarea lor neschimbată · adăugarea de informații despre istoria lor.',
+  points: ['use concession: much as…, albeit, notwithstanding', 'use formal linkers: given that, in view of, hence', 'use collocations: pay tribute to, draw a distinction, come under fire'],
+  model: `In recent years, statues of controversial historical figures have come under fire in many countries. Some argue they should be removed, while others believe they should be left as they are. This essay considers two possible responses.
+
+Removing such statues is often seen as the most straightforward solution. Supporters point out that a statue is not a neutral historical record but a way of paying tribute to someone. Given that some of these figures were responsible for slavery or colonial violence, it seems inappropriate to {honour|honor} them in public squares, especially in communities descended from their victims.
+
+Much as I understand this argument, I believe that removal risks erasing uncomfortable parts of the past rather than confronting them. A more balanced option is to keep the statues but add information explaining who these people were and what they did, both good and bad. This approach draws a distinction between remembering history and celebrating it. Notwithstanding the cost and effort involved, such explanations could turn a controversial monument into a valuable educational resource.
+
+In view of these points, I would argue that adding historical context is the best solution in most cases, albeit not in all. Where a statue causes genuine distress to a local community, moving it to a museum may be appropriate. Hence, decisions should be made case by case, after open discussion with local residents.
+
+Ultimately, history cannot be rewritten, but the way we present it can and should change as our understanding grows.` },
+{ id: 'w-c1-10', ch: 'k-c1-10', level: 'C1', title: 'Advice for language learners', words: [220, 260],
+  en: 'An international student magazine is publishing articles with the title “How to go from good to excellent in a foreign language”. Write an article based on your own experience, giving practical advice to learners who feel they have stopped making progress.',
+  ro: 'O revistă internațională pentru studenți publică articole cu titlul „Cum treci de la bine la excelent într-o limbă străină”. Scrie un articol pe baza propriei experiențe, cu sfaturi practice pentru cursanții care simt că nu mai progresează.',
+  points: ['use a lively, engaging style with a catchy title', 'use idioms appropriately (a steep learning curve, hit the nail on the head)', 'use formal and informal register consciously'],
+  model: `Stuck on the plateau? Here's how to climb off it
+
+A few years ago, I hit a wall with my English. I could chat with tourists, follow a series with subtitles and write a decent email, yet I felt I was going nowhere. If that sounds familiar, take heart: the so-called plateau is a stage, not a dead end.
+
+Notice how words behave
+The biggest breakthrough came when I stopped collecting individual words and started noticing combinations. Native speakers don't say “strong rain” but “heavy rain”; they “draw a conclusion” rather than “make” one. I began keeping a notebook of collocations, and within months my writing sounded far more natural.
+
+Change the register
+Try saying the same idea in different styles. How would you put it in a formal report? In an email to a colleague? In a message to a friend? This simple exercise made me far more flexible and, crucially, more confident.
+
+Read what you love
+Grammar books have their place, but nothing beats reading novels, articles or blogs on topics you are genuinely passionate about. You absorb structures without even trying.
+
+Make mistakes on purpose
+Finally, and perhaps most importantly, stop playing it safe. Try that inversion you've just {learnt|learned}, use that idiom, even if it occasionally comes out wrong. Admittedly, it's a steep learning curve, and you'll feel embarrassed now and then. But the learners who make it to the top are not those who make the fewest mistakes. They are the ones who keep experimenting.
+
+Fluency isn't the finish line. It's the starting point.` },
 ];

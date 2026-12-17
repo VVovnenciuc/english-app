@@ -14,6 +14,10 @@ import vocabB2 from './vocab_b2.js';
 import vocabB2b from './vocab_b2b.js';
 import vocabB2c from './vocab_b2c.js';
 import vocabItB2 from './vocab_it_b2.js';
+import vocabC1 from './vocab_c1.js';
+import vocabC1b from './vocab_c1b.js';
+import vocabC1c from './vocab_c1c.js';
+import vocabItC1 from './vocab_it_c1.js';
 import grammarA1 from './grammar_a1.js';
 import grammarA1b from './grammar_a1b.js';
 import grammarA2 from './grammar_a2.js';
@@ -22,11 +26,14 @@ import grammarB1 from './grammar_b1.js';
 import grammarB1b from './grammar_b1b.js';
 import grammarB2 from './grammar_b2.js';
 import grammarB2b from './grammar_b2b.js';
+import grammarC1 from './grammar_c1.js';
+import grammarC1b from './grammar_c1b.js';
 import chapters from './chapters.js';
 import textsA1 from './texts_a1.js';
 import textsA2 from './texts_a2.js';
 import textsB1 from './texts_b1.js';
 import textsB2 from './texts_b2.js';
+import textsC1 from './texts_c1.js';
 import exams from './exams.js';
 import writing from './writing.js';
 import { FRIENDS, TRAP_LESSONS } from './traps.js';
@@ -34,10 +41,10 @@ import { CULTURE, REGIONAL } from './culture.js';
 import { PRON } from './pronunciation.js';
 import { PHRASAL, MINI } from './trainers.js';
 
-export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabItA2, vocabB1, vocabB1b, vocabB1c, vocabItB1, vocabB2, vocabB2b, vocabB2c, vocabItB2];
-export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b];
+export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabItA2, vocabB1, vocabB1b, vocabB1c, vocabItB1, vocabB2, vocabB2b, vocabB2c, vocabItB2, vocabC1, vocabC1b, vocabC1c, vocabItC1];
+export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b, grammarC1, grammarC1b];
 export const CHAPTERS = chapters;
-export const TEXTS = [...textsA1, ...textsA2, ...textsB1, ...textsB2];
+export const TEXTS = [...textsA1, ...textsA2, ...textsB1, ...textsB2, ...textsC1];
 export const EXAMS = exams;
 export const WRITING = writing;
 export { FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI };
@@ -48,5 +55,5 @@ export const LEVELS = [
   { id: 'A2', name: 'Elementar', lessons: true, vocab: true },
   { id: 'B1', name: 'Intermediar', lessons: true, vocab: true },
   { id: 'B2', name: 'Intermediar avansat', lessons: true, vocab: true },
-  { id: 'C1', name: 'Avansat', lessons: false, vocab: false },
+  { id: 'C1', name: 'Avansat', lessons: true, vocab: true },
 ];

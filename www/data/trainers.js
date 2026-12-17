@@ -175,6 +175,48 @@ wipe out|a distruge complet, a nimici|The disease wiped out the whole population
 come up against|a se confrunta cu|We came up against a lot of opposition.|Ne-am confruntat cu multă opoziție.|came up against
 stick to|a se ține de (un plan, o regulă)|Let's stick to the plan.|Hai să ne ținem de plan.|stick to
 `, 'B2'),
+...PV(`
+account for|a explica; a reprezenta (o proporție)|How do you account for the drop in sales?|Cum explici scăderea vânzărilor?|account for|Și: Women account for 60% of students. (reprezintă)
+allude to|a face aluzie la|She alluded to problems in her marriage.|A făcut aluzie la probleme în căsnicie.|alluded to
+bank on|a conta pe|Don't bank on getting a pay rise this year.|Nu conta pe o mărire de salariu anul ăsta.|bank on
+bear out|a confirma, a susține (o teorie)|The results bear out our theory.|Rezultatele ne confirmă teoria.|bear out
+boil down to|a se reduce la, a ține în esență de|It all boils down to money.|Totul se reduce la bani.|boils down to
+bow out|a se retrage (elegant)|After forty years on stage, she decided to bow out.|După patruzeci de ani pe scenă, a decis să se retragă.|bow out
+brush aside|a da la o parte, a ignora (o obiecție)|The minister brushed aside the criticism.|Ministrul a ignorat criticile.|brushed aside
+buckle down|a se apuca serios de treabă|You'll have to buckle down if you want to pass.|Va trebui să te apuci serios de treabă dacă vrei să treci.|buckle down
+butt in|a se băga în vorbă|Sorry to butt in, but you're wrong about the date.|Scuze că mă bag, dar greșești data.|butt in
+cave in|a ceda (la presiuni); a se prăbuși|The government finally caved in to public pressure.|Guvernul a cedat în cele din urmă presiunii publice.|caved in|Și: The roof caved in. (s-a prăbușit)
+chip in|a contribui (cu bani); a interveni|We all chipped in to buy her a present.|Am contribuit toți ca să-i cumpărăm un cadou.|chipped in
+crack down on|a lua măsuri dure împotriva|The police are cracking down on {drink-driving|drunk driving}.|Poliția ia măsuri dure împotriva condusului sub influența alcoolului.|cracking down on
+dawn on|a-și da seama brusc (it dawned on me)|It suddenly dawned on me that I'd left my passport at home.|Mi-am dat seama brusc că îmi lăsasem pașaportul acasă.|dawned on|Subiectul e lucrul înțeles: It dawned on me that…
+delve into|a cerceta în profunzime|The book delves into the history of the city.|Cartea cercetează în profunzime istoria orașului.|delves into
+dwell on|a se gândi întruna la (ceva neplăcut)|Try not to dwell on your mistakes.|Încearcă să nu te gândești întruna la greșelile tale.|dwell on
+egg on|a îndemna, a instiga|His friends egged him on to jump into the lake.|Prietenii l-au tot îndemnat să sară în lac.|egged him on
+factor in|a lua în calcul|Remember to factor in the cost of transport.|Nu uita să iei în calcul costul transportului.|factor in
+fend off|a respinge, a ține la distanță|She fended off questions from journalists.|A ținut la distanță întrebările jurnaliștilor.|fended off
+flesh out|a dezvolta, a detalia (o idee)|We need to flesh out the plan before the meeting.|Trebuie să detaliem planul înainte de ședință.|flesh out
+gloss over|a trece repede peste (ceva neplăcut)|The report glosses over the company's losses.|Raportul trece repede peste pierderile companiei.|glosses over
+hinge on|a depinde în totalitate de|Everything hinges on the result of the vote.|Totul depinde de rezultatul votului.|hinges on
+lash out|a izbucni (verbal sau fizic) împotriva cuiva|He lashed out at the journalists.|S-a răstit la jurnaliști.|lashed out
+mull over|a cântări, a rumega (o idee)|I need some time to mull it over.|Am nevoie de timp să mă gândesc bine.|mull it over
+phase out|a elimina treptat|{Petrol|Gas} cars will be phased out by 2035.|Mașinile pe benzină vor fi eliminate treptat până în 2035.|phased out
+pore over|a studia cu mare atenție|She spent hours poring over old maps.|A petrecut ore studiind cu atenție hărți vechi.|poring over
+rule out|a exclude (o posibilitate)|The police haven't ruled out murder.|Poliția n-a exclus crima.|ruled out
+scale back|a reduce (amploarea)|The company has scaled back its plans.|Compania și-a redus planurile.|scaled back
+shrug off|a trata cu indiferență, a ignora|She shrugged off the injury and kept playing.|A ignorat accidentarea și a continuat să joace.|shrugged off
+single out|a evidenția, a alege (dintr-un grup)|The teacher singled her out for praise.|Profesorul a lăudat-o în mod special.|singled her out
+spell out|a explica foarte clar, punct cu punct|Do I have to spell it out for you?|Trebuie să-ți explic literă cu literă?|spell it out
+stave off|a amâna, a ține la distanță (un rău)|We ate {biscuits|cookies} to stave off hunger.|Am mâncat biscuiți ca să ne ținem foamea în frâu.|stave off
+stem from|a proveni din, a-și avea originea în|Many of his problems stem from his childhood.|Multe dintre problemele lui își au originea în copilărie.|stem from
+tie in with|a se lega de, a corespunde cu|Her story doesn't tie in with the evidence.|Povestea ei nu se potrivește cu dovezile.|tie in with
+tip off|a da un pont (poliției, cuiva)|Someone tipped off the police about the robbery.|Cineva i-a dat poliției un pont despre jaf.|tipped off
+touch on|a atinge (pe scurt) un subiect|The lecture only touched on the issue of cost.|Prelegerea a atins doar în treacăt problema costului.|touched on
+usher in|a marca începutul, a inaugura|The internet ushered in a new era.|Internetul a marcat începutul unei noi ere.|ushered in
+water down|a dilua, a îndulci (un plan, o lege)|The proposals were watered down after protests.|Propunerile au fost îndulcite după proteste.|watered down
+whip up|a stârni (emoții); a pregăti repede (mâncare)|The speech whipped up anger among the crowd.|Discursul a stârnit furie în mulțime.|whipped up|Și: I'll whip up a quick lunch.
+bounce back|a-și reveni rapid|The economy bounced back after the crisis.|Economia și-a revenit rapid după criză.|bounced back
+drag on|a se prelungi (plictisitor)|The meeting dragged on for hours.|Ședința s-a prelungit ore întregi.|dragged on
+`, 'C1'),
 ];
 
 
@@ -370,3 +412,44 @@ MINI.adj.push(
   M4('Care e corect?', ['The test was absolutely impossible.', 'The test was very impossible.', 'The test was a bit impossible.'], 'The test was absolutely impossible.'),
 );
 
+
+// ---------------- C1
+const M5 = (q, opts, a, ex = '') => M(q, opts, a, ex, 'C1');
+MINI.art.push(
+  M5('She was appointed ___ head of the department.', ['–', 'the', 'a', 'an'], '–', 'După appoint/elect/name, funcția unică nu are articol.'),
+  M5('___ more you {practise|practice}, ___ easier it gets.', ['The / the', '– / –', 'A / the', 'The / –'], 'The / the', 'the + comparativ …, the + comparativ.'),
+  M5('He was ___ honest man, ___ quality that is rare in politics.', ['an / a', 'a / a', 'an / the', '– / a'], 'an / a', 'Apoziție: „o calitate” → a quality.'),
+  M5('___ Smiths have invited us to dinner.', ['The', '–', 'A', 'An'], 'The', 'Familia: the + nume la plural.'),
+  M5('I\'ve got ___ terrible headache.', ['a', '–', 'the', 'an'], 'a', 'a headache, a cold, a sore throat; dar: flu (fără articol, des).'),
+  M5('Is there ___ Mr Patel here?', ['a', 'the', '–', 'an'], 'a', '„Un oarecare domn Patel” (pe care nu-l cunoaștem).'),
+  M5('She\'s studying ___ history of ___ Roman Empire.', ['the / the', '– / the', 'the / –', '– / –'], 'the / the'),
+  M5('___ violence is never the answer.', ['–', 'The', 'A', 'An'], '–', 'Concept abstract în general.'),
+  M5('It was ___ sheer luck that we found it.', ['–', 'a', 'the', 'an'], '–', 'sheer luck — nenumărabil.'),
+  M5('He went to ___ prison to visit his brother. (în vizită, nu ca deținut)', ['the', '–', 'a', 'an'], 'the', 'go to prison = ca deținut; go to the prison = ca vizitator.'),
+);
+MINI.prep.push(
+  M5('There\'s been a sharp decline ___ the number of visitors.', ['in', 'of', 'at'], 'in'),
+  M5('The decision was taken ___ the grounds that it was too expensive.', ['on', 'in', 'for'], 'on'),
+  M5('Your success will depend ___ large part on your attitude.', ['in', 'on', 'at'], 'in', 'in large part = în mare parte.'),
+  M5('She is widely regarded ___ the best in her field.', ['as', 'like', 'for'], 'as'),
+  M5('He was acquitted ___ all charges.', ['of', 'from', 'for'], 'of'),
+  M5('The project is ___ risk of being {cancelled|canceled}.', ['at', 'in', 'on'], 'at', 'at risk of + -ing.'),
+  M5('The new law came ___ force in January.', ['into', 'in', 'to'], 'into', 'come into force = a intra în vigoare.'),
+  M5('She has an aptitude ___ languages.', ['for', 'in', 'to'], 'for'),
+  M5('The changes are ___ line with the new regulations.', ['in', 'on', 'at'], 'in', 'in line with = în conformitate cu.'),
+  M5('There is a growing demand ___ renewable energy.', ['for', 'of', 'on'], 'for'),
+  M5('He was charged ___ fraud.', ['with', 'of', 'for'], 'with', 'charge somebody WITH; accuse somebody OF.'),
+  M5('The plan is ___ no means perfect.', ['by', 'in', 'on'], 'by'),
+);
+MINI.adj.push(
+  M5('Care e corect?', ['She\'s every bit as talented as her sister.', 'She\'s every bit so talented as her sister.', 'She\'s each bit as talented than her sister.'], 'She\'s every bit as talented as her sister.'),
+  M5('Care e corect?', ['It was all the more impressive because he was injured.', 'It was all more impressive because he was injured.', 'It was the all more impressive because he was injured.'], 'It was all the more impressive because he was injured.'),
+  M5('Care e corect?', ['The sequel is nowhere near as good as the original.', 'The sequel is nowhere near good as the original.', 'The sequel is anywhere near as good than the original.'], 'The sequel is nowhere near as good as the original.'),
+  M5('Ordinea corectă:', ['a fascinating little-known nineteenth-century French novel', 'a French little-known fascinating nineteenth-century novel', 'a nineteenth-century fascinating French little-known novel'], 'a fascinating little-known nineteenth-century French novel', 'Părere – (descriere) – vârstă – origine.'),
+  M5('Care e corect?', ['It\'s a highly unlikely scenario.', 'It\'s a strongly unlikely scenario.', 'It\'s a heavily unlikely scenario.'], 'It\'s a highly unlikely scenario.', 'Colocație: highly unlikely.'),
+  M5('Care e corect?', ['I was bitterly disappointed.', 'I was heavily disappointed.', 'I was strongly disappointed.'], 'I was bitterly disappointed.'),
+  M5('Care e corect?', ['The people involved were interviewed.', 'The involved people were interviewed.'], 'The people involved were interviewed.', 'Unele adjective stau DUPĂ substantiv: the people involved/concerned, the members present.'),
+  M5('Care e corect?', ['Is there anything interesting in the paper?', 'Is there interesting anything in the paper?'], 'Is there anything interesting in the paper?', 'something/anything/nothing + adjectiv.'),
+  M5('Care e corect?', ['She looked as though she had seen a ghost.', 'She looked as though she has seen a ghost.', 'She looked like as she had seen a ghost.'], 'She looked as though she had seen a ghost.'),
+  M5('Care e corect?', ['He\'s considerably more experienced than me.', 'He\'s considerable more experienced than me.', 'He\'s very more experienced than me.'], 'He\'s considerably more experienced than me.'),
+);

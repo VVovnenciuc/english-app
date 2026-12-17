@@ -447,4 +447,115 @@ I can get by in Spanish, but I'm far from fluent.|Mă descurc în spaniolă, dar
 To some extent, I agree with you.|Într-o oarecare măsură, sunt de acord cu tine.
 It's never too late to learn something new.|Nu e niciodată prea târziu să înveți ceva nou.
 She passed with flying {colours|colors}.|A trecut cu brio.`) },
+// ---------------- C1
+{ id: 'k-c1-1', level: 'C1', title: 'Mind and identity — Minte și identitate', icon: '🧠',
+  goals: ['să vorbești nuanțat despre personalitate, psihologie și percepție', 'să folosești timpurile pentru politețe, iritare și distanță', 'să descrii obiceiuri și comportamente tipice (will/would, tend to)'],
+  topics: ['Psihologie și identitate', 'Percepție și gândire'], lessons: ['c1-01', 'c1-02'],
+  phrases: P(`
+I was wondering whether you'd have time for a quick chat.|Mă întrebam dacă ai avea timp pentru o discuție scurtă.
+He's always putting himself down — it's a confidence issue.|Mereu se subapreciază — e o problemă de încredere.
+With hindsight, I'd have handled it differently.|Privind în urmă, aș fi procedat altfel.
+She'll spend hours {analysing|analyzing} every little detail.|Poate petrece ore analizând fiecare mic detaliu.
+I had a gut feeling that something wasn't quite right.|Aveam o presimțire că ceva nu era chiar în regulă.
+It took me years to come to terms with it.|Mi-au trebuit ani să mă împac cu asta.
+People tend to see what they expect to see.|Oamenii au tendința să vadă ce se așteaptă să vadă.`) },
+{ id: 'k-c1-2', level: 'C1', title: 'Leading and negotiating — Leadership și negociere', icon: '🏢',
+  goals: ['să discuți despre leadership și organizații', 'să negociezi și să convingi cu nuanță', 'să exprimi probabilitatea și obligația cu modale nuanțate'],
+  topics: ['Leadership și organizații', 'Negociere și persuasiune', 'IT: arhitectură software'], lessons: ['c1-03', 'c1-04'],
+  phrases: P(`
+We might as well put our cards on the table.|Am putea la fel de bine să punem cărțile pe masă.
+I'm willing to meet you halfway on this.|Sunt dispus să facem un compromis aici.
+That's non-negotiable, I'm afraid.|Din păcate, asta nu e negociabil.
+It would seem that we've reached a stalemate.|S-ar părea că am ajuns într-un impas.
+She may well be the best leader we've ever had.|S-ar putea foarte bine să fie cel mai bun lider pe care l-am avut.
+To some extent, I see where you're coming from.|Într-o oarecare măsură, înțeleg punctul tău de vedere.
+A good manager leads by example and doesn't micromanage.|Un manager bun dă exemplu și nu controlează fiecare detaliu.`) },
+{ id: 'k-c1-3', level: 'C1', title: 'Science and ethics — Știință și etică', icon: '🧬',
+  goals: ['să dezbați dileme etice din știință și medicină', 'să folosești subjunctivul și structurile formale', 'să construiești condiționale avansate cu inversiune'],
+  topics: ['Știință și etică', 'Sănătate și bioetică', 'IT: inteligență artificială avansată'], lessons: ['c1-05', 'c1-06'],
+  phrases: P(`
+It is essential that patients be fully informed.|Este esențial ca pacienții să fie pe deplin informați.
+Had the trial been properly designed, the results would be conclusive.|Dacă studiul ar fi fost bine conceput, rezultatele ar fi concludente.
+Should you experience any side effects, stop taking the medicine.|Dacă aveți efecte secundare, opriți tratamentul.
+But for this breakthrough, millions would have died.|Fără această descoperire, milioane de oameni ar fi murit.
+Critics argue that it's a slippery slope.|Criticii susțin că e o pantă alunecoasă.
+The evidence so far is inconclusive.|Dovezile de până acum sunt neconcludente.
+Where should we draw the line?|Unde ar trebui să tragem linia?`) },
+{ id: 'k-c1-4', level: 'C1', title: 'Power and society — Putere și societate', icon: '⚖️',
+  goals: ['să analizezi politica, puterea și inegalitatea', 'să folosești inversiunea pentru efect retoric', 'să subliniezi idei cu cleft sentences și fronting'],
+  topics: ['Politică și putere', 'Inegalitate și justiție socială'], lessons: ['c1-07', 'c1-08'],
+  phrases: P(`
+Never before has the gap between rich and poor been so wide.|Niciodată până acum prăpastia dintre bogați și săraci n-a fost atât de mare.
+Not only did the reform fail, but it also made things worse.|Nu numai că reforma a eșuat, dar a și înrăutățit lucrurile.
+What worries me most is the lack of accountability.|Ce mă îngrijorează cel mai mult e lipsa de responsabilitate.
+It's not that I distrust politicians; it's just that I've heard it all before.|Nu că n-aș avea încredere în politicieni, doar că am mai auzit toate astea.
+The government did a complete U-turn.|Guvernul a făcut o întoarcere completă la 180 de grade.
+We need a level playing field for everyone.|Avem nevoie de condiții egale pentru toată lumea.
+Little did they know how unpopular the policy would be.|Nici nu bănuiau cât de nepopulară avea să fie politica.`) },
+{ id: 'k-c1-5', level: 'C1', title: 'The global economy — Economia globală', icon: '🌍',
+  goals: ['să discuți despre economie, consum și marketing', 'să pui accent cu do/did, the very, whatsoever', 'să eviți repetițiile prin elipsă și substituție'],
+  topics: ['Economie globală', 'Consum și marketing', 'IT: DevOps și fiabilitate'], lessons: ['c1-09', 'c1-10'],
+  phrases: P(`
+We do need to tighten our belts this year.|Chiar trebuie să strângem cureaua anul acesta.
+There's no evidence whatsoever that it works.|Nu există absolut nicio dovadă că funcționează.
+“Will prices keep rising?” “I'm afraid so.”|„Vor continua să crească prețurile?” „Mă tem că da.”
+The free gift is just a marketing gimmick.|Cadoul gratuit e doar un truc de marketing.
+Always read the fine print before you sign anything.|Citește mereu clauzele scrise mărunt înainte să semnezi ceva.
+Our costs are higher than those of our competitors.|Costurile noastre sunt mai mari decât cele ale concurenților.
+That's the very thing I was trying to avoid.|Exact asta încercam să evit.`) },
+{ id: 'k-c1-6', level: 'C1', title: 'Media and persuasion — Media și persuasiune', icon: '📰',
+  goals: ['să analizezi critic mass-media și discursul public', 'să scrii în stil academic folosind nominalizarea', 'să construiești și să combați argumente'],
+  topics: ['Media și discurs public', 'Retorică și argumentare', 'Adverbe și nuanțe'], lessons: ['c1-11', 'c1-12'],
+  phrases: P(`
+The minister is alleged to have leaked the report.|Se presupune că ministrul a divulgat raportul.
+That's a sweeping statement — can you back it up?|E o generalizare — o poți susține cu ceva?
+Let me play devil's advocate for a moment.|Lasă-mă să fac pe avocatul diavolului pentru o clipă.
+The evidence is purely anecdotal.|Dovezile sunt pur anecdotice.
+The decision to cut funding came as a surprise to everyone.|Decizia de a reduce finanțarea a fost o surpriză pentru toată lumea.
+Social media can easily become an echo chamber.|Rețelele sociale pot deveni ușor o cameră de ecou.
+I take everything I read online with a pinch of salt.|Iau cu rezerve tot ce citesc online.`) },
+{ id: 'k-c1-7', level: 'C1', title: 'Arts and literature — Arte și literatură', icon: '🎭',
+  goals: ['să scrii o recenzie nuanțată despre o carte, un film sau o expoziție', 'să legi ideile prin construcții participiale', 'să folosești relative avansate (all of whom, in which case)'],
+  topics: ['Arte și critică', 'Literatură și stil', 'Adjective nuanțate (C1)'], lessons: ['c1-13', 'c1-14'],
+  phrases: P(`
+Having read the book, I found the film rather disappointing.|După ce am citit cartea, filmul mi s-a părut destul de dezamăgitor.
+The novel is a gripping read, albeit a little long.|Romanul se citește cu sufletul la gură, deși e cam lung.
+It's widely regarded as her masterpiece.|E considerată în general capodopera ei.
+The ending is poignant without being sentimental.|Finalul e emoționant fără a fi siropos.
+She wrote six novels, the best of which is her first.|A scris șase romane, dintre care cel mai bun e primul.
+Beauty is in the eye of the beholder.|Frumusețea e în ochii privitorului.
+The plot is a bit far-fetched, but the acting is superb.|Intriga e cam greu de crezut, dar jocul actorilor e superb.`) },
+{ id: 'k-c1-8', level: 'C1', title: 'Sustainable futures — Un viitor sustenabil', icon: '🌱',
+  goals: ['să discuți despre mediu, urbanism și sustenabilitate', 'să folosești structuri verbale avansate (it\'s high time, would rather)', 'să faci comparații fine (nowhere near, every bit as)'],
+  topics: ['Mediu și sustenabilitate', 'Urbanism și infrastructură', 'Colocații (C1)'], lessons: ['c1-15', 'c1-16'],
+  phrases: P(`
+It's high time we took climate change seriously.|E cu adevărat timpul să luăm în serios schimbările climatice.
+Recycling alone is nowhere near enough.|Reciclarea singură nu e nici pe departe suficientă.
+I'd rather the council spent the money on cycle lanes.|Aș prefera ca primăria să cheltuie banii pe piste de biciclete.
+Rising sea levels pose a serious threat to coastal cities.|Creșterea nivelului mării reprezintă o amenințare serioasă pentru orașele de coastă.
+We need to strike a balance between growth and conservation.|Trebuie să găsim un echilibru între creștere și conservare.
+Electric cars are every bit as practical as {petrol|gas} ones.|Mașinile electrice sunt la fel de practice ca cele pe benzină.
+The damage may already be irreversible.|Pagubele ar putea fi deja ireversibile.`) },
+{ id: 'k-c1-9', level: 'C1', title: 'Law, conflict and memory — Lege, conflict și memorie', icon: '🏛️',
+  goals: ['să vorbești despre justiție, conflicte și istorie', 'să exprimi concesia și cauza în stil formal', 'să folosești colocații puternice'],
+  topics: ['Drept și conflict', 'Istorie și memorie', 'IT: etică digitală și reglementare'], lessons: ['c1-17', 'c1-18'],
+  phrases: P(`
+Much as I respect the court, I think the verdict was wrong.|Oricât de mult respect instanța, cred că verdictul a fost greșit.
+Notwithstanding the ceasefire, fighting continued in the north.|În ciuda încetării focului, luptele au continuat în nord.
+Everyone has the right to due process.|Toată lumea are dreptul la un proces echitabil.
+In retrospect, the treaty laid the foundations for peace.|Privind în urmă, tratatul a pus bazele păcii.
+Those who forget history are bound to repeat it.|Cei care uită istoria sunt sortiți s-o repete.
+The war still shapes the country's collective memory.|Războiul încă modelează memoria colectivă a țării.
+The fine print contained a loophole.|Clauzele mărunte conțineau o portiță de scăpare.`) },
+{ id: 'k-c1-10', level: 'C1', title: 'Mastering English — Stăpânirea limbii', icon: '🎯',
+  goals: ['să folosești idiomuri și expresii fixe natural', 'să alegi verbe formale în locul celor uzuale (facilitate, entail)', 'să formezi cuvinte complexe (prefixe, sufixe, schimbări de accent)'],
+  topics: ['Verbe formale (C1)', 'Idiomuri și expresii (C1)', 'Cuvinte de legătură formale (C1)'], lessons: ['c1-19', 'c1-20'],
+  phrases: P(`
+Let's address the elephant in the room.|Hai să vorbim despre problema pe care toată lumea o evită.
+Learning a language involves a steep learning curve.|Învățarea unei limbi presupune mult de învățat într-un timp scurt.
+You've hit the nail on the head.|Ai pus punctul pe i.
+What exactly does the role entail?|Ce presupune exact rolul?
+On balance, the pros outweigh the cons.|Cântărind totul, avantajele depășesc dezavantajele.
+By and large, I'm happy with my progress.|În general, sunt mulțumit de progresul meu.
+Mistakes are a blessing in disguise — you learn from them.|Greșelile sunt un rău spre bine — înveți din ele.`) },
 ];
