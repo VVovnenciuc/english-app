@@ -225,4 +225,115 @@ Paper is made from wood.|Hârtia se face din lemn.
 Do you have any pets? — Yes, a dog and two cats.|Ai animale de companie? — Da, un câine și două pisici.
 I'm not afraid of spiders. — Neither am I.|Nu mi-e frică de păianjeni. — Nici mie.
 What's the weather going to be like tomorrow?|Cum o să fie vremea mâine?`) },
+// ------------------------------------------------------------------ B1
+{ id: 'k-b1-1', level: 'B1', title: 'Relationships — Relații', icon: '💞',
+  goals: ['să vorbești despre relații și familie', 'să descrii caracterul cuiva în detaliu', 'să spui de cât timp faci ceva'],
+  topics: ['Relații și familie', 'Caracter și comportament'], lessons: ['b1-01', 'b1-02'],
+  phrases: P(`
+We've known each other since primary school.|Ne cunoaștem din școala primară.
+I've been seeing someone for a few months.|Ies cu cineva de câteva luni.
+We get on really well — we have a lot in common.|Ne înțelegem foarte bine — avem multe în comun.
+They fell out, but they've made up now.|S-au certat, dar acum s-au împăcat.
+She's very reliable — you can always count on her.|E foarte serioasă — te poți baza mereu pe ea.
+To be honest, I find him a bit arrogant.|Sincer să fiu, mi se pare cam arogant.
+How long have you two been together?|De cât timp sunteți împreună?`) },
+{ id: 'k-b1-2', level: 'B1', title: 'Crime stories — Povești polițiste', icon: '🕵️',
+  goals: ['să povestești un incident în ordine', 'să folosești timpurile povestirii', 'să vorbești despre infracțiuni și lege'],
+  topics: ['Crimă și lege', 'Verbe utile (B1)'], lessons: ['b1-03', 'b1-04'],
+  phrases: P(`
+When I got back, someone had broken into my car.|Când m-am întors, cineva îmi spărsese mașina.
+I'd like to report a theft.|Aș vrea să raportez un furt.
+I was walking home when I saw two men running.|Mergeam spre casă când am văzut doi bărbați alergând.
+I didn't see his face — it all happened so fast.|Nu i-am văzut fața — totul s-a întâmplat atât de repede.
+He denied taking the money.|A negat că a luat banii.
+In the end, the police caught him.|Până la urmă, poliția l-a prins.
+Luckily, nobody was hurt.|Din fericire, nimeni n-a fost rănit.`) },
+{ id: 'k-b1-3', level: 'B1', title: 'Lifestyle — Stil de viață și locuință', icon: '🏘️',
+  goals: ['să compari obiceiuri vechi și noi', 'să vorbești despre locuință și cartier', 'să faci planuri cu propoziții de timp'],
+  topics: ['Locuință și cartier', 'Obiceiuri și stil de viață'], lessons: ['b1-05', 'b1-06'],
+  phrases: P(`
+I used to live in the city centre, but now I live in the suburbs.|Locuiam în centru, dar acum stau la periferie.
+I'm still getting used to the noise.|Încă mă obișnuiesc cu zgomotul.
+We're looking for a two-bedroom flat to rent.|Căutăm un apartament cu două dormitoare de închiriat.
+Does the rent include bills?|Chiria include utilitățile?
+I'll let you know as soon as I hear from the landlord.|Îți spun imediat ce primesc vești de la proprietar.
+I've taken up running to keep fit.|M-am apucat de alergat ca să mă mențin în formă.
+I'm trying to cut down on sugar.|Încerc să reduc zahărul.`) },
+{ id: 'k-b1-4', level: 'B1', title: 'Money and dreams — Bani și visuri', icon: '💰',
+  goals: ['să vorbești despre bani și economii', 'să imaginezi situații ireale (if I had…)', 'să exprimi regrete și dorințe (wish)'],
+  topics: ['Bani și finanțe', 'Visuri și ambiții'], lessons: ['b1-07', 'b1-09'],
+  phrases: P(`
+If I won the lottery, I'd travel around the world.|Dacă aș câștiga la loto, aș călători în jurul lumii.
+I wish I had more time for myself.|Aș vrea să am mai mult timp pentru mine.
+We can't afford a new car at the moment.|Nu ne permitem o mașină nouă momentan.
+I'm saving up for a trip to Japan.|Strâng bani pentru o excursie în Japonia.
+Could you lend me twenty euros until Friday?|Mi-ai putea împrumuta douăzeci de euro până vineri?
+It was a real bargain!|A fost un adevărat chilipir!
+If I were you, I'd go for it.|Eu în locul tău aș încerca.`) },
+{ id: 'k-b1-5', level: 'B1', title: 'At work — La muncă', icon: '💼',
+  goals: ['să vorbești despre job și carieră', 'să redai ce a spus cineva', 'să participi la o discuție și să-ți spui părerea'],
+  topics: ['Locul de muncă (B1)', 'Comunicare și discuții'], lessons: ['b1-11', 'b1-12'],
+  phrases: P(`
+I'm applying for a job as a project manager.|Aplic pentru un post de manager de proiect.
+My boss told me I'd get a pay rise next year.|Șeful mi-a spus că voi primi o mărire de salariu anul viitor.
+She asked me if I had any experience in sales.|M-a întrebat dacă am experiență în vânzări.
+Sorry to interrupt, but could I just say something?|Scuze că întrerup, dar aș putea spune ceva?
+I see your point, but I'm not sure I agree.|Înțeleg ce vrei să spui, dar nu sunt sigur că sunt de acord.
+Could you clarify what you mean?|Ai putea clarifica ce vrei să spui?
+The deadline is next Friday.|Termenul limită e vinerea viitoare.`) },
+{ id: 'k-b1-6', level: 'B1', title: 'Our world — Mediul și știința', icon: '🌍',
+  goals: ['să discuți probleme de mediu', 'să descrii procese și descoperiri (pasiv)', 'să faci ipoteze cu condiționale'],
+  topics: ['Mediu și climă', 'Știință și invenții'], lessons: ['b1-13', 'b1-08'],
+  phrases: P(`
+More and more energy is being produced from the sun and wind.|Tot mai multă energie se produce din soare și vânt.
+The telephone was invented in the 19th century.|Telefonul a fost inventat în secolul al XIX-lea.
+If we don't act now, many species will become extinct.|Dacă nu acționăm acum, multe specii vor dispărea.
+If everyone recycled, we would produce much less waste.|Dacă toată lumea ar recicla, am produce mult mai puține deșeuri.
+Research shows that cycling is good for your health.|Cercetările arată că mersul cu bicicleta e bun pentru sănătate.
+It is believed that the climate is changing faster than expected.|Se crede că clima se schimbă mai repede decât se aștepta.
+What can we do to reduce our carbon footprint?|Ce putem face ca să ne reducem amprenta de carbon?`) },
+{ id: 'k-b1-7', level: 'B1', title: 'Travel and culture — Călătorii și cultură', icon: '🗺️',
+  goals: ['să vorbești despre călătorii și obiceiuri', 'să ceri informații politicos', 'să vorbești despre ce s-ar fi întâmplat (condiționalul 3)'],
+  topics: ['Călătorii și turism (B1)', 'Cultură și tradiții'], lessons: ['b1-10', 'b1-19'],
+  phrases: P(`
+Could you tell me where the nearest cash machine is?|Îmi puteți spune unde e cel mai apropiat bancomat?
+Do you know what time the museum opens?|Știți la ce oră se deschide muzeul?
+If we'd booked earlier, we would have got a cheaper flight.|Dacă am fi rezervat mai devreme, am fi prins un zbor mai ieftin.
+The view was breathtaking, wasn't it?|Priveliștea a fost uluitoare, nu-i așa?
+It's a local custom to bring a small gift.|E un obicei local să aduci un mic cadou.
+We prefer places off the beaten track.|Preferăm locurile ferite de turiști.
+Is breakfast included?|Micul dejun e inclus?`) },
+{ id: 'k-b1-8', level: 'B1', title: 'Body and mind — Sănătate și emoții', icon: '🩺',
+  goals: ['să explici simptome mai complexe', 'să faci deducții (must be, can\'t be)', 'să vorbești despre ce ai făcut sau ar fi trebuit să faci'],
+  topics: ['Sănătate și medicină (B1)', 'Emoții și stări (B1)'], lessons: ['b1-15', 'b1-16'],
+  phrases: P(`
+I've had a terrible cough for over a week.|Am o tuse groaznică de peste o săptămână.
+I think I've sprained my ankle — it's really swollen.|Cred că mi-am scrântit glezna — e foarte umflată.
+Are there any side effects?|Are efecte secundare?
+You must be exhausted after such a long journey.|Trebuie să fii epuizat după un drum atât de lung.
+I should have gone to the doctor earlier.|Ar fi trebuit să merg mai devreme la doctor.
+I felt really homesick at first.|La început mi-a fost tare dor de casă.
+I'm so relieved it's nothing serious.|Sunt atât de ușurat că nu e nimic grav.`) },
+{ id: 'k-b1-9', level: 'B1', title: 'Tech life — Tehnologie și IT', icon: '💻',
+  goals: ['să vorbești despre gadgeturi și securitate online', 'să lucrezi în echipă (sarcini, termene, feedback)', 'să spui ce ai pus pe alții să facă (have something done)'],
+  topics: ['Tehnologie și gadgeturi', 'IT: dezvoltare software', 'IT: date și securitate', 'IT: lucru în echipă'], lessons: ['b1-14', 'b1-18'],
+  phrases: P(`
+I had my screen replaced last week.|Mi-am schimbat ecranul săptămâna trecută (la service).
+Have you tried turning it off and on again?|Ai încercat să-l oprești și să-l pornești din nou?
+Remember to back up your files.|Nu uita să-ți faci copii de rezervă ale fișierelor.
+I'll share my screen so you can see the bug.|Îmi partajez ecranul ca să vezi bugul.
+Is the project still on track?|Mai e proiectul în grafic?
+Could you review my changes before lunch?|Poți să-mi revizuiești modificările înainte de prânz?
+Don't click on that link — it looks like phishing.|Nu da clic pe linkul ăla — pare phishing.`) },
+{ id: 'k-b1-10', level: 'B1', title: 'Media and society — Media și societate', icon: '📰',
+  goals: ['să discuți știri și probleme sociale', 'să legi ideile într-un text argumentativ', 'să dai informații în plus (propoziții relative)'],
+  topics: ['Știri și media', 'Societate și politică', 'Adjective utile (B1)', 'Cuvinte de legătură (B1)'], lessons: ['b1-17', 'b1-20'],
+  phrases: P(`
+Did you see the news this morning?|Ai văzut știrile azi-dimineață?
+You shouldn't believe everything you read online.|N-ar trebui să crezi tot ce citești online.
+On the one hand it's cheaper; on the other hand, it takes longer.|Pe de o parte e mai ieftin; pe de altă parte, durează mai mult.
+In my opinion, public transport should be free.|După părerea mea, transportul public ar trebui să fie gratuit.
+The mayor, who was elected last year, promised more parks.|Primarul, care a fost ales anul trecut, a promis mai multe parcuri.
+Although it's a serious problem, nobody talks about it.|Deși e o problemă serioasă, nimeni nu vorbește despre ea.
+That's a fair point.|E un argument valid.`) },
 ];
