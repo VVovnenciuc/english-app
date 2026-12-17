@@ -1,16 +1,16 @@
 import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
-import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL, PHRASAL, MINI, POS, irregularPlural, answersOf } from './data.js';
+import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL, PHRASAL, MINI, POS, irregularPlural, answersOf, ROLEPLAYS, SPEAKING } from './data.js';
 import { VARIANT } from './variant.js';
-import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission } from './native.js';
+import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission, canListen, listen, stopListening } from './native.js';
+import { compareSpeech } from './speech.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
 import * as C from './conj.js';
 import * as Lex from './lexicon.js';
 import TABLES from '../data/tables.js';
 import APP_VERSION from './version.js';
-import { ROLEPLAYS, SPEAKING } from '../data/speaking.js';
 const { IRREG } = C;
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -1998,10 +1998,12 @@ function PronHub() {
   const mp = prStat('mp');
   view.innerHTML = `<p class="muted small">Sunetele grele pentru vorbitorii de română. Atinge orice cuvânt subliniat ca să-l auzi, repetă cu voce tare, apoi testează-ți urechea pe perechi minimale (cuvinte care diferă printr-un singur sunet).</p>
     <button class="step ${mp.best !== undefined ? 'done' : ''}" id="mp"><span class="ic">${mp.best !== undefined ? '✅' : '🎧'}</span><span class="st"><b>Test de auz: ${allPairs().length} perechi minimale</b><span class="muted">15 aleatorii · ship/sheep, think/sink, west/vest…${mp.best !== undefined ? ` · cel mai bun ${Math.round(mp.best * 100)}%` : ''}</span></span><span class="chev">›</span></button>
+    ${canListen() ? (() => { const ms = prStat('ms'); return `<button class="step ${ms.best !== undefined ? 'done' : ''}" id="ms"><span class="ic">${ms.best !== undefined ? '✅' : '🎤'}</span><span class="st"><b>Test de rostire: spune cuvântul</b><span class="muted">10 cuvinte din perechi · microfonul verifică dacă s-a înțeles cuvântul corect${ms.best !== undefined ? ` · cel mai bun ${Math.round(ms.best * 100)}%` : ''}</span></span><span class="chev">›</span></button>`; })() : ''}
     <h3 class="sec">Lecții</h3>
     ${PRON.map((l) => { const s = prStat(l.id); return `<button class="step ${s.best !== undefined ? 'done' : ''}" data-pr="${l.id}"><span class="ic">${s.best !== undefined ? '✅' : '🗣️'}</span><span class="st"><b>${esc(l.title)}</b><span class="muted">${esc(l.sub)}${s.best !== undefined ? ` · ${Math.round(s.best * 100)}%` : ''}</span></span><span class="chev">›</span></button>`; }).join('')}
     <p class="muted small">Sfat: dacă vocea sună robotic, instalează vocea engleză de calitate înaltă din Setări → Audio.</p>`;
   $('#mp').onclick = () => go(PairsPractice);
+  if ($('#ms')) $('#ms').onclick = () => go(PairsSay);
   $$('[data-pr]').forEach((b) => b.onclick = () => go(PronLesson, b.dataset.pr));
 }
 PronHub.tab = 'lessons';
@@ -2029,6 +2031,41 @@ async function PairsPractice() {
   await finishWithEnd(tok, sum, { title: 'Test de auz' });
 }
 PairsPractice.tab = 'lessons';
+// rostire: elevul spune un cuvânt dintr-o pereche minimală; e corect dacă microfonul aude cuvântul, nu perechea lui
+async function PairsSay() {
+  setTitle('🎤 Test de rostire'); const tok = navToken;
+  const known = new Set(WORDS.map((w) => w.en.toLowerCase()));
+  const items = shuffle(allPairs()).slice(0, 10).map(({ p }) => { const k = known.has(p[0]) !== known.has(p[1]) ? (known.has(p[0]) ? 0 : 1) : Math.random() < 0.5 ? 0 : 1; return { w: p[k], other: p[1 - k], ro: p[k + 2] }; });
+  let ok = 0;
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i]; let res = null;
+    const r = await screen(tok, `${progressHTML({ i, n: items.length, label: '🎤 Rostire' })}
+      <div class="card center"><div class="tag">Spune cuvântul</div><p class="word">${esc(it.w)}</p><p class="muted small">${esc(it.ro || '')} · nu: <i>${esc(it.other)}</i></p>
+        <div class="row playbar"><button class="ghost say" data-say="${esc(it.w)}">🔊 Model</button>${micBtn('mic', '🎤 Spune')}</div><div id="spk"></div></div>
+      <div class="row"><button id="skip" class="ghost">Sari peste</button><button id="nx" class="primary" disabled>Mai departe →</button></div>`, (done) => {
+      bindSay();
+      bindMic('mic', (m) => {
+        const t = words1(it.w), o = words1(it.other);
+        const heard = m.map(words1);
+        const good = heard.slice(0, 3).some((h) => h.includes(t)) && !(heard[0].includes(o) && !heard[0].includes(t));
+        res = res === null ? good : res || good;
+        $('#spk').innerHTML = `<p class="big ${good ? 'okw' : 'badw'}">${good ? '✅ Corect!' : '❌ Am auzit altceva'}</p><p class="muted small">Am înțeles: „${esc(m[0])}”${good ? '' : ' — ascultă modelul și mai încearcă.'}</p>`;
+        $('#nx').disabled = false;
+      });
+      $('#skip').onclick = () => done(false); $('#nx').onclick = () => done(!!res);
+    });
+    if (r === null || r === undefined) return;
+    if (r) ok++;
+    St.recordAttempt('ms', !!r, r ? null : { q: 'Rostire: ' + it.w, given: '', exp: it.w, why: `se confundă cu „${it.other}”` });
+  }
+  prSave('ms', ok / items.length); St.addXP(ok); St.save();
+  await screen(tok, `<div class="card center"><div class="big-emoji">${ok >= 8 ? '🏆' : ok >= 5 ? '👍' : '💪'}</div><h2>Test de rostire</h2><div class="score">${ok}/${items.length}</div>
+    <p class="muted small">Recunoașterea vocală nu e perfectă: un cuvânt izolat se confundă ușor. Contează progresul de la o zi la alta.</p><div class="xpwin">⭐ +${ok} puncte</div></div>
+    <button id="fin" class="primary wide">Gata</button>`, (d) => { $('#fin').onclick = d; });
+  back();
+}
+PairsSay.tab = 'lessons';
+const words1 = (s) => String(s || '').toLowerCase().replace(/[^a-z' ]+/g, ' ').trim().split(/\s+/).join(' ');
 
 
 // ---------------------------------------------------------------- GRAMATICĂ: hub, timpuri, verbe neregulate
@@ -2340,7 +2377,7 @@ function itemsForRule(rule, n) {
   if (rule.startsWith('tx:') && TEXT[rule.slice(3)]) return textQuestions(TEXT[rule.slice(3)], true).slice(0, n);
   if (rule === 'ff') return friendItems(n);
   if (rule === 'rg') return regionalItems(n);
-  if (rule === 'mp') return shuffle(allPairs()).slice(0, n).map(({ p }) => pairItem(p, 'mp'));
+  if (rule === 'mp' || rule === 'ms') return shuffle(allPairs()).slice(0, n).map(({ p }) => pairItem(p, 'mp'));
   if (rule.startsWith('pr:') && PRONL[rule.slice(3)]) return shuffle(pronItems(PRONL[rule.slice(3)])).slice(0, n);
   if (rule.startsWith('cu:') && CULT[rule.slice(3)]) return shuffle(CULT[rule.slice(3)].quiz).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
   if (rule.startsWith('tr:') && TRAP[rule.slice(3)]) return shuffle(TRAP[rule.slice(3)].exercises).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
@@ -2462,12 +2499,12 @@ function Teacher() {
     </div>
     <div id="chat" class="chat">${chat.length ? chat.map(bubble).join('') : '<div class="muted center">Întreabă orice despre engleză sau alege o acțiune de mai sus.</div>'}</div>
     <div class="composer">
-      <div class="row"><textarea id="msg" rows="2" placeholder="Scrie (în română sau engleză)…" autocapitalize="sentences"></textarea><button id="send" class="primary">➤</button></div>
+      <div class="row"><textarea id="msg" rows="2" placeholder="Scrie (în română sau engleză)…" autocapitalize="sentences"></textarea>${micBtn('tmic', '🎤')}<button id="send" class="primary">➤</button></div>
     </div>`;
   const box = $('#chat');
   box.scrollTop = box.scrollHeight;
   setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 50);
-  const msg = $('#msg');
+  const msg = $('#msg'); micInto('tmic', msg);
   $('#send').onclick = () => { const t = msg.value.trim(); if (t) { msg.value = ''; send(t); } };
   $$('.quick button').forEach((b) => b.onclick = () => action(b.dataset.a));
 }
@@ -2583,7 +2620,7 @@ function skillProfile() {
     { k: 'listen', ic: '🎧', name: 'Ascultare', v: listen, d: `${tx.filter((t) => t.listen !== undefined).length} texte ascultate`, go: () => go(TextList) },
     { k: 'dict', ic: '✍️', name: 'Dictare', v: dict, d: `${tx.filter((t) => t.dict !== undefined).length} dictări`, go: () => go(TextList) },
     { k: 'write', ic: '📝', name: 'Scriere', v: write, d: `${wr.length} texte evaluate`, go: () => go(WritingList) },
-    { k: 'pron', ic: '🗣️', name: 'Auz și pronunție', v: aggAcc((r) => r === 'mp' || r.startsWith('pr:')), d: 'perechi minimale', go: () => go(PronHub) },
+    { k: 'pron', ic: '🗣️', name: 'Auz și pronunție', v: aggAcc((r) => r === 'mp' || r === 'ms' || r.startsWith('pr:')), d: 'perechi minimale', go: () => go(PronHub) },
     { k: 'trap', ic: '🪤', name: 'Capcane RO→EN', v: aggAcc((r) => r === 'ff' || r.startsWith('tr:')), d: 'falși prieteni și greșeli tipice', go: () => go(TrapHub) },
   ];
 }
@@ -2785,6 +2822,26 @@ function Settings() {
 }
 
 // ---------------------------------------------------------------- VORBIRE
+// microfon: buton care ascultă o replică și o trimite mai departe (variantele recunoscute)
+function micBtn(id, label = '🎤 Vorbește') { return canListen() ? `<button id="${id}" class="ghost mic">${label}</button>` : ''; }
+function bindMic(id, onText) {
+  const b = $('#' + id); if (!b) return;
+  const lab = b.innerHTML;
+  b.onclick = async () => {
+    if (b.classList.contains('rec')) { stopListening(); return; }
+    stopSpeech(); b.classList.add('rec'); b.innerHTML = '⏺ Te ascult… (atinge = stop)';
+    try { const m = await listen(); if (!m.length) toast('Nu te-am auzit. Încearcă din nou.'); else if (b.isConnected) onText(m); }
+    catch (e) { toast('🎤 ' + e.message); }
+    b.classList.remove('rec'); b.innerHTML = lab;
+  };
+}
+// adaugă textul dictat într-un câmp
+function micInto(id, ta) { bindMic(id, (m) => { const v = ta.value.trim(); ta.value = (v ? v + ' ' : '') + m[0].charAt(0).toUpperCase() + m[0].slice(1); ta.dispatchEvent(new Event('input')); ta.focus(); }); }
+function speechResHTML(r) {
+  const verdict = r.score >= 95 ? '😎 Excelent!' : r.score >= 70 ? '🙂 Bine — aproape tot s-a înțeles.' : r.score >= 40 ? '😕 Parțial — repetă cuvintele roșii.' : '🔁 Mai încearcă, mai rar și mai clar.';
+  return `<div class="spres"><div class="score">${r.score}%</div><p class="big">${r.tokens.map((t) => `<span class="${t.ok ? 'okw' : 'badw'}">${esc(t.w)}</span>`).join(' ')}</p>
+    <p class="small">${verdict}</p><p class="muted small">Am înțeles: „${esc(r.said)}”</p></div>`;
+}
 function spStat() { return St.S().speak || (St.S().speak = {}); }
 function SpeakHub() {
   setTitle('Vorbire');
@@ -2794,7 +2851,8 @@ function SpeakHub() {
     <h3 class="sec">🔁 Shadowing <span class="muted small">(fără AI)</span></h3>
     <div class="card"><p class="small">Asculți o propoziție, o repeți imediat cu voce tare, imitând ritmul și intonația. Cea mai simplă metodă pentru pronunție și fluență.</p>
       <div class="chips lvchips">${LEVEL_ORDER.map((l) => `<button class="chip ${l === lvl ? 'on' : ''}" data-sh="${l}">${l}</button>`).join('')}</div>
-      <p class="muted small">${s.shadow ? `${s.shadow} propoziții repetate până acum` : 'Alege nivelul ca să începi (10 propoziții).'}</p></div>
+      <p class="muted small">${s.shadow ? `${s.shadow} propoziții repetate până acum` : 'Alege nivelul ca să începi (10 propoziții).'}${s.mic ? ` · ${s.mic} rostite la microfon, în medie ${Math.round(s.micSum / s.mic)}% înțeles` : ''}</p>
+      ${canListen() ? '' : '<p class="muted small">🎤 Verificarea cu microfonul funcționează în aplicația Android (sau în Chrome).</p>'}</div>
     ${ROLEPLAYS.length ? `<h3 class="sec">🎭 Role-play cu Profesorul AI</h3>
     ${ai ? '' : '<p class="muted small">Necesită cheia API (Setări → Profesor AI). Fără ea poți vedea situațiile și frazele utile.</p>'}` : ''}
     ${ROLEPLAYS.map((r) => `<button class="step" data-rp="${r.id}"><span class="ic">${r.icon}</span><span class="st"><b>${r.level} · ${esc(r.title)}</b><span class="muted">${s[r.id] ? `cel mai bun: ${s[r.id].best}%` : esc(r.goals.length + ' obiective')}</span></span><span class="chev">›</span></button>`).join('')}
@@ -2825,12 +2883,18 @@ async function ShadowRun(level) {
     const r = await screen(tok, `${progressHTML({ i, n: items.length, label: 'Shadowing' })}
       <div class="card center"><div class="tag">Ascultă → repetă cu voce tare</div>
         <div class="row playbar"><button class="primary say" data-say="${esc(it.en)}">▶ Din nou</button><button class="ghost say" data-say="${esc(it.en)}" data-rate="0.6">🐢</button><button class="ghost say" data-say="${esc(it.en)}" data-rate="1.15">⚡</button></div>
-        <p class="muted small">1. Ascultă fără să citești. 2. Repetă imediat, de 2–3 ori, imitând melodia. 3. Abia apoi verifică textul.</p>
+        <p class="muted small">1. Ascultă fără să citești. 2. Repetă imediat, de 2–3 ori, imitând melodia. 3. ${canListen() ? 'Apasă 🎤 și spune propoziția — vezi ce cuvinte s-au înțeles.' : 'Abia apoi verifică textul.'}</p>
+        ${micBtn('mic', '🎤 Spune propoziția')}<div id="spk"></div>
         <button id="show" class="linkbtn">👁 Arată textul</button>
-        <div id="txt" hidden><p class="big">${esc(it.en)}</p><p class="muted">${esc(it.ro)}</p></div></div>
+        <div id="txt" hidden><p class="big" id="txten">${esc(it.en)}</p><p class="muted">${esc(it.ro)}</p></div></div>
       <p class="center small">Cum a mers?</p>
       <div class="row rate"><button class="r1" data-r="1">😕 Greu</button><button class="r3" data-r="2">🙂 Bine</button><button class="r4" data-r="3">😎 Ușor</button></div>`, (done) => {
       $('#show').onclick = () => { $('#txt').hidden = false; $('#show').remove(); };
+      bindMic('mic', (m) => {
+        const r = compareSpeech(it.en, m); $('#spk').innerHTML = speechResHTML(r);
+        $('#txt').hidden = false; $('#txten').hidden = true; if ($('#show')) $('#show').style.display = 'none';
+        const s = spStat(); s.mic = (s.mic || 0) + 1; s.micSum = (s.micSum || 0) + r.score; St.save();
+      });
       $$('[data-r]').forEach((b) => b.onclick = () => done(+b.dataset.r));
     });
     if (r === null || r === undefined) return;
@@ -2852,7 +2916,7 @@ function RolePlay(id) {
   view.innerHTML = `<div class="card"><div class="tag">${r.level} · role-play</div><h2>${esc(r.title)}</h2><p>${esc(r.setting)}</p>
       <h4>Obiectivele tale</h4><ul>${r.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
       <h4>Fraze utile</h4><div class="phr">${r.phrases.map((p) => `<span class="chip say" data-say="${esc(p)}">${esc(p)}</span>`).join('')}</div>
-      <p class="muted small">Scrie ca și cum ai vorbi — propoziții scurte, naturale. Spune-le și cu voce tare. La final primești o evaluare strictă.</p></div>
+      <p class="muted small">${canListen() ? 'Vorbește la 🎤 (textul apare în casetă, îl poți corecta) sau scrie' : 'Scrie ca și cum ai vorbi'} — propoziții scurte, naturale. La final primești o evaluare strictă.</p></div>
     ${ai ? '<button id="go" class="primary wide">▶ Începe conversația</button>' : '<div class="card muted small">Pentru conversație ai nevoie de cheia API: Setări → Profesor AI.</div>'}`;
   if (ai) $('#go').onclick = () => { back(); go(RolePlayChat, id); };
 }
@@ -2870,11 +2934,11 @@ function RolePlayChat(id) {
   view.innerHTML = `<div class="card small"><b>Obiective:</b> ${r.goals.map(esc).join(' · ')}</div>
     <div id="chat" class="chat"></div>
     <div class="card form"><textarea id="rin" rows="3" placeholder="Răspunde în engleză…" spellcheck="false"></textarea>
-      <div class="row"><button id="snd" class="primary">Trimite</button><button id="end" class="ghost">🏁 Termină și evaluează</button></div></div>`;
+      <div class="row">${micBtn('rmic', '🎤')}<button id="snd" class="primary">Trimite</button><button id="end" class="ghost">🏁 Termină și evaluează</button></div></div>`;
   const box = $('#chat');
   const show = (m) => { box.insertAdjacentHTML('beforeend', m.role === 'assistant' ? `<div class="msg assistant"><span class="say" data-say="${esc(m.content)}">🔊</span> ${esc(m.content)}</div>` : `<div class="msg user">${esc(m.content)}</div>`); };
   show(msgs[0]); say(r.start);
-  const inp = $('#rin');
+  const inp = $('#rin'); micInto('rmic', inp);
   let busy = false;
   $('#snd').onclick = async () => {
     const text = inp.value.trim(); if (!text || busy) return;
@@ -2919,10 +2983,10 @@ function SprechenTask(id) {
       <h4>Fraze utile</h4><div class="phr">${t.phrases.map((p) => `<span class="chip say" data-say="${esc(p)}">${esc(p)}</span>`).join('')}</div></div>
     <div class="card"><h3>1. Pregătește-te (1–2 min), apoi vorbește cu voce tare</h3>
       <div class="row"><button id="tmr" class="ghost">⏱ Pornește cronometrul 2:00</button><span id="clk" class="muted"></span></div>
-      <h3>2. Scrie ce ai spus</h3>${editorHTML(s[id]?.draft || '')}
+      <h3>2. ${canListen() ? 'Spune-o la 🎤 (se transcrie) sau scrie ce ai spus' : 'Scrie ce ai spus'}</h3>${micBtn('smic', '🎤 Vorbește (adaugă la text)')}${editorHTML(s[id]?.draft || '')}
       <div class="row"><button id="model" class="ghost">👁 Răspunsul-model</button>${ai ? '<button id="eval" class="primary">🧑‍🏫 Evaluează (AI)</button>' : '<button id="self" class="primary">✓ Am exersat</button>'}</div></div>
     <div id="res"></div>`;
-  bindEditor(null, (v) => { s[id] = { ...(s[id] || {}), draft: v }; St.save(); });
+  micInto('smic', bindEditor(null, (v) => { s[id] = { ...(s[id] || {}), draft: v }; St.save(); }));
   let iv = null;
   $('#tmr').onclick = () => { clearInterval(iv); let left = 120; const upd = () => { $('#clk').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; }; upd(); iv = setInterval(() => { if (tok !== navToken) { clearInterval(iv); return; } left--; upd(); if (left <= 0) { clearInterval(iv); $('#clk').textContent = '⏰ Timpul a expirat — vorbește!'; } }, 1000); };
   $('#model').onclick = () => { $('#res').innerHTML = `<div class="card"><h3>Răspuns-model</h3>${t.model.split('\n').map((p) => `<p class="say" data-say="${esc(p)}">${esc(p)}</p>`).join('')}<p class="muted small">Atinge un paragraf ca să-l asculți, apoi repetă-l (shadowing).</p></div>`; };

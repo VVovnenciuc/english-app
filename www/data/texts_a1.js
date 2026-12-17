@@ -137,6 +137,7 @@ Vorbim curând,
 Ines`,
   q: [
     ['tf', 'Ines was nervous on her first day.', 'Ines a fost emoționată în prima zi.', true],
+    ['tf', 'Her desk is next to the door.', 'Masa ei e lângă ușă.', false],
     ['mc', 'Where is Kate from?', 'De unde e Kate?', ['Australia', 'Egypt', 'China']],
     ['mc', 'What was the problem?', 'Care a fost problema?', ['the password', 'the printer', 'the desk']],
     ['mc', 'How long was the meeting?', 'Cât a durat ședința?', ['two hours', 'one hour', 'all day']],

@@ -12,7 +12,7 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 | 5 | C1 | ✅ gata | 1.0.5 |
 | 6 | Examene Cambridge (A2 Key, B1 Preliminary, B2 First, C1 Advanced) + test de plasare | ✅ gata (release) | 1.0.6 |
 | 7 | Capcane RO→EN, cultură UK/US, pronunție | ✅ gata (release) | 1.0.7 |
-| 8 | Vorbire (role-play, Speaking) + finisare | ○ | |
+| 8 | Vorbire (role-play, Speaking, microfon) + finisare | ✅ gata (release) | 1.0.8 |
 
 ## Etapa 1 — ce există
 - **Motor**: `www/js/` (din deutsch-app): FSRS, sesiunea zilei, curs pe capitole, antrenament, profesor AI, statistici, căutare, dicționar la atingere.
@@ -69,6 +69,17 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - **Pronunție** (`pronunciation.js`): 11 lecții (th, w/v, ship/sheep + u lung/scurt, æ/e/ʌ, schwa + forme slabe, accentul cuvântului, -ed, -s, litere mute, h și ng, UK vs US), 41 de perechi minimale, 62 de exerciții.
 - În lecții, `ul.ex` = rând citit cu voce (partea dinainte de „ — ” trebuie să fie engleză); listele explicative în română folosesc `<ul>` simplu.
 
+## Etapa 8 — ce s-a adăugat (vorbire + finisare)
+- **Role-play-uri** (`speaking.js`, `ROLEPLAYS`): 20 (4 pe nivel A1–C1): cafenea, prezentare, haine, drumul; hotel, medic, restaurant, chirie; interviu, reclamație, weekend, zbor anulat; mărire de salariu, vecin, dezbatere, incident IT; pitch la investitor, feedback dificil, interviu radio, mediere. AI-ul joacă rolul (`role`), la final evaluare strictă pe obiective.
+- **Cambridge Speaking** (`SPEAKING`): 16 sarcini — A2 Key Part 1–2, B1 Preliminary Part 1–4, B2 First Part 1–4, C1 Advanced Part 1–4 (+1), fiecare cu puncte, fraze utile și răspuns-model.
+- Ambele trec acum prin `localize` (importate din `data.js`), deci au marcaj `{GB|US}`.
+- **Microfon / recunoaștere vocală**: plugin `@capacitor-community/speech-recognition@8` (permisiunea RECORD_AUDIO vine din manifestul pluginului; în browser: Web Speech API). `native.js`: `canListen()`, `listen()`, `stopListening()`. `speech.js`: `compareSpeech(țintă, variante)` — aliniere cuvânt cu cuvânt (contracții, numere, ortografie GB/US), scor 0–100.
+  - Shadowing: 🎤 „Spune propoziția” → cuvintele înțelese verde/roșu + scor; media se vede în hub.
+  - Pronunție: „Test de rostire” (10 cuvinte din perechile minimale; corect dacă se aude cuvântul, nu perechea lui; regula `ms`).
+  - Dictare 🎤 în role-play, examen oral și chatul cu Profesorul AI.
+- Finisare: T/F fals adăugat în t-a1-9; test UI cu microfon simulat (Playwright, `Object.defineProperty(window, 'SpeechRecognition', …)` — Chromium are deja API-ul real).
+- Teste noi: role-play/sarcini complete (≥4 role-play pe nivel, ≥3 sarcini A2–C1, model ≥40 cuvinte, fără marcaj rămas), `compareSpeech`.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.
@@ -80,4 +91,4 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Semnare: doar din GitHub Secrets (`SIGNING.md`).
 
 ## Următorul pas
-Etapa 8: vorbire (role-play-uri, sarcini Speaking Cambridge în `speaking.js` — acum „0 role-play-uri · 0 sarcini”) + finisare. Versiune 1.0.8.
+Toate cele 8 etape sunt gata (1.0.8). Idei pentru versiuni viitoare: mai multe role-play-uri/sarcini Speaking, evaluarea pronunției direct din audio, mai multe texte de ascultare.

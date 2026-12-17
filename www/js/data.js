@@ -1,11 +1,12 @@
 // Încărcarea și indexarea conținutului (vocabular, lecții, verbe). Engleză GB/US: vezi variant.js.
 import { VOCAB_SOURCES, LESSON_SOURCES, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI } from '../data/index.js';
 import { V, alts, localize } from './variant.js';
+import { ROLEPLAYS, SPEAKING } from '../data/speaking.js';
 import { anOf } from './check.js';
 
 localize(LESSON_SOURCES); localize(CHAPTERS); localize(TEXTS); localize(EXAMS); localize(WRITING);
-localize(FRIENDS); localize(TRAP_LESSONS); localize(CULTURE); localize(PRON); localize(PHRASAL); localize(MINI);
-export { LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI };
+localize(FRIENDS); localize(TRAP_LESSONS); localize(CULTURE); localize(PRON); localize(PHRASAL); localize(MINI); localize(ROLEPLAYS); localize(SPEAKING);
+export { LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, ROLEPLAYS, SPEAKING };
 
 export const WORDS = [];
 export const WORD = {};
@@ -103,6 +104,7 @@ export function ruleTitle(rule) {
     : rule === 'ff' ? 'Falși prieteni'
     : rule === 'rg' ? 'Cuvinte UK · US'
     : rule === 'mp' ? 'Perechi minimale (auz)'
+    : rule === 'ms' ? 'Perechi minimale (rostire)'
     : rule.startsWith('pr:') && PRONL[rule.slice(3)] ? `Pronunție · ${PRONL[rule.slice(3)].title}`
     : rule.startsWith('cu:') && CULT[rule.slice(3)] ? `Cultură · ${CULT[rule.slice(3)].title}`
     : rule.startsWith('tr:') && TRAP[rule.slice(3)] ? `Capcană · ${TRAP[rule.slice(3)].title}` : rule);

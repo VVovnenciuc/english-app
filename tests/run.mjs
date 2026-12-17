@@ -1,7 +1,7 @@
 // Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
 globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
 globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
-const { WORDS, LESSONS, GITEM, POS, pluralOf, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI } = await import('../www/js/data.js');
+const { WORDS, LESSONS, GITEM, POS, pluralOf, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, ROLEPLAYS, SPEAKING } = await import('../www/js/data.js');
 const { schedule, retrievability } = await import('../www/js/fsrs.js');
 const { check, dictCheck, norm } = await import('../www/js/check.js');
 const Gen = await import('../www/js/gen.js');
@@ -232,6 +232,31 @@ console.log(`Generate OK: ${gens.length}`);
   }
   let miss = 0; for (const t of TEXTS) for (const tok of L.tokens(t.en).filter(L.isWord)) if (!L.lookup(tok)) { miss++; wrn('dicționar: necunoscut ' + tok); }
   console.log(`Dicționar: ${miss} cuvinte din texte fără intrare`);
+}
+// vorbire: role-play-uri, sarcini Speaking, compararea rostirii
+{
+  const LV = ['A1', 'A2', 'B1', 'B2', 'C1']; const ids2 = new Set();
+  for (const r of ROLEPLAYS) {
+    if (ids2.has(r.id)) err('role-play duplicat ' + r.id); ids2.add(r.id);
+    for (const k of ['level', 'icon', 'title', 'setting', 'role', 'start']) if (!r[k]) err(`role-play ${r.id}: lipsește ${k}`);
+    if (!LV.includes(r.level)) err('role-play nivel greșit ' + r.id);
+    if (r.goals.length < 3 || r.phrases.length < 4) err(`role-play ${r.id}: prea puține obiective/fraze`);
+    if (/[{}|]/.test([r.title, r.setting, r.role, r.start, ...r.goals, ...r.phrases].join(' '))) err('marcaj GB/US rămas în ' + r.id);
+  }
+  for (const lv of LV) if (ROLEPLAYS.filter((r) => r.level === lv).length < 4) err('role-play: sub 4 la nivelul ' + lv);
+  for (const t of SPEAKING) {
+    if (ids2.has(t.id)) err('sarcină duplicată ' + t.id); ids2.add(t.id);
+    for (const k of ['level', 'title', 'teil', 'en', 'ro', 'model']) if (!t[k]) err(`speaking ${t.id}: lipsește ${k}`);
+    if (t.points.length < 3 || t.phrases.length < 4) err(`speaking ${t.id}: prea puține puncte/fraze`);
+    const n = t.model.split(/\s+/).length; if (n < 40) err(`speaking ${t.id}: model prea scurt (${n})`);
+    if (/[{}|]/.test([t.title, t.en, t.ro, t.model, ...t.points, ...t.phrases].join(' '))) err('marcaj GB/US rămas în ' + t.id);
+  }
+  for (const lv of ['A2', 'B1', 'B2', 'C1']) if (SPEAKING.filter((t) => t.level === lv).length < 3) err('speaking: sub 3 sarcini la ' + lv);
+  const { compareSpeech } = await import('../www/js/speech.js');
+  const cases = [["I'm going to the centre at 5 o'clock.", 'I am going to the center at five oclock', 100], ['Could we have the bill, please?', 'could we have the bill please', 100], ['Could we have the bill, please?', 'could you have a pill please', 50]];
+  for (const [t, said, min] of cases) { const r = compareSpeech(t, [said]); if (min === 100 ? r.score < 100 : r.score >= min) err(`compareSpeech „${t}” / „${said}” = ${r.score}`); }
+  if (compareSpeech('I live in London.', ['xyz', 'I live in London']).score !== 100) err('compareSpeech: nu alege cea mai bună variantă');
+  console.log(`Vorbire: ${ROLEPLAYS.length} role-play-uri, ${SPEAKING.length} sarcini Speaking`);
 }
 console.log(fail ? `\n${fail} ERORI` : '\n✅ Toate testele au trecut', warn ? `(${warn} avertismente, V=1 pentru detalii)` : '');
 process.exit(fail ? 1 : 0);

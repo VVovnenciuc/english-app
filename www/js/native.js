@@ -71,3 +71,37 @@ export async function scheduleReminders({ hour = 19, streak = 0, doneToday = fal
     if (list.length) await LN.schedule({ notifications: list });
   } catch (e) { console.error('notif', e); }
 }
+
+// ---- recunoaștere vocală (microfon): plugin nativ pe Android, Web Speech API în browser
+const SR = isNative ? registerPlugin('SpeechRecognition') : null;
+const WebSR = !isNative ? (globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition) : null;
+export const canListen = () => !!(SR || WebSR);
+let webRec = null;
+// ascultă o replică; întoarce variantele recunoscute (cea mai probabilă prima)
+export async function listen({ lang = LANG, max = 5 } = {}) {
+  if (SR) {
+    const { available } = await SR.available().catch(() => ({ available: false }));
+    if (!available) throw new Error('Recunoașterea vocală nu e disponibilă pe telefon (instalează/activează aplicația Google).');
+    let p = await SR.checkPermissions().catch(() => ({}));
+    if (p.speechRecognition !== 'granted') p = await SR.requestPermissions().catch(() => ({}));
+    if (p.speechRecognition !== 'granted') throw new Error('Permite accesul la microfon (Setări Android → Aplicații → VV English → Permisiuni).');
+    const r = await SR.start({ language: lang, maxResults: max, partialResults: false, popup: false });
+    if (r && r.status === 'error') throw new Error(r.message || 'Nu te-am auzit.');
+    return (r && r.matches) || [];
+  }
+  if (WebSR) {
+    return new Promise((resolve, reject) => {
+      const rec = new WebSR(); webRec = rec;
+      rec.lang = lang; rec.maxAlternatives = max; rec.interimResults = false; rec.continuous = false;
+      let got = [];
+      rec.onresult = (e) => { got = Array.from(e.results[0] || []).map((a) => a.transcript); };
+      rec.onerror = (e) => reject(new Error(e.error === 'no-speech' ? 'Nu te-am auzit. Încearcă din nou.' : e.error === 'not-allowed' ? 'Permite accesul la microfon.' : 'Eroare microfon: ' + e.error));
+      rec.onend = () => { webRec = null; resolve(got); };
+      rec.start();
+    });
+  }
+  throw new Error('Microfonul nu e disponibil aici.');
+}
+export async function stopListening() {
+  try { if (SR) await SR.stop(); else if (webRec) webRec.stop(); } catch (e) { /* ignore */ }
+}
