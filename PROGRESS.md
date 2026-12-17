@@ -11,7 +11,7 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 | 4 | B2 | ✅ gata | 1.0.4 |
 | 5 | C1 | ✅ gata | 1.0.5 |
 | 6 | Examene Cambridge (A2 Key, B1 Preliminary, B2 First, C1 Advanced) + test de plasare | ✅ gata (release) | 1.0.6 |
-| 7 | Capcane RO→EN, cultură UK/US, pronunție | ○ | |
+| 7 | Capcane RO→EN, cultură UK/US, pronunție | ✅ gata (release) | 1.0.7 |
 | 8 | Vorbire (role-play, Speaking) + finisare | ○ | |
 
 ## Etapa 1 — ce există
@@ -63,6 +63,12 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Teste noi: ≥12 exerciții `use`/examen, mc cu răspunsul printre opțiuni, key word transformation conține cuvântul-cheie, ≥3 Reading + 2 Listening, model de scriere în limitele de lungime, toate cele 4 examene prezente.
 - Formatul unui exercițiu de examen: `{ t: 'type'|'mc', part, q (HTML permis: <br>, <b>), a: [...], opts?, ex? }`; texte ca în `texts_*.js` dar fără `ch`/`dict`, id-uri `x-<nivel>-r1/l1`.
 
+## Etapa 7 — ce s-a adăugat (capcane, cultură, pronunție)
+- **Capcane RO→EN** (`traps.js`): 46 de falși prieteni (`{en, right, wrong, instead, ex, exRo, src}`: actual, actually, eventually, sensible, library, magazine, sympathetic, agenda, fabric, lecture, camera, pretend, nervous…) + 12 lecții de greșeli tipice (106 exerciții): I am agree/be vs have, since 5 years, informations/nenumărabile, make/do, prepoziții traduse literal, articole, întrebări și dubla negație, if/when + prezent, say/tell-borrow/lend-learn/teach, posesivul, expresii traduse literal, adjectiv/adverb.
+- **Cultură** (`culture.js`): 12 teme UK/US (politețe britanică, small talk și bacșiș în SUA, viața în UK/SUA, bani-măsuri-date-ore, sărbători UK/US, muncă: CV/interviu/e-mail, școală, țări și instituții, mâncare/restaurant, transport) cu 77 de întrebări + 60 de cuvinte UK·US (REGIONAL).
+- **Pronunție** (`pronunciation.js`): 11 lecții (th, w/v, ship/sheep + u lung/scurt, æ/e/ʌ, schwa + forme slabe, accentul cuvântului, -ed, -s, litere mute, h și ng, UK vs US), 41 de perechi minimale, 62 de exerciții.
+- În lecții, `ul.ex` = rând citit cu voce (partea dinainte de „ — ” trebuie să fie engleză); listele explicative în română folosesc `<ul>` simplu.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.
@@ -74,4 +80,4 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Semnare: doar din GitHub Secrets (`SIGNING.md`).
 
 ## Următorul pas
-Etapa 7: capcane RO→EN (`traps.js`: falși prieteni actual/eventually/sensible/library…, greșeli tipice I am agree/since 5 years/informations/make-do), cultură UK/US (`culture.js`), pronunție (`pronunciation.js`: th, w/v, ship/sheep, schwa, accent, -ed/-s, litere mute, UK vs US). UI-ul există; secțiunile sunt ascunse cât datele sunt goale. Versiune 1.0.7.
+Etapa 8: vorbire (role-play-uri, sarcini Speaking Cambridge în `speaking.js` — acum „0 role-play-uri · 0 sarcini”) + finisare. Versiune 1.0.8.
