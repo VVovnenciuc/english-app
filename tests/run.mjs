@@ -52,6 +52,10 @@ for (const ch of CHAPTERS) {
 for (const l of LESSONS) if (!lessonUse[l.id]) err('lecție în niciun capitol: ' + l.id); else if (lessonUse[l.id] > 1) err('lecție în mai multe capitole: ' + l.id);
 const orphan = WORDS.filter((w) => WORD_CH[w.id] === undefined);
 if (orphan.length) err(`${orphan.length} cuvinte în niciun capitol, ex: ` + [...new Set(orphan.map((w) => w.level + ':' + w.topic))].slice(0, 10).join(', '));
+for (const lv of new Set(CHAPTERS.map((c) => c.level))) {
+  const n = LESSONS.filter((l) => l.level === lv).length, w = WORDS.filter((x) => x.level === lv).length;
+  if (n < 20 || w < 500) err(`nivel ${lv} incomplet: ${n} lecții, ${w} cuvinte`);
+}
 console.log(`Capitole: ${CHAPTERS.length}`);
 
 // texte de citit / ascultat
@@ -200,7 +204,8 @@ console.log(`Generate OK: ${gens.length}`);
   const ex = (id, fn, k) => fn(C.VERB[id])[k][0];
   const want = [['go', C.presSimple, 2, 'goes'], ['study', C.presSimple, 2, 'studies'], ['play', C.presSimple, 2, 'plays'], ['watch', C.presSimple, 2, 'watches'], ['have', C.presSimple, 2, 'has'], ['be', C.presSimple, 0, 'am'],
     ['run', C.presCont, 0, 'am running'], ['make', C.presCont, 2, 'is making'], ['lie', C.presCont, 5, 'are lying'], ['stop', C.pastSimple, 0, 'stopped'], ['study', C.pastSimple, 0, 'studied'], ['go', C.pastSimple, 3, 'went'],
-    ['be', C.pastSimple, 2, 'was'], ['be', C.pastSimple, 3, 'were'], ['go', C.presPerf, 2, 'has gone'], ['work', C.presSimpleNeg, 2, 'doesn\'t work']];
+    ['be', C.pastSimple, 2, 'was'], ['be', C.pastSimple, 3, 'were'], ['go', C.presPerf, 2, 'has gone'], ['work', C.presSimpleNeg, 2, 'doesn\'t work'],
+    ['work', C.presPerfCont, 2, 'has been working'], ['go', C.pastPerf, 0, 'had gone'], ['go', C.cond, 0, 'would go'], ['see', C.condPerf, 0, 'would have seen']];
   for (const [id, fn, k, exp] of want) { if (!C.VERB[id]) { err('verb lipsă ' + id); continue; } const got = ex(id, fn, k); if (got !== exp) err(`${id}[${k}] = ${got}, așteptat ${exp}`); }
   console.log(`Verbe: ${C.IRREG.length} neregulate + ${C.VERBS.length - C.IRREG.length} regulate · ${C.TENSES.length} timpuri`);
 }

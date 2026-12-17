@@ -91,6 +91,48 @@ go off|a suna (alarma); a se strica (mâncarea)|My alarm went off at six.|Alarma
 come across|a da peste (din întâmplare)|I came across an old photo of my parents.|Am dat peste o poză veche cu părinții mei.|came across
 take part in|a lua parte la|Thirty schools took part in the competition.|Treizeci de școli au participat la concurs.|took part in
 `, 'A2'),
+...PV(`
+bring up|a crește (un copil); a aduce vorba despre|She was brought up by her aunt in Lagos.|A fost crescută de mătușa ei în Lagos.|brought up|Și: Don't bring up politics at dinner. (nu aduce vorba)
+fall out|a se certa (și a nu mai vorbi)|I fell out with my neighbour over the parking space.|M-am certat cu vecinul din cauza locului de parcare.|fell out|fall out with somebody.
+make up|a se împăca; a inventa|They had a big argument, but they made up the next day.|S-au certat rău, dar s-au împăcat a doua zi.|made up|Și: He made up an excuse. (a inventat o scuză)
+break up|a se despărți|Lena and Tom broke up after five years.|Lena și Tom s-au despărțit după cinci ani.|broke up|break up with somebody.
+put up with|a suporta, a tolera|I can't put up with this noise any longer.|Nu mai pot suporta zgomotul ăsta.|put up with
+look up to|a admira, a respecta|I've always looked up to my older sister.|Mereu am admirat-o pe sora mea mai mare.|looked up to|Opusul: look down on (a disprețui).
+look down on|a privi de sus, a disprețui|Don't look down on people with less money.|Nu-i privi de sus pe cei cu mai puțini bani.|look down on
+let down|a dezamăgi (pe cineva)|I promised to help, and I won't let you down.|Am promis că te ajut și n-o să te dezamăgesc.|let you down
+turn up|a apărea, a veni|Only five people turned up to the meeting.|Doar cinci oameni au venit la ședință.|turned up|Și: Turn up the music. (dă mai tare)
+take after|a semăna cu (o rudă)|She takes after her father — they're both stubborn.|Seamănă cu tatăl ei — amândoi sunt încăpățânați.|takes after
+get away|a scăpa; a pleca în vacanță|The thieves got away in a red car.|Hoții au scăpat cu o mașină roșie.|got away|Și: We need to get away for a few days.
+break into|a pătrunde prin efracție|Someone broke into our garage last night.|Cineva ne-a spart garajul azi-noapte.|broke into
+get away with|a scăpa nepedepsit|He cheated in the exam and got away with it.|A copiat la examen și a scăpat nepedepsit.|got away with
+carry on|a continua|Carry on — I didn't mean to interrupt.|Continuă — n-am vrut să te întrerup.|Carry on|carry on + -ing: She carried on working.
+set up|a înființa; a instala|She set up her own company in 2018.|Și-a înființat propria firmă în 2018.|set up|Și: Can you help me set up the printer?
+take over|a prelua (controlul, o firmă)|A big American company took over the business.|O mare companie americană a preluat afacerea.|took over
+take on|a angaja; a-și asuma|The restaurant is taking on new staff for the summer.|Restaurantul angajează personal nou pentru vară.|taking on|Și: Don't take on too much work.
+turn down|a refuza (o ofertă)|He turned down the job because the salary was too low.|A refuzat jobul pentru că salariul era prea mic.|turned down
+point out|a atrage atenția asupra, a sublinia|She pointed out a mistake in my report.|Mi-a atras atenția asupra unei greșeli din raport.|pointed out
+come up with|a veni cu (o idee)|We need to come up with a better plan.|Trebuie să venim cu un plan mai bun.|come up with
+go through|a trece prin (o perioadă grea); a parcurge|He went through a difficult time after the divorce.|A trecut printr-o perioadă grea după divorț.|went through|Și: Let's go through the report together.
+run out|a se termina (o rezervă)|My patience is running out!|Mi se termină răbdarea!|running out|run out OF something: We've run out of time.
+cut down on|a reduce (consumul de)|I'm trying to cut down on coffee.|Încerc să reduc cafeaua.|cut down on
+take up|a se apuca de (un hobby)|My dad took up painting when he retired.|Tata s-a apucat de pictură când s-a pensionat.|took up
+get over|a-și reveni după (o boală, o despărțire)|It took her months to get over the flu.|I-au trebuit luni să-și revină după gripă.|get over
+come down with|a se îmbolnăvi de (ceva ușor)|I think I'm coming down with a cold.|Cred că mă ia o răceală.|coming down with
+pass out|a leșina|It was so hot that a man passed out on the train.|Era atât de cald că un bărbat a leșinat în tren.|passed out
+cut down|a tăia (copaci)|They cut down the old trees to build a car park.|Au tăiat copacii bătrâni ca să construiască o parcare.|cut down
+die out|a dispărea (o specie, un obicei)|Many old traditions are dying out.|Multe tradiții vechi dispar.|dying out
+use up|a consuma complet|We've used up all the hot water.|Am consumat toată apa caldă.|used up
+sort out|a rezolva, a pune în ordine|Don't worry, I'll sort out the problem.|Nu-ți face griji, rezolv eu problema.|sort out
+look into|a investiga, a analiza|The police are looking into the robbery.|Poliția investighează jaful.|looking into
+drop out|a abandona (școala, un curs)|He dropped out of university after a year.|A abandonat facultatea după un an.|dropped out|drop out OF something.
+back up|a face copie de rezervă; a susține|Always back up your work.|Fă mereu copie de rezervă a muncii tale.|back up|Și: My colleagues backed me up. (m-au susținut)
+log on|a se conecta (la un sistem)|I can't log on to the company network.|Nu mă pot conecta la rețeaua firmei.|log on|Același sens ca log in.
+shut down|a închide (un calculator, o firmă)|Save your work before you shut down the computer.|Salvează-ți munca înainte să închizi calculatorul.|shut down
+keep up with|a ține pasul cu|It's hard to keep up with new technology.|E greu să ții pasul cu tehnologia nouă.|keep up with
+catch up|a recupera, a ajunge din urmă|I missed a week of classes, so I need to catch up.|Am lipsit o săptămână de la cursuri, așa că trebuie să recuperez.|catch up|Și: Let's meet and catch up! (să ne povestim noutățile)
+end up|a ajunge (până la urmă) să|We got lost and ended up in a different town.|Ne-am rătăcit și am ajuns până la urmă în alt oraș.|ended up|end up + -ing: I ended up paying for everyone.
+put off|a amâna|Don't put off going to the dentist.|Nu amâna mersul la dentist.|put off|put off + -ing.
+`, 'B1'),
 ];
 
 
@@ -202,4 +244,45 @@ MINI.adj.push(
   M2('Ordinea corectă:', ['the first three days', 'the three first days'], 'the first three days', 'Ordinalul (first) înaintea numărului.'),
   M2('Care e corect?', ['I\'m bored. The film is boring.', 'I\'m boring. The film is bored.'], 'I\'m bored. The film is boring.', '-ed = cum te simți; -ing = ce produce sentimentul.'),
   M2('Care e corect?', ['The news was surprising.', 'The news was surprised.'], 'The news was surprising.'),
+);
+
+// ---------------- B1
+const M3 = (q, opts, a, ex = '') => M(q, opts, a, ex, 'B1');
+MINI.art.push(
+  M3('She plays ___ piano beautifully.', ['the', '–', 'a', 'an'], 'the', 'Instrumente muzicale: the piano, the guitar.'),
+  M3('He plays ___ tennis every weekend.', ['–', 'the', 'a', 'an'], '–', 'Sporturi: fără articol.'),
+  M3('___ rich should pay more tax.', ['The', '–', 'A', 'Some'], 'The', 'the + adjectiv = un grup de oameni: the rich, the poor, the elderly.'),
+  M3('My sister is studying ___ medicine.', ['–', 'the', 'a', 'an'], '–', 'Materii, discipline: fără articol.'),
+  M3('They live in ___ United States.', ['the', '–', 'a', 'an'], 'the', 'the + țări cu States, Kingdom, Republic: the UK, the USA, the Czech Republic.'),
+  M3('We climbed ___ Mount Snowdon.', ['–', 'the', 'a', 'an'], '–', 'Un singur munte: fără articol. Lanțuri: the Alps, the Andes.'),
+  M3('It\'s ___ most beautiful city I\'ve ever seen.', ['the', 'a', '–', 'an'], 'the'),
+  M3('She goes to ___ church on Sundays.', ['–', 'the', 'a', 'an'], '–', 'go to church / school / bed / work — pentru scopul obișnuit.'),
+  M3('I\'ll meet you at ___ church. It\'s next to the bank.', ['the', '–', 'a', 'an'], 'the', 'Clădirea anume, nu scopul ei.'),
+  M3('What ___ beautiful day!', ['a', '–', 'the', 'an'], 'a', 'What + a + substantiv numărabil la singular.'),
+);
+MINI.prep.push(
+  M3('I\'m not used ___ getting up so early.', ['to', 'with', 'at'], 'to', 'be used to + -ing.'),
+  M3('She succeeded ___ passing the exam.', ['in', 'to', 'at'], 'in'),
+  M3('He apologised ___ being late.', ['for', 'about', 'of'], 'for'),
+  M3('I\'m responsible ___ the marketing team.', ['for', 'of', 'about'], 'for'),
+  M3('We\'re looking forward ___ the holidays.', ['to', 'for', 'at'], 'to'),
+  M3('She insisted ___ paying for dinner.', ['on', 'to', 'for'], 'on'),
+  M3('He was accused ___ stealing the money.', ['of', 'for', 'about'], 'of'),
+  M3('I\'m proud ___ you.', ['of', 'for', 'about'], 'of'),
+  M3('Prices have increased ___ ten percent.', ['by', 'with', 'of'], 'by', 'increase BY (cu cât) — nu „with”.'),
+  M3('There\'s been an increase ___ crime.', ['in', 'of', 'at'], 'in'),
+  M3('We\'ll finish the project ___ Friday. (cel târziu vineri)', ['by', 'until', 'till'], 'by', 'by = cel târziu la; until = până (continuu).'),
+  M3('I\'ll wait ___ six o\'clock, then I\'m leaving.', ['until', 'by', 'to'], 'until'),
+);
+MINI.adj.push(
+  M3('Ordinea corectă:', ['a beautiful old Italian leather bag', 'an old beautiful Italian leather bag', 'a leather beautiful old Italian bag'], 'a beautiful old Italian leather bag', 'Părere – vârstă – origine – material.'),
+  M3('Ordinea corectă:', ['a huge round wooden table', 'a wooden huge round table', 'a round huge wooden table'], 'a huge round wooden table', 'Mărime – formă – material.'),
+  M3('Ordinea corectă:', ['an amazing new Japanese sports car', 'a new amazing Japanese sports car', 'an amazing Japanese new sports car'], 'an amazing new Japanese sports car'),
+  M3('Ordinea corectă:', ['a lovely little white cottage', 'a little lovely white cottage', 'a white lovely little cottage'], 'a lovely little white cottage'),
+  M3('Care e corect?', ['I was so disappointed with the film.', 'I was so disappointing with the film.'], 'I was so disappointed with the film.'),
+  M3('Care e corect?', ['The instructions were confusing.', 'The instructions were confused.'], 'The instructions were confusing.'),
+  M3('Care e corect?', ['It was such a long journey.', 'It was so a long journey.'], 'It was such a long journey.', 'such a + adjectiv + substantiv; so + adjectiv.'),
+  M3('Care e corect?', ['She\'s not old enough to drive.', 'She\'s not enough old to drive.'], 'She\'s not old enough to drive.', 'enough stă DUPĂ adjectiv.'),
+  M3('Care e corect?', ['a ten-minute walk', 'a ten-minutes walk'], 'a ten-minute walk', 'Adjectivele compuse cu număr nu au plural.'),
+  M3('Care e corect?', ['He\'s the least patient person I know.', 'He\'s the less patient person I know.'], 'He\'s the least patient person I know.'),
 );
