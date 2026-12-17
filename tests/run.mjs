@@ -1,0 +1,218 @@
+// Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
+globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
+globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
+const { WORDS, LESSONS, GITEM, POS, pluralOf, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI } = await import('../www/js/data.js');
+const { schedule, retrievability } = await import('../www/js/fsrs.js');
+const { check, dictCheck, norm } = await import('../www/js/check.js');
+const Gen = await import('../www/js/gen.js');
+const St = await import('../www/js/store.js');
+
+let fail = 0, warn = 0;
+const err = (m) => { fail++; console.log('❌', m); };
+const wrn = (m) => { warn++; if (process.env.V) console.log('⚠️', m); };
+
+// vocabular
+const ids = new Set();
+for (const w of WORDS) {
+  if (ids.has(w.id)) err('id duplicat ' + w.id); ids.add(w.id);
+  if (!w.ex || !w.exRo) err('fără exemplu: ' + w.id);
+  if (!POS[w.pos]) err('parte de vorbire necunoscută: ' + w.id + ' ' + w.pos);
+  if (/[{}|]/.test(w.en + w.ex + w.ex2 + w.forms.join())) err('marcaj GB/US rămas: ' + w.id);
+  if (w.type === 'n' && !/\s/.test(w.en) && !pluralOf(w)) err('substantiv fără plural: ' + w.id);
+}
+const dupEn = {}; WORDS.forEach((w) => { const k = w.en.toLowerCase() + '|' + w.pos; (dupEn[k] ||= []).push(w.pack); });
+Object.entries(dupEn).filter(([, v]) => v.length > 1).forEach(([k, v]) => wrn(`cuvânt repetat: ${k} (${v})`));
+const cz = WORDS.filter((w) => clozeOf(w)).length;
+const noEx2 = WORDS.filter((w) => !w.ex2 || !w.ex2Ro);
+if (noEx2.length) err(`${noEx2.length} cuvinte fără a doua propoziție: ` + noEx2.slice(0, 15).map((w) => w.id).join(', '));
+console.log(`Cuvinte: ${WORDS.length} (IT: ${WORDS.filter((w) => w.pack === 'it').length}), cu exercițiu în context: ${cz}`);
+
+// lecții
+for (const l of LESSONS) {
+  if (!l.exercises.length) err('lecție fără exerciții ' + l.id);
+  l.exercises.forEach((e, i) => {
+    const tag = `${l.id}#${i}`;
+    if (!e.a || !e.a.length || !e.a[0]) err('fără răspuns ' + tag);
+    if (e.t === 'mc' && !e.opts.includes(e.a[0])) err('răspuns MC lipsă din opțiuni ' + tag);
+    if (e.t === 'order' && e.a[0].split(' ').length < 2) err('order prea scurt ' + tag);
+    if (e.t === 'type') for (const a of e.a) if (check(a, e.a).res !== 'ok') err('răspunsul propriu nu trece verificarea ' + tag);
+  });
+}
+console.log(`Lecții: ${LESSONS.length}, exerciții gramatică: ${Object.keys(GITEM).length}`);
+
+// capitole
+const lessonUse = {};
+for (const ch of CHAPTERS) {
+  for (const id of ch.lessons) { if (!LESSONS.find((l) => l.id === id)) err(`capitol ${ch.id}: lecție inexistentă ${id}`); lessonUse[id] = (lessonUse[id] || 0) + 1; }
+  const topicsHere = new Set(WORDS.filter((w) => w.level === ch.level).map((w) => w.topic));
+  for (const tp of ch.topics) if (!topicsHere.has(tp)) wrn(`capitol ${ch.id}: temă fără cuvinte „${tp}”`);
+  if (!ch.phrases.length) err('capitol fără fraze ' + ch.id);
+  for (const p of ch.phrases) { if (!p.ro || !p.en) err('frază incompletă ' + ch.id); if (/[{}|]/.test(p.en)) err('marcaj rămas în frază ' + p.en); }
+}
+for (const l of LESSONS) if (!lessonUse[l.id]) err('lecție în niciun capitol: ' + l.id); else if (lessonUse[l.id] > 1) err('lecție în mai multe capitole: ' + l.id);
+const orphan = WORDS.filter((w) => WORD_CH[w.id] === undefined);
+if (orphan.length) err(`${orphan.length} cuvinte în niciun capitol, ex: ` + [...new Set(orphan.map((w) => w.level + ':' + w.topic))].slice(0, 10).join(', '));
+console.log(`Capitole: ${CHAPTERS.length}`);
+
+// texte de citit / ascultat
+const txIds = new Set();
+for (const t of TEXTS) {
+  if (txIds.has(t.id)) err('text duplicat ' + t.id); txIds.add(t.id);
+  if (!CHAPTER[t.ch]) err('text cu capitol inexistent ' + t.id);
+  else if (CHAPTER[t.ch].level !== t.level) err('text cu nivel diferit de capitol ' + t.id);
+  if (!t.en || !t.ro || !t.title || !t.kind) err('text incomplet ' + t.id);
+  if (t.en.split('\n').length !== t.ro.split('\n').length) wrn('paragrafe EN/RO diferite ' + t.id);
+  if (t.en.length > 3900) err('text prea lung pentru TTS ' + t.id);
+  if (t.q.length < 4) err('prea puține întrebări ' + t.id);
+  for (const q of t.q) {
+    if (q[0] === 'tf' && typeof q[3] !== 'boolean') err('tf fără boolean ' + t.id + ': ' + q[1]);
+    if (q[0] === 'mc' && (!Array.isArray(q[3]) || q[3].length < 3 || new Set(q[3]).size !== q[3].length)) err('mc greșit ' + t.id + ': ' + q[1]);
+    if (!q[2]) err('întrebare fără traducere ' + t.id);
+  }
+  const body = ' ' + norm(t.en).toLowerCase() + ' ';
+  for (const d of t.dict) {
+    if (!body.includes(' ' + norm(d).toLowerCase() + ' ')) err(`dictare care nu apare în text ${t.id}: ${d}`);
+    if (dictCheck(d, d).res !== 'ok') err('dictCheck identic ≠ ok ' + d);
+  }
+  const tfs = t.q.filter((q) => q[0] === 'tf'); if (tfs.length && tfs.every((q) => q[3]) ) wrn('toate T/F sunt „true” ' + t.id);
+}
+const chNoText = CHAPTERS.filter((c) => !TEXTS.some((t) => t.ch === c.id));
+if (chNoText.length) wrn('capitole fără text: ' + chNoText.map((c) => c.id).join(', '));
+const dc = [['i live in london', 'I live in London.', 'almost'], ['I live', 'I live in London.', 'wrong'], ['I do not know where he lives', 'I don\'t know where he lives.', 'ok'], ['My favorite color is blue', 'My favourite colour is blue.', 'ok'], ['She is a nurse', 'She\'s a nurse.', 'ok']];
+for (const [i, a, exp] of dc) { const r = dictCheck(i, a).res; if (r !== exp) err(`dictCheck("${i}") = ${r}, așteptat ${exp}`); }
+// examene (Cambridge)
+for (const [lv, X] of Object.entries(EXAMS)) {
+  if (!X.name || !X.mins || !X.plays || !X.reading?.length || !X.listening?.length || !X.writing?.model) err('examen incomplet ' + lv);
+  for (const t of [...X.reading, ...X.listening]) {
+    if (TEXTS.some((x) => x.id === t.id)) err('id examen duplicat cu text ' + t.id);
+    if (!t.en || !t.ro || t.q.length < 3) err('text examen incomplet ' + t.id);
+    for (const q of t.q) if ((q[0] === 'tf' && typeof q[3] !== 'boolean') || (q[0] === 'mc' && (q[3].length < 3 || new Set(q[3]).size !== q[3].length)) || !q[2]) err('întrebare examen greșită ' + t.id + ': ' + q[1]);
+  }
+}
+for (const lv of new Set(LESSONS.map((l) => l.level))) {
+  const gp = Object.values(GITEM).filter((e) => LESSON[e.id.split(':')[1]]?.level === lv && (e.t === 'mc' || e.t === 'type'));
+  if (gp.length < 20) err(`prea puține exerciții de gramatică pentru examen/plasare ${lv}: ${gp.length}`);
+}
+// sarcini de scriere
+const wIds = new Set();
+for (const w of WRITING) {
+  if (wIds.has(w.id)) err('sarcină duplicat ' + w.id); wIds.add(w.id);
+  if (!CHAPTER[w.ch] || CHAPTER[w.ch].level !== w.level) err('sarcină cu capitol/nivel greșit ' + w.id);
+  if (!w.en || !w.ro || !w.title || !w.points?.length || !w.model || w.words?.length !== 2) err('sarcină incompletă ' + w.id);
+  const mw = w.model.split(/\s+/).length;
+  if (mw < w.words[0] * 0.8 || mw > w.words[1] * 1.35) wrn(`text model ${w.id}: ${mw} cuvinte (cerut ${w.words})`);
+}
+const chNoW = CHAPTERS.filter((c) => !WRITING.some((w) => w.ch === c.id));
+if (chNoW.length) err('capitole fără sarcină de scriere: ' + chNoW.map((c) => c.id).join(', '));
+console.log(`Sarcini de scriere: ${WRITING.length}`);
+// capcane
+const ffSeen = new Set();
+for (const f of FRIENDS) {
+  if (ffSeen.has(f.en)) err('fals prieten duplicat ' + f.en); ffSeen.add(f.en);
+  if (!f.right || !f.wrong || !f.instead?.length || !f.ex || !f.exRo || !['RO', 'EN'].includes(f.src)) err('fals prieten incomplet ' + f.en);
+  if (f.instead.includes(f.en)) err('instead = en ' + f.en);
+}
+for (const l of TRAP_LESSONS) {
+  if (!l.sections?.length || l.exercises.length < 6) err('capcană incompletă ' + l.id);
+  for (const e of l.exercises) {
+    if (e.t === 'mc' && !e.opts.includes(e.a[0])) err(`capcană ${l.id}: răspuns lipsă din opțiuni: ${e.q}`);
+    if (e.t === 'mc' && new Set(e.opts).size !== e.opts.length) err(`capcană ${l.id}: opțiuni duplicate: ${e.q}`);
+    if (e.t === 'type' && check(e.a[0], e.a).res !== 'ok') err(`capcană ${l.id}: răspuns care nu trece check: ${e.q}`);
+  }
+}
+for (const c of CULTURE) {
+  if (!c.sections?.length || c.quiz.length < 4 || !c.flag) err('cultură incompletă ' + c.id);
+  for (const e of c.quiz) {
+    if (e.t === 'mc' && (!e.opts.includes(e.a[0]) || new Set(e.opts).size !== e.opts.length)) err(`cultură ${c.id}: opțiuni greșite: ${e.q}`);
+    if (e.t === 'type' && check(e.a[0], e.a).res !== 'ok') err(`cultură ${c.id}: răspuns invalid: ${e.q}`);
+  }
+}
+for (const r of REGIONAL) if (!r.ro || !r.uk || !r.us) err('regional incomplet ' + r.ro);
+if (REGIONAL.length && REGIONAL.filter((r) => r.uk !== r.us).length < 15) err('prea puține cuvinte UK/US diferite');
+console.log(`Cultură: ${CULTURE.length} teme, ${CULTURE.reduce((n, c) => n + c.quiz.length, 0)} întrebări, ${REGIONAL.length} cuvinte regionale`);
+for (const l of PRON) {
+  if (!l.sections?.length || l.exercises.length + l.pairs.length < 4) err('pronunție incompletă ' + l.id);
+  for (const p of l.pairs) if (p.length !== 4 || p[0] === p[1]) err('pereche greșită ' + l.id + ' ' + p);
+  for (const e of l.exercises) if (!e.opts.includes(e.a[0]) || new Set(e.opts).size !== e.opts.length) err(`pronunție ${l.id}: opțiuni greșite: ${e.q}`);
+}
+console.log(`Pronunție: ${PRON.length} lecții, ${PRON.reduce((n, l) => n + l.pairs.length, 0)} perechi minimale, ${PRON.reduce((n, l) => n + l.exercises.length, 0)} exerciții`);
+console.log(`Capcane: ${FRIENDS.length} falși prieteni, ${TRAP_LESSONS.length} lecții, ${TRAP_LESSONS.reduce((n, l) => n + l.exercises.length, 0)} exerciții`);
+console.log(`Texte: ${TEXTS.length}, întrebări: ${TEXTS.reduce((n, t) => n + t.q.length, 0)}, dictări: ${TEXTS.reduce((n, t) => n + t.dict.length, 0)}`);
+
+// verificare răspunsuri
+const cases = [
+  ['table', 'table', 'ok'], ['Table', 'table', 'ok'], ['tabel', 'table', 'almost'], ['chair', 'table', 'wrong'],
+  ['color', 'colour', 'ok'], ['organize', 'organise', 'ok'], ['to work', 'work', 'ok'], ['a apple', 'apple', 'almost'], ['a apple', 'an apple', 'wrong'], ['an car', 'car', 'almost'],
+  ['I\'m a teacher', 'I am a teacher.', 'ok'], ['I am a teacher', 'I\'m a teacher.', 'ok'], ['She doesn\'t like tea.', 'She does not like tea.', 'ok'],
+  ['  is ', 'is', 'ok'], ['', 'is', 'wrong'], ['works', 'work', 'wrong'], ['i live in London', 'I live in London.', 'almost'],
+  ['They\'re at home!', 'They are at home.', 'ok'], ['monday', 'Monday', 'almost'], ['He works in a hospital', 'He works in a hospital.', 'ok'],
+];
+for (const [i, a, exp] of cases) { const r = check(i, [a]).res; if (r !== exp) err(`check("${i}","${a}") = ${r}, așteptat ${exp}`); }
+
+// trainers: phrasal verbs + mini
+const pvSeen = new Set();
+for (const p of PHRASAL) {
+  if (pvSeen.has(p.id)) err('phrasal duplicat ' + p.id); pvSeen.add(p.id);
+  if (!p.verb || !p.part || !p.ro || !p.ex || !p.exRo || !p.hl || !p.level) err('phrasal incomplet ' + p.id);
+  if (!p.ex.includes(p.hl)) err('hl nu apare în exemplu ' + p.id);
+  if (!new RegExp(`\\b${p.part.split(' ').pop()}\\b`).test(p.hl)) err('particula nu apare în hl ' + p.id);
+}
+for (const [k, list] of Object.entries(MINI)) for (const e of list) {
+  if (!e.opts.includes(e.a[0]) || new Set(e.opts).size !== e.opts.length) err(`mini ${k}: opțiuni greșite: ${e.q} ${e.opts}`);
+  if (!e.level) err(`mini ${k}: fără nivel: ${e.q}`);
+}
+console.log(`Phrasal verbs: ${PHRASAL.length} · mini-antrenori: ${Object.entries(MINI).map(([k, v]) => k + ' ' + v.length).join(', ')}`);
+
+// FSRS
+let c = schedule(null, 3); if (c.ivl < 1 || c.ivl > 5) err('FSRS interval inițial ciudat ' + c.ivl);
+let t = Date.now(), ivls = [];
+for (let k = 0; k < 6; k++) { t += c.ivl * 86400000; c = schedule(c, 3, t); ivls.push(c.ivl); }
+for (let k = 1; k < ivls.length; k++) if (ivls[k] < ivls[k - 1]) err('FSRS intervale descrescătoare ' + ivls);
+const lapse = schedule(c, 1, t + c.ivl * 86400000);
+if (lapse.s >= c.s || lapse.lapses !== 1) err('FSRS lapse greșit');
+if (Math.abs(retrievability(10, 10) - 0.9) > 0.001) err('R(S,S) != 0.9');
+console.log('FSRS intervale „Știu” succesive:', [schedule(null, 3).ivl, ...ivls].join(' → '), 'zile');
+
+// generatoare (cu toate cuvintele învățate)
+WORDS.forEach((w) => St.S().cards[w.id] = schedule(null, 3));
+const gens = [...Gen.articleItems(50), ...Gen.pluralItems(50), ...Gen.conjItems(50)];
+for (const g of gens) { if (!g.a[0]) err('generator fără răspuns'); if (g.t === 'mc' && !g.opts.includes(g.a[0])) err('art greșit ' + g.q); }
+for (const w of WORDS) { const it = Gen.vocabTypingItem(w); if (check(w.en, it.a).res !== 'ok') err('tastare imposibilă ' + w.id); }
+console.log(`Generate OK: ${gens.length}`);
+
+// verbe neregulate + timpuri
+{
+  const C = await import('../www/js/conj.js');
+  const gids = new Set(C.GROUPS.map((g) => g.id)); const seen = new Set();
+  for (const v of C.VERBS) {
+    if (seen.has(v.id)) err(`verb dublat: ${v.id}`); seen.add(v.id);
+    if (v.group !== 'R' && !gids.has(v.group)) err(`grup necunoscut: ${v.id} ${v.group}`);
+    if (!['A1', 'A2', 'B1', 'B2', 'C1'].includes(v.level)) err(`nivel greșit: ${v.id}`);
+    if (!v.past?.length || !v.pp?.length || !v.ro) err(`verb incomplet: ${v.id}`);
+    for (const t of C.TENSES) {
+      if (t.passive) continue;
+      for (const fn of [t.fn, t.neg].filter(Boolean)) {
+        const f = fn(v);
+        if (!f || f.some((x) => !x || !x.length || x.some((y) => !y || /undefined|[{}|]/.test(y)))) err(`formă lipsă: ${v.id} ${t.id}`);
+      }
+    }
+  }
+  const ex = (id, fn, k) => fn(C.VERB[id])[k][0];
+  const want = [['go', C.presSimple, 2, 'goes'], ['study', C.presSimple, 2, 'studies'], ['play', C.presSimple, 2, 'plays'], ['watch', C.presSimple, 2, 'watches'], ['have', C.presSimple, 2, 'has'], ['be', C.presSimple, 0, 'am'],
+    ['run', C.presCont, 0, 'am running'], ['make', C.presCont, 2, 'is making'], ['lie', C.presCont, 5, 'are lying'], ['stop', C.pastSimple, 0, 'stopped'], ['study', C.pastSimple, 0, 'studied'], ['go', C.pastSimple, 3, 'went'],
+    ['be', C.pastSimple, 2, 'was'], ['be', C.pastSimple, 3, 'were'], ['go', C.presPerf, 2, 'has gone'], ['work', C.presSimpleNeg, 2, 'doesn\'t work']];
+  for (const [id, fn, k, exp] of want) { if (!C.VERB[id]) { err('verb lipsă ' + id); continue; } const got = ex(id, fn, k); if (got !== exp) err(`${id}[${k}] = ${got}, așteptat ${exp}`); }
+  console.log(`Verbe: ${C.IRREG.length} neregulate + ${C.VERBS.length - C.IRREG.length} regulate · ${C.TENSES.length} timpuri`);
+}
+// dicționarul la atingere
+{
+  const L = await import('../www/js/lexicon.js');
+  for (const [tok, exp] of [['went', 'go'], ['children', 'child'], ['studies', 'study'], ['bigger', 'big'], ['I\'m', null], ['doesn\'t', null], ['running', 'run']]) {
+    const r = L.lookup(tok); if (!r) { err('dicționar: nimic pentru ' + tok); continue; }
+    if (exp && !JSON.stringify(r).includes(`"${exp}`)) err(`dicționar: ${tok} → ${JSON.stringify(r).slice(0, 120)}`);
+  }
+  let miss = 0; for (const t of TEXTS) for (const tok of L.tokens(t.en).filter(L.isWord)) if (!L.lookup(tok)) { miss++; wrn('dicționar: necunoscut ' + tok); }
+  console.log(`Dicționar: ${miss} cuvinte din texte fără intrare`);
+}
+console.log(fail ? `\n${fail} ERORI` : '\n✅ Toate testele au trecut', warn ? `(${warn} avertismente, V=1 pentru detalii)` : '');
+process.exit(fail ? 1 : 0);

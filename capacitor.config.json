@@ -1,0 +1,13 @@
+{
+  "appId": "com.vvlearn.english",
+  "appName": "VV English",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
