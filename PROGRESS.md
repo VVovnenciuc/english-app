@@ -8,7 +8,7 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 | 1 | Motor adaptat + A1 complet | ✅ gata | 1.0.1 |
 | 2 | A2 | ✅ gata | 1.0.2 |
 | 3 | B1 | ✅ gata | 1.0.3 |
-| 4 | B2 | ○ | |
+| 4 | B2 | ✅ gata | 1.0.4 |
 | 5 | C1 | ○ | |
 | 6 | Examene Cambridge (A2 Key, B1 Preliminary, B2 First, C1 Advanced) + test de plasare | ○ | |
 | 7 | Capcane RO→EN, cultură UK/US, pronunție | ○ | |
@@ -41,6 +41,14 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - `conj.js`: PP Continuous, Past Perfect, would, would have (acum B1) legate de lecțiile B1; pasivul și de b1-13.
 - Teste noi: fiecare nivel cu capitole are ≥20 lecții și ≥500 cuvinte; forme verbale B1 verificate.
 
+## Etapa 4 — ce s-a adăugat (B2)
+- **Vocabular B2**: 543 cuvinte (483 zi cu zi în `vocab_b2.js`, `vocab_b2b.js`, `vocab_b2c.js` + 60 IT în `vocab_it_b2.js`: securitate, cloud, date/IA, management de proiect), 28 de teme, 2 exemple fiecare, **niciun cuvânt repetat din A1–B1** (verificat cu script; prima ciornă avea ~170 de duplicate).
+- **20 lecții B2** (`grammar_b2.js`, `grammar_b2b.js`, 260 exerciții): Past Perfect Continuous; Future Continuous/Perfect; be about to/due to/bound to/likely to; condiționale mixte; alternative pentru if + inversiune condițională; wish/if only/I'd rather/it's time; deducții în trecut + needn't have; be supposed to/allowed to/had better; pasivul impersonal (is said to have); cauzative; verbe de raportare; relative avansate; propoziții participiale; inversiunea; cleft sentences; gerunziu/infinitiv avansat; articole și nenumărabile; comparații + cuantificatori; cuvinte de legătură B2; formarea cuvintelor.
+- **10 capitole** k-b2-1…10, **10 texte** t-b2-* (stil B2 First), **10 sarcini de scriere** w-b2-* (140–190 cuvinte: articol, eseu, e-mail, poveste, raport, recenzie).
+- **Antrenori**: +40 phrasal verbs B2; mini-antrenori +32 exerciții B2. **Tabele**: +10 (viitor avansat, condiționale mixte, modale trecut, pasiv impersonal/cauzativ, verbe de raportare, participiale, inversiune, cleft, linkers, formarea cuvintelor).
+- `conj.js`: Future Continuous/Perfect legate de b2-02; pasivul și de b2-09.
+- Marcajul `{GB|US}` pus automat cu `/tmp`-scriptul gbus (lista de cuvinte GB→US); **tabelele nu trec prin localize** → în `tables.js` fără marcaj.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.
@@ -52,4 +60,4 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Semnare: doar din GitHub Secrets (`SIGNING.md`).
 
 ## Următorul pas
-Etapa 4 (B2): vocabular B2 (zi cu zi + IT, fără repetări — verifică cu `WORDS` existente), 20 lecții B2 (mixed conditionals, Future Continuous/Perfect, inversiune, cleft sentences, participle clauses, modale avansate, verbe + prepoziții, phrasal verbs avansate, collocations, reported speech avansat, articole avansate…), capitole k-b2-*, texte, scriere (140–190 cuvinte, ca la B2 First), phrasal verbs B2. Versiune 1.0.4.
+Etapa 5 (C1): vocabular C1 (zi cu zi + IT, fără repetări — verifică cu `WORDS` existente înainte de a scrie: listează cuvintele A1–B2), 20 lecții C1 (inversiune avansată, subjunctive, ellipsis/substitution, nominalizare, emfază cu do, hedging, modale nuanțate, cleft avansat, linking formal, collocations, idiomuri…), capitole k-c1-*, texte (stil C1 Advanced), scriere (220–260 cuvinte), phrasal verbs C1. Versiune 1.0.5.
