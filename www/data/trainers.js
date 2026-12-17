@@ -49,7 +49,50 @@ check in|a face check-in (hotel, aeroport)|We check in at the hotel at two.|Ne c
 find out|a afla|I want to find out the train times.|Vreau să aflu orele trenurilor.|find out
 eat out|a mânca în oraș|We eat out every Saturday.|Mâncăm în oraș în fiecare sâmbătă.|eat out
 `, 'A1'),
+...PV(`
+look up|a căuta (un cuvânt, o informație)|Look up the word in the dictionary.|Caută cuvântul în dicționar.|Look up
+look forward to|a aștepta cu nerăbdare|I'm looking forward to the holidays.|Abia aștept vacanța.|looking forward to|După „to” vine substantiv sau -ing: I'm looking forward to seeing you.
+give up|a renunța la, a se lăsa de|My dad gave up smoking last year.|Tata s-a lăsat de fumat anul trecut.|gave up|give up + -ing: give up eating sugar.
+run out of|a rămâne fără|We've run out of milk.|Am rămas fără lapte.|run out of
+get back|a se întoarce (acasă)|What time did you get back last night?|La ce oră te-ai întors aseară?|get back
+break down|a se strica (mașina, un aparat)|Our car broke down on the motorway.|Ni s-a stricat mașina pe autostradă.|broke down
+call back|a suna înapoi|I'm busy now — can I call you back?|Sunt ocupat acum — te pot suna înapoi?|call you back|Pronumele stă la mijloc: call me back.
+put away|a pune la loc, a strânge|Put away your toys, please.|Strânge-ți jucăriile, te rog.|Put away
+take out|a scoate; a duce (gunoiul)|I took out some money from the cash machine.|Am scos niște bani de la bancomat.|took out
+go on|a continua|Please go on — I'm listening.|Te rog, continuă — te ascult.|go on|go on + -ing: He went on talking.
+get on with|a se înțelege cu|Do you get on with your colleagues?|Te înțelegi cu colegii?|get on with|US: get along with.
+fall over|a cădea (pe jos)|She fell over and hurt her knee.|A căzut și s-a lovit la genunchi.|fell over
+lie down|a se întinde (în pat)|I'm tired — I need to lie down.|Sunt obosit — trebuie să mă întind.|lie down
+calm down|a se calma|Calm down — everything is OK.|Calmează-te — totul e în regulă.|Calm down
+cheer up|a se înveseli, a înveseli|Cheer up! It's not the end of the world.|Capul sus! Nu e sfârșitul lumii.|Cheer up
+work out|a face sport; a rezolva, a-și da seama|I work out at the gym three times a week.|Fac sport la sală de trei ori pe săptămână.|work out|Și: I can't work out the answer. (nu-mi dau seama)
+sign up|a se înscrie|I signed up for a cooking class.|M-am înscris la un curs de gătit.|signed up
+move in|a se muta (într-o locuință)|Our new neighbours moved in yesterday.|Noii noștri vecini s-au mutat ieri.|moved in
+move out|a se muta (dintr-o locuință)|I moved out of my parents' house at twenty.|M-am mutat de la părinți la douăzeci de ani.|moved out
+hang up|a închide (telefonul)|Don't hang up! I haven't finished.|Nu închide! N-am terminat.|hang up
+switch off|a opri, a închide (un aparat)|Switch off the lights when you leave.|Stinge luminile când pleci.|Switch off|Același sens ca turn off.
+get together|a se întâlni, a se aduna|Let's get together next weekend.|Hai să ne vedem weekendul viitor.|get together
+show around|a arăta (un loc cuiva), a conduce prin|Can you show me around the office?|Îmi poți arăta biroul?|show me around
+take back|a returna (un produs)|I took the shoes back because they were too small.|Am dus pantofii înapoi pentru că erau prea mici.|took the shoes back
+drop off|a lăsa (pe cineva undeva, cu mașina)|Can you drop me off at the station?|Mă poți lăsa la gară?|drop me off
+go up|a crește (prețuri)|Prices have gone up again.|Prețurile au crescut din nou.|gone up|Opusul: go down.
+come round|a veni în vizită (GB; US: come over)|Come round for dinner on Friday!|Vino la cină vineri!|Come round
+hold on|a aștepta (puțin)|Hold on, I'll get a pen.|Stai puțin, iau un pix.|Hold on
+fill up|a umple (rezervorul, paharul)|I need to fill up the car.|Trebuie să fac plinul la mașină.|fill up
+check out|a pleca de la hotel (a elibera camera)|We have to check out before eleven.|Trebuie să eliberăm camera înainte de unsprezece.|check out|Opusul: check in.
+turn around|a se întoarce (cu fața)|Turn around and look at me.|Întoarce-te și uită-te la mine.|Turn around|GB și: turn round.
+put down|a pune jos|Put down that knife!|Pune jos cuțitul ăla!|Put down
+tidy up|a face ordine|Tidy up your room before dinner.|Fă ordine în cameră înainte de cină.|Tidy up
+wash up|a spăla vasele (GB)|I'll cook and you can wash up.|Eu gătesc, iar tu speli vasele.|wash up|În SUA wash up = a se spăla pe mâini.
+set off|a porni la drum|We set off early in the morning.|Am pornit la drum dis-de-dimineață.|set off
+pay back|a da înapoi (bani)|I'll pay you back tomorrow.|Îți dau banii înapoi mâine.|pay you back
+join in|a se alătura, a participa|Everyone was singing, so I joined in.|Toată lumea cânta, așa că m-am alăturat.|joined in
+go off|a suna (alarma); a se strica (mâncarea)|My alarm went off at six.|Alarma mi-a sunat la șase.|went off
+come across|a da peste (din întâmplare)|I came across an old photo of my parents.|Am dat peste o poză veche cu părinții mei.|came across
+take part in|a lua parte la|Thirty schools took part in the competition.|Treizeci de școli au participat la concurs.|took part in
+`, 'A2'),
 ];
+
 
 // Mini-antrenori: exerciții (t: 'mc' sau 'type'), cu nivel.
 const M = (q, opts, a, ex = '', level = 'A1') => ({ t: 'mc', q, opts, a: [a], ex, level });
@@ -119,3 +162,44 @@ export const MINI = {
     M('Adjectivele au plural în engleză?', ['nu: big cars', 'da: bigs cars'], 'nu: big cars', 'Adjectivul nu se schimbă niciodată după număr sau gen.'),
   ],
 };
+
+// ---------------- A2
+const M2 = (q, opts, a, ex = '') => M(q, opts, a, ex, 'A2');
+MINI.art.push(
+  M2('She\'s ___ best student in the class.', ['the', 'a', '–', 'an'], 'the', 'Superlativul are mereu the.'),
+  M2('I go to ___ gym three times a week.', ['the', '–', 'a', 'an'], 'the', 'go to the gym, the cinema, the doctor — expresii cu the.'),
+  M2('My brother is in ___ hospital. He broke his leg.', ['–', 'the', 'a', 'an'], '–', 'GB: in hospital / at school / in prison (ca pacient, elev) — fără articol. US: in the hospital.'),
+  M2('We visited ___ British Museum.', ['the', '–', 'a', 'an'], 'the', 'Muzee, teatre, hoteluri: the.'),
+  M2('___ Lake Como is in Italy.', ['–', 'The', 'A', 'An'], '–', 'Lacurile singulare: fără articol. Dar: the Danube, the Atlantic (râuri, oceane).'),
+  M2('We sailed across ___ Atlantic.', ['the', '–', 'a', 'an'], 'the', 'Oceane, mări, râuri: the.'),
+  M2('___ life is short.', ['–', 'The', 'A', 'An'], '–', 'Noțiuni generale (life, love, music): fără articol.'),
+  M2('He plays ___ violin in an orchestra.', ['the', '–', 'a', 'an'], 'the'),
+  M2('What ___ awful weather!', ['–', 'an', 'a', 'the'], '–', 'weather e nenumărabil: What awful weather! (fără a/an).'),
+  M2('I had ___ amazing time in Spain.', ['an', 'a', 'the', '–'], 'an'),
+);
+MINI.prep.push(
+  M2('I\'ve lived here ___ 2015.', ['since', 'for', 'from'], 'since'),
+  M2('She\'s been ill ___ three days.', ['for', 'since', 'during'], 'for'),
+  M2('I fell asleep ___ the film.', ['during', 'while', 'for'], 'during', 'during + substantiv; while + propoziție.'),
+  M2('We arrived ___ the airport at six.', ['at', 'to', 'in'], 'at', 'arrive at (clădire, loc mic) / arrive in (oraș, țară) — niciodată „arrive to”.'),
+  M2('They arrived ___ Paris on Friday.', ['in', 'at', 'to'], 'in'),
+  M2('I\'m good ___ {maths|math}.', ['at', 'in', 'on'], 'at', 'good at = bun la.'),
+  M2('She\'s afraid ___ dogs.', ['of', 'from', 'by'], 'of'),
+  M2('It depends ___ the weather.', ['on', 'of', 'from'], 'on', 'depend ON (nu „of”, ca în română „depinde de”).'),
+  M2('I\'m interested ___ history.', ['in', 'for', 'on'], 'in'),
+  M2('We talked ___ the problem.', ['about', 'of', 'on'], 'about'),
+  M2('Let\'s meet ___ Saturday morning.', ['on', 'in', 'at'], 'on', 'zi + parte a zilei: on Saturday morning.'),
+  M2('I\'ll be back ___ an hour.', ['in', 'after', 'for'], 'in', 'in an hour = peste o oră (de acum).'),
+);
+MINI.adj.push(
+  M2('Ordinea corectă:', ['a lovely old wooden house', 'a wooden lovely old house', 'an old lovely wooden house'], 'a lovely old wooden house', 'Părere – vârstă – material.'),
+  M2('Ordinea corectă:', ['a small round black table', 'a black small round table', 'a round small black table'], 'a small round black table', 'Mărime – formă – culoare.'),
+  M2('Ordinea corectă:', ['a beautiful long silk dress', 'a long beautiful silk dress', 'a silk beautiful long dress'], 'a beautiful long silk dress'),
+  M2('Ordinea corectă:', ['an expensive new German car', 'a new expensive German car', 'a German expensive new car'], 'an expensive new German car', 'Părere – vârstă – origine.'),
+  M2('Ordinea corectă:', ['a tall young Swedish man', 'a young tall Swedish man', 'a Swedish tall young man'], 'a tall young Swedish man'),
+  M2('Ordinea corectă:', ['a nice big blue sleeping bag', 'a big nice blue sleeping bag', 'a blue nice big sleeping bag'], 'a nice big blue sleeping bag', 'Scopul (sleeping) stă lângă substantiv.'),
+  M2('Ordinea corectă:', ['two little brown dogs', 'little two brown dogs', 'two brown little dogs'], 'two little brown dogs', 'Numerele vin primele.'),
+  M2('Ordinea corectă:', ['the first three days', 'the three first days'], 'the first three days', 'Ordinalul (first) înaintea numărului.'),
+  M2('Care e corect?', ['I\'m bored. The film is boring.', 'I\'m boring. The film is bored.'], 'I\'m bored. The film is boring.', '-ed = cum te simți; -ing = ce produce sentimentul.'),
+  M2('Care e corect?', ['The news was surprising.', 'The news was surprised.'], 'The news was surprising.'),
+);

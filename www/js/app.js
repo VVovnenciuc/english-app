@@ -464,7 +464,7 @@ function Cards() {
     ${practiceRow('allgram', '📘', 'Lecții de gramatică', `${LESSONS.filter((l) => St.S().lessons[l.id]?.done).length}/${LESSONS.length} făcute · alege orice lecție`)}
     ${practiceRow('grev', '🔁', 'Repetă gramatica', dueG ? `${dueG} exerciții de repetat` : 'nimic de repetat acum')}
     ${practiceRow('mini', '🎯', 'Mini-antrenori', 'a / an / the / – · in / on / at · ordinea adjectivelor')}
-    ${practiceRow('gtab', '📋', 'Tabele de gramatică', 'be, have, pronume, articole, plural, prepoziții, întrebări')}
+    ${practiceRow('gtab', '📋', 'Tabele de gramatică', `${TABLES.length} tabele: be, have, articole, Present Perfect, viitor, comparativ, modale…`)}
     ${practiceRow('tenses', '⏱️', 'Timpurile verbale', 'reguli de formare · tabele · exerciții')}
     ${practiceRow('irv', '🔤', 'Verbe neregulate', `${iv.mastered}/${IRREG.length} stăpânite${iv.due ? ` · ${iv.due} de repetat` : ''}`)}
     <h3 class="sec">👂 Înțelegere</h3>
@@ -2050,7 +2050,7 @@ function GrammarList(lvArg) {
       <button class="gtile" id="tenses"><span class="big-emoji">⏱️</span><b>Timpurile verbale</b><span class="muted small">reguli de formare · tabele · exerciții</span></button>
       <button class="gtile" id="irv"><span class="big-emoji">🔤</span><b>Verbe neregulate</b><span class="muted small">${ivs.mastered}/${IRREG.length} stăpânite${ivs.due ? ` · ${ivs.due} de repetat` : ''}</span></button>
     </div>
-    <button class="step" id="gtabs"><span class="ic">📋</span><span class="st"><b>Tabele de gramatică</b><span class="muted">consultare rapidă: be, have, pronume, articole, plural, prepoziții</span></span><span class="chev">›</span></button>
+    <button class="step" id="gtabs"><span class="ic">📋</span><span class="st"><b>Tabele de gramatică</b><span class="muted">consultare rapidă: ${TABLES.length} tabele (A1–A2)</span></span><span class="chev">›</span></button>
     <button class="step" id="grev"><span class="ic">🧩</span><span class="st"><b>Repetă gramatica</b><span class="muted">${dueG ? `${dueG} exerciții de repetat` : 'nimic de repetat acum'}</span></span><span class="chev">›</span></button>
     <h3 class="sec">Lecții</h3>
     <div class="chips lvchips">${[...levels, 'all'].map((l) => `<button class="chip ${l === lv ? 'on' : ''}" data-lv="${l}">${l === 'all' ? 'Toate' : l}</button>`).join('')}</div>

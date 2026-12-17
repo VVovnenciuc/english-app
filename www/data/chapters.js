@@ -114,4 +114,115 @@ It was great! The weather was fantastic.|A fost grozav! Vremea a fost fantastic�
 I'm going to visit my cousins in August.|O să-mi vizitez verii în august.
 I don't feel well. I've got a headache.|Nu mă simt bine. Mă doare capul.
 I'd like to make an appointment with the doctor.|Aș vrea să fac o programare la doctor.`) },
+// ------------------------------------------------------------------ A2
+{ id: 'k-a2-1', level: 'A2', title: 'People — Oameni și caractere', icon: '🧑‍🤝‍🧑',
+  goals: ['să descrii aspectul și caracterul cuiva', 'să vorbești despre sentimente', 'să compari oameni și lucruri'],
+  topics: ['Aspectul fizic', 'Personalitatea', 'Sentimente și emoții'], lessons: ['a2-07', 'a2-08'],
+  phrases: P(`
+What does she look like? — She's tall with curly hair.|Cum arată? — E înaltă, cu părul creț.
+What's he like? — He's friendly and really funny.|Ce fel de om e? — E prietenos și foarte amuzant.
+You look like your mother.|Semeni cu mama ta.
+She's a bit taller than me.|E puțin mai înaltă decât mine.
+He's the kindest person I know.|E cel mai bun om pe care îl cunosc.
+I was so nervous before the interview.|Aveam atâtea emoții înainte de interviu.
+Don't worry, it's not a big deal.|Nu-ți face griji, nu e mare lucru.`) },
+{ id: 'k-a2-2', level: 'A2', title: 'Stories — Povești din trecut', icon: '📖',
+  goals: ['să povestești ce s-a întâmplat', 'să descrii fundalul unei povești', 'să legi ideile în ordine'],
+  topics: ['Evenimente din viață', 'Cuvinte de legătură și timp'], lessons: ['a2-01', 'a2-02'],
+  phrases: P(`
+I was born in 1990 and grew up in a small town.|M-am născut în 1990 și am crescut într-un oraș mic.
+It happened about ten years ago.|S-a întâmplat acum vreo zece ani.
+I was walking home when I saw an accident.|Mergeam spre casă când am văzut un accident.
+At first I was scared, but then I felt better.|La început m-am speriat, dar apoi m-am simțit mai bine.
+What happened next?|Ce s-a întâmplat apoi?
+In the end, everything was fine.|Până la urmă, totul a fost bine.
+You'll never guess who I met yesterday!|N-o să ghicești pe cine am întâlnit ieri!`) },
+{ id: 'k-a2-3', level: 'A2', title: 'Experiences — Experiențe și călătorii', icon: '🧳',
+  goals: ['să vorbești despre experiențe de viață', 'să alegi între Present Perfect și Past Simple', 'să te descurci la hotel și la aeroport'],
+  topics: ['Călătorii: hotel și aeroport', 'Adjective utile (A2)'], lessons: ['a2-03', 'a2-04'],
+  phrases: P(`
+Have you ever been to Scotland? — Yes, I went there last year.|Ai fost vreodată în Scoția? — Da, am fost anul trecut.
+I've never tried Thai food.|N-am încercat niciodată mâncare thailandeză.
+I'd like to check in, please. I have a reservation.|Aș dori să mă cazez, vă rog. Am o rezervare.
+What time is breakfast served?|La ce oră se servește micul dejun?
+Our flight has been delayed.|Zborul nostru a întârziat.
+Could I have a room with a view?|Aș putea avea o cameră cu vedere?
+It was one of the best trips of my life.|A fost una dintre cele mai frumoase călătorii din viața mea.`) },
+{ id: 'k-a2-4', level: 'A2', title: 'At home — Acasă', icon: '🏡',
+  goals: ['să vorbești despre treburile casnice', 'să spui ce ai făcut deja și ce nu încă', 'să folosești for/since și make/do'],
+  topics: ['Casa: mobilă și treburi', 'Verbe utile (A2)'], lessons: ['a2-05', 'a2-18'],
+  phrases: P(`
+Who does the housework in your family?|Cine face treburile casnice în familia ta?
+I've already done the washing-up.|Am spălat deja vasele.
+Have you made your bed yet?|Ți-ai făcut patul?
+We've lived here for six years.|Locuim aici de șase ani.
+Could you take out the {rubbish|garbage}, please?|Poți să duci gunoiul, te rog?
+The washing machine has broken again.|Mașina de spălat s-a stricat din nou.
+Make yourself at home!|Fă-te comod, simte-te ca acasă!`) },
+{ id: 'k-a2-5', level: 'A2', title: 'Plans — Planuri și sărbători', icon: '🎉',
+  goals: ['să vorbești despre planuri și aranjamente', 'să inviți pe cineva și să răspunzi la invitații', 'să spui ce se întâmplă dacă…'],
+  topics: ['Sărbători și petreceri', 'Media și divertisment'], lessons: ['a2-06', 'a2-17'],
+  phrases: P(`
+What are you doing this weekend?|Ce faci weekendul acesta?
+I'm going to have a party for my birthday.|O să dau o petrecere de ziua mea.
+Would you like to come?|Ai vrea să vii?
+I'd love to, thanks!|Cu plăcere, mulțumesc!
+Sorry, I can't. I'm meeting my parents on Saturday.|Îmi pare rău, nu pot. Mă văd cu părinții sâmbătă.
+If it rains, we'll watch a film at home.|Dacă plouă, ne uităm la un film acasă.
+I'll call you as soon as I know.|Te sun imediat ce aflu.`) },
+{ id: 'k-a2-6', level: 'A2', title: 'Health and sport — Sănătate și sport', icon: '🏃',
+  goals: ['să descrii simptome la doctor', 'să dai și să ceri sfaturi', 'să vorbești despre reguli și obligații'],
+  topics: ['Sănătate și boli', 'Sport și fitness'], lessons: ['a2-09', 'a2-10'],
+  phrases: P(`
+What's the matter? — I've got a sore throat.|Ce s-a întâmplat? — Mă doare gâtul.
+How long have you had this pain?|De când ai durerea asta?
+You should stay in bed for a few days.|Ar trebui să stai în pat câteva zile.
+You have to take these pills twice a day.|Trebuie să iei pastilele astea de două ori pe zi.
+I'd like to make an appointment, please.|Aș dori să fac o programare, vă rog.
+How often do you go to the gym?|Cât de des mergi la sală?
+Who won the match?|Cine a câștigat meciul?`) },
+{ id: 'k-a2-7', level: 'A2', title: 'Food and shopping — Mâncare și cumpărături', icon: '🛒',
+  goals: ['să comanzi la restaurant', 'să explici o rețetă', 'să cumperi, să returnezi și să schimbi produse'],
+  topics: ['Gătit și bucătărie', 'La restaurant', 'Cumpărături și servicii'], lessons: ['a2-12', 'a2-14'],
+  phrases: P(`
+Could we have a table for two, please?|Ne puteți da o masă pentru doi, vă rog?
+I'll have the chicken, please.|Eu iau puiul, vă rog.
+Could we have the {bill|check}, please?|Ne aduceți nota, vă rog?
+How much sugar do I need?|Cât zahăr îmi trebuie?
+Can I try it on? — Of course, the changing rooms are over there.|Pot s-o probez? — Sigur, cabinele sunt acolo.
+I'd like to return this, please. It doesn't fit.|Aș vrea să returnez asta, vă rog. Nu-mi vine.
+Do you take cards?|Acceptați card?`) },
+{ id: 'k-a2-8', level: 'A2', title: 'School and work — Școală și muncă', icon: '🎓',
+  goals: ['să vorbești despre studii și carieră', 'să spui ce obișnuiai să faci', 'să descrii oameni și locuri cu who/which/where'],
+  topics: ['Școală și educație', 'Muncă și carieră'], lessons: ['a2-11', 'a2-16'],
+  phrases: P(`
+What did you study at university?|Ce ai studiat la facultate?
+I used to hate {maths|math} at school.|Uram matematica la școală.
+I'm applying for a job in marketing.|Aplic pentru un post în marketing.
+I've attached my {CV|résumé}.|Am atașat CV-ul meu.
+Why do you want to work for us?|De ce vrei să lucrezi pentru noi?
+She's the teacher who helped me most.|Ea e profesoara care m-a ajutat cel mai mult.
+I work full-time, from nine to five.|Lucrez cu normă întreagă, de la nouă la cinci.`) },
+{ id: 'k-a2-9', level: 'A2', title: 'Technology — Tehnologie', icon: '📱',
+  goals: ['să explici o problemă tehnică', 'să vorbești despre rețele sociale', 'să dai instrucțiuni pas cu pas'],
+  topics: ['IT: software și aplicații', 'IT: online și rețele sociale', 'IT: probleme și asistență'], lessons: ['a2-13', 'a2-15'],
+  phrases: P(`
+My laptop keeps crashing.|Laptopul meu tot se blochează.
+Have you tried restarting it?|Ai încercat să-l repornești?
+I can't log in — I've forgotten my password.|Nu mă pot autentifica — mi-am uitat parola.
+Could you send me a screenshot of the error?|Poți să-mi trimiți o captură de ecran cu eroarea?
+Nothing happens when I click the button.|Nu se întâmplă nimic când dau clic pe buton.
+I'll share my screen.|Îmi partajez ecranul.
+Don't click on links from people you don't know.|Nu da clic pe linkuri de la oameni pe care nu-i cunoști.`) },
+{ id: 'k-a2-10', level: 'A2', title: 'Nature — Natura și animalele', icon: '🌳',
+  goals: ['să vorbești despre mediu și animale', 'să fii de acord pe scurt (So do I)', 'să spui cum se face sau ce s-a construit (pasiv)'],
+  topics: ['Natură și mediu', 'Animale'], lessons: ['a2-19', 'a2-20'],
+  phrases: P(`
+I love walking in the countryside. — So do I!|Îmi place să mă plimb la țară. — Și mie!
+We recycle paper, glass and plastic.|Reciclăm hârtia, sticla și plasticul.
+This bridge was built in 1890.|Podul acesta a fost construit în 1890.
+Paper is made from wood.|Hârtia se face din lemn.
+Do you have any pets? — Yes, a dog and two cats.|Ai animale de companie? — Da, un câine și două pisici.
+I'm not afraid of spiders. — Neither am I.|Nu mi-e frică de păianjeni. — Nici mie.
+What's the weather going to be like tomorrow?|Cum o să fie vremea mâine?`) },
 ];

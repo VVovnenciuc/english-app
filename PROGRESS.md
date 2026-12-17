@@ -6,7 +6,7 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 | # | Etapă | Stare | Versiune |
 |---|---|---|---|
 | 1 | Motor adaptat + A1 complet | ✅ gata | 1.0.1 |
-| 2 | A2 | ○ | 1.0.2 |
+| 2 | A2 | ✅ gata | 1.0.2 |
 | 3 | B1 | ○ | |
 | 4 | B2 | ○ | |
 | 5 | C1 | ○ | |
@@ -23,6 +23,15 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - **Conținut A1**: 541 cuvinte (486 zi cu zi + 55 IT, 2 exemple fiecare), 20 lecții (261 exerciții), 10 capitole, 10 texte (citire/ascultare/dictare), 10 sarcini de scriere, 14 tabele.
 - Secțiunile goale (examene, capcane, cultură, pronunție, role-play) sunt ascunse până la etapele lor.
 
+## Etapa 2 — ce s-a adăugat (A2)
+- **Vocabular A2**: 548 cuvinte (488 zi cu zi în `vocab_a2.js`, `vocab_a2b.js`, `vocab_a2c.js` + 60 IT în `vocab_it_a2.js`), 23 teme, 2 exemple fiecare; falși prieteni marcați în traducere (sensible, nervous, embarrassed, magazine, actually, eventually).
+- **20 lecții A2** (`grammar_a2.js`, `grammar_a2b.js`, 260 exerciții): Past Simple neregulat + întrebări de subiect, Past Continuous, Present Perfect (experiențe; vs Past Simple; just/already/yet, for/since), viitor will/going to/Present Continuous, comparativ, superlativ, must/have to/mustn't/don't have to, should/could/might, used to, cantități (much/many, nenumărabile), adverbe + too/enough, -ing vs to, some-/any-/no- + reflexive, relative, condițional 0/1, make/do/get/have, So do I/Neither, pasiv.
+- **10 capitole** k-a2-1…10, **10 texte** t-a2-*, **10 sarcini de scriere** w-a2-* (35–55 cuvinte).
+- **Antrenori**: +40 phrasal verbs A2; mini-antrenori +32 exerciții A2 (articole cu nume geografice, prepoziții dependente, ordinea adjectivelor, -ed/-ing).
+- **Tabele**: +7 (Present Perfect vs Past Simple, viitor, comparativ, modale, cantități, condițional 0/1, neregulate A2).
+- Timpurile will / Past Continuous / Present Perfect / pasiv sunt legate de lecțiile A2 (`conj.js`).
+- Testul verifică acum ca particula întreagă a unui phrasal verb să apară în `hl`.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.
@@ -34,4 +43,4 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Semnare: doar din GitHub Secrets (`SIGNING.md`).
 
 ## Următorul pas
-Etapa 2 (A2): vocabular A2 (zi cu zi + IT), 20 lecții A2 (Present Perfect vs Past Simple, will/going to, Past Continuous, comparative, modale, used to…), capitole k-a2-1…10, texte, scriere, phrasal verbs A2. Versiune 1.0.2.
+Etapa 3 (B1): vocabular B1 (zi cu zi + IT), 20 lecții B1 (Present Perfect Continuous, Past Perfect, condiționalul 2, reported speech, pasiv în toate timpurile, modale de deducție, relative non-definitorii, gerunziu/infinitiv avansat, be/get used to, wish…), capitole k-b1-*, texte, scriere, phrasal verbs B1. Versiune 1.0.3.

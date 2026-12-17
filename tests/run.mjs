@@ -155,7 +155,7 @@ for (const p of PHRASAL) {
   if (pvSeen.has(p.id)) err('phrasal duplicat ' + p.id); pvSeen.add(p.id);
   if (!p.verb || !p.part || !p.ro || !p.ex || !p.exRo || !p.hl || !p.level) err('phrasal incomplet ' + p.id);
   if (!p.ex.includes(p.hl)) err('hl nu apare în exemplu ' + p.id);
-  if (!new RegExp(`\\b${p.part.split(' ').pop()}\\b`).test(p.hl)) err('particula nu apare în hl ' + p.id);
+  if (!new RegExp(`\\b${p.part}\\b`).test(p.hl)) err('particula nu apare în hl ' + p.id);
 }
 for (const [k, list] of Object.entries(MINI)) for (const e of list) {
   if (!e.opts.includes(e.a[0]) || new Set(e.opts).size !== e.opts.length) err(`mini ${k}: opțiuni greșite: ${e.q} ${e.opts}`);
