@@ -9,7 +9,7 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 | 2 | A2 | ✅ gata | 1.0.2 |
 | 3 | B1 | ✅ gata | 1.0.3 |
 | 4 | B2 | ✅ gata | 1.0.4 |
-| 5 | C1 | ○ | |
+| 5 | C1 | ✅ gata | 1.0.5 |
 | 6 | Examene Cambridge (A2 Key, B1 Preliminary, B2 First, C1 Advanced) + test de plasare | ○ | |
 | 7 | Capcane RO→EN, cultură UK/US, pronunție | ○ | |
 | 8 | Vorbire (role-play, Speaking) + finisare | ○ | |
@@ -49,6 +49,14 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - `conj.js`: Future Continuous/Perfect legate de b2-02; pasivul și de b2-09.
 - Marcajul `{GB|US}` pus automat cu `/tmp`-scriptul gbus (lista de cuvinte GB→US); **tabelele nu trec prin localize** → în `tables.js` fără marcaj.
 
+## Etapa 5 — ce s-a adăugat (C1)
+- **Vocabular C1**: 540 cuvinte (480 zi cu zi în `vocab_c1.js`, `vocab_c1b.js`, `vocab_c1c.js` + 60 IT în `vocab_it_c1.js`: arhitectură software, IA avansată, DevOps/fiabilitate, etică digitală), 28 de teme (inclusiv adjective nuanțate, verbe formale, idiomuri, legături formale, adverbe, colocații), 2 exemple fiecare, **niciun cuvânt repetat din A1–B2** (verificat cu script).
+- **20 lecții C1** (`grammar_c1.js`, `grammar_c1b.js`, 260 exerciții): nuanțele timpurilor; will/would/used to/tend to; modale nuanțate; hedging; subjunctiv; condiționale avansate (Should you…, Had I…, but for); inversiunea avansată; cleft + fronting; emfază; elipsă și substituție; nominalizare; pasiv avansat; construcții participiale/absolute; relative avansate; structuri verbale (I'd rather you did, it's high time); comparații avansate; concesie și legături formale; colocații; idiomuri/binomiale; formarea cuvintelor avansată.
+- **10 capitole** k-c1-1…10, **10 texte** t-c1-* (stil C1 Advanced: articol, interviu, eseu, podcast, recenzie, prelegere, extras de carte), **10 sarcini de scriere** w-c1-* (220–260 cuvinte: eseu, propunere, raport, scrisoare, recenzie, articol).
+- **Antrenori**: +40 phrasal verbs C1; mini-antrenori +32 exerciții C1. **Tabele**: +12 (timpuri, obiceiuri, modale, hedging, subjunctiv, inversiune, emfază/elipsă, nominalizare, participiale, relative, legături, colocații).
+- `conj.js`: pasivul legat și de c1-12; `app.js`: nivelul implicit după ultima lecție = C1.
+- Script de verificare folosit (în /tmp, nu în repo): duplicate față de lista `cut -d'|' -f1` din vocab_* + căutare de ortografie GB nemarcată (-ise, -our, centre, cancelled…).
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.
@@ -60,4 +68,4 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Semnare: doar din GitHub Secrets (`SIGNING.md`).
 
 ## Următorul pas
-Etapa 5 (C1): vocabular C1 (zi cu zi + IT, fără repetări — verifică cu `WORDS` existente înainte de a scrie: listează cuvintele A1–B2), 20 lecții C1 (inversiune avansată, subjunctive, ellipsis/substitution, nominalizare, emfază cu do, hedging, modale nuanțate, cleft avansat, linking formal, collocations, idiomuri…), capitole k-c1-*, texte (stil C1 Advanced), scriere (220–260 cuvinte), phrasal verbs C1. Versiune 1.0.5.
+Etapa 6: examene Cambridge (A2 Key, B1 Preliminary, B2 First, C1 Advanced) în `exams.js` (reading, listening, writing cu model, gramatică din lecții) + test de plasare A1→C1 (UI-ul există deja în app.js, secțiunea e ascunsă cât `EXAMS` e gol). Versiune 1.0.6.
