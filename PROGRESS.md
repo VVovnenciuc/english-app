@@ -90,6 +90,7 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - **1.0.10 (A2)**: +230 cuvinte în `vocab_a2d.js` (teme noi: „Cuvinte frecvente (A2)”, „Adverbe și prepoziții (A2)”) → A2 = 778.
 - **1.0.11 (B1)**: +491 cuvinte în `vocab_b1d.js`, `vocab_b1e.js`, `vocab_b1f.js` (teme noi: „Verbe frecvente (B1)”, „Muncă și economie (B1)”, „Cuvinte frecvente (B1)”, „Adverbe (B1)”) → B1 = 1.031.
 - **1.0.12 (B2)**: +1.493 cuvinte în `vocab_b2d.js` … `vocab_b2o.js` (12 fișiere; teme noi „Verbe/Substantive/Adjective utile (B2) · N”, repartizate pe cele 10 capitole) → B2 = 2.036. Tot acum: ~35 de exemple vechi cu ortografie doar britanică au primit marcaj `{GB|US}` (script `gbfix`: doar câmpurile engleze 0/3/5, fără a schimba cuvântul-titlu, ca să rămână id-urile).
+- **1.0.13 (C1)**: +2.339 cuvinte în `vocab_c1d.js` … `vocab_c1o.js` (12 fișiere; teme „Substantive/Verbe/Adjective și adverbe avansate (C1) · N” + „Societate, drept și știință (C1)”, câte 3 pe capitol în k-c1-1…10) → C1 ≈ 2.840; total aplicație 7.270 cuvinte (ținta cumulată ~7.000+ atinsă). Următorul pas: testul de plasare adaptiv.
 
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.

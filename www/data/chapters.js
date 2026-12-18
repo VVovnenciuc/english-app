@@ -450,7 +450,7 @@ She passed with flying {colours|colors}.|A trecut cu brio.`) },
 // ---------------- C1
 { id: 'k-c1-1', level: 'C1', title: 'Mind and identity — Minte și identitate', icon: '🧠',
   goals: ['să vorbești nuanțat despre personalitate, psihologie și percepție', 'să folosești timpurile pentru politețe, iritare și distanță', 'să descrii obiceiuri și comportamente tipice (will/would, tend to)'],
-  topics: ['Psihologie și identitate', 'Percepție și gândire'], lessons: ['c1-01', 'c1-02'],
+  topics: ['Psihologie și identitate', 'Percepție și gândire', 'Substantive avansate (C1) · 1', 'Verbe avansate (C1) · 1', 'Adjective și adverbe avansate (C1) · 1'], lessons: ['c1-01', 'c1-02'],
   phrases: P(`
 I was wondering whether you'd have time for a quick chat.|Mă întrebam dacă ai avea timp pentru o discuție scurtă.
 He's always putting himself down — it's a confidence issue.|Mereu se subapreciază — e o problemă de încredere.
@@ -461,7 +461,7 @@ It took me years to come to terms with it.|Mi-au trebuit ani să mă împac cu a
 People tend to see what they expect to see.|Oamenii au tendința să vadă ce se așteaptă să vadă.`) },
 { id: 'k-c1-2', level: 'C1', title: 'Leading and negotiating — Leadership și negociere', icon: '🏢',
   goals: ['să discuți despre leadership și organizații', 'să negociezi și să convingi cu nuanță', 'să exprimi probabilitatea și obligația cu modale nuanțate'],
-  topics: ['Leadership și organizații', 'Negociere și persuasiune', 'IT: arhitectură software'], lessons: ['c1-03', 'c1-04'],
+  topics: ['Leadership și organizații', 'Negociere și persuasiune', 'IT: arhitectură software', 'Substantive avansate (C1) · 2', 'Verbe avansate (C1) · 2', 'Adjective și adverbe avansate (C1) · 2'], lessons: ['c1-03', 'c1-04'],
   phrases: P(`
 We might as well put our cards on the table.|Am putea la fel de bine să punem cărțile pe masă.
 I'm willing to meet you halfway on this.|Sunt dispus să facem un compromis aici.
@@ -472,7 +472,7 @@ To some extent, I see where you're coming from.|Într-o oarecare măsură, înț
 A good manager leads by example and doesn't micromanage.|Un manager bun dă exemplu și nu controlează fiecare detaliu.`) },
 { id: 'k-c1-3', level: 'C1', title: 'Science and ethics — Știință și etică', icon: '🧬',
   goals: ['să dezbați dileme etice din știință și medicină', 'să folosești subjunctivul și structurile formale', 'să construiești condiționale avansate cu inversiune'],
-  topics: ['Știință și etică', 'Sănătate și bioetică', 'IT: inteligență artificială avansată'], lessons: ['c1-05', 'c1-06'],
+  topics: ['Știință și etică', 'Sănătate și bioetică', 'IT: inteligență artificială avansată', 'Substantive avansate (C1) · 3', 'Verbe avansate (C1) · 3', 'Adjective și adverbe avansate (C1) · 3'], lessons: ['c1-05', 'c1-06'],
   phrases: P(`
 It is essential that patients be fully informed.|Este esențial ca pacienții să fie pe deplin informați.
 Had the trial been properly designed, the results would be conclusive.|Dacă studiul ar fi fost bine conceput, rezultatele ar fi concludente.
@@ -483,7 +483,7 @@ The evidence so far is inconclusive.|Dovezile de până acum sunt neconcludente.
 Where should we draw the line?|Unde ar trebui să tragem linia?`) },
 { id: 'k-c1-4', level: 'C1', title: 'Power and society — Putere și societate', icon: '⚖️',
   goals: ['să analizezi politica, puterea și inegalitatea', 'să folosești inversiunea pentru efect retoric', 'să subliniezi idei cu cleft sentences și fronting'],
-  topics: ['Politică și putere', 'Inegalitate și justiție socială'], lessons: ['c1-07', 'c1-08'],
+  topics: ['Politică și putere', 'Inegalitate și justiție socială', 'Substantive avansate (C1) · 4', 'Verbe avansate (C1) · 4', 'Adjective și adverbe avansate (C1) · 4'], lessons: ['c1-07', 'c1-08'],
   phrases: P(`
 Never before has the gap between rich and poor been so wide.|Niciodată până acum prăpastia dintre bogați și săraci n-a fost atât de mare.
 Not only did the reform fail, but it also made things worse.|Nu numai că reforma a eșuat, dar a și înrăutățit lucrurile.
@@ -494,7 +494,7 @@ We need a level playing field for everyone.|Avem nevoie de condiții egale pentr
 Little did they know how unpopular the policy would be.|Nici nu bănuiau cât de nepopulară avea să fie politica.`) },
 { id: 'k-c1-5', level: 'C1', title: 'The global economy — Economia globală', icon: '🌍',
   goals: ['să discuți despre economie, consum și marketing', 'să pui accent cu do/did, the very, whatsoever', 'să eviți repetițiile prin elipsă și substituție'],
-  topics: ['Economie globală', 'Consum și marketing', 'IT: DevOps și fiabilitate'], lessons: ['c1-09', 'c1-10'],
+  topics: ['Economie globală', 'Consum și marketing', 'IT: DevOps și fiabilitate', 'Substantive avansate (C1) · 5', 'Verbe avansate (C1) · 5', 'Adjective și adverbe avansate (C1) · 5'], lessons: ['c1-09', 'c1-10'],
   phrases: P(`
 We do need to tighten our belts this year.|Chiar trebuie să strângem cureaua anul acesta.
 There's no evidence whatsoever that it works.|Nu există absolut nicio dovadă că funcționează.
@@ -505,7 +505,7 @@ Our costs are higher than those of our competitors.|Costurile noastre sunt mai m
 That's the very thing I was trying to avoid.|Exact asta încercam să evit.`) },
 { id: 'k-c1-6', level: 'C1', title: 'Media and persuasion — Media și persuasiune', icon: '📰',
   goals: ['să analizezi critic mass-media și discursul public', 'să scrii în stil academic folosind nominalizarea', 'să construiești și să combați argumente'],
-  topics: ['Media și discurs public', 'Retorică și argumentare', 'Adverbe și nuanțe'], lessons: ['c1-11', 'c1-12'],
+  topics: ['Media și discurs public', 'Retorică și argumentare', 'Adverbe și nuanțe', 'Substantive avansate (C1) · 6', 'Verbe avansate (C1) · 6', 'Adjective și adverbe avansate (C1) · 6'], lessons: ['c1-11', 'c1-12'],
   phrases: P(`
 The minister is alleged to have leaked the report.|Se presupune că ministrul a divulgat raportul.
 That's a sweeping statement — can you back it up?|E o generalizare — o poți susține cu ceva?
@@ -516,7 +516,7 @@ Social media can easily become an echo chamber.|Rețelele sociale pot deveni uș
 I take everything I read online with a pinch of salt.|Iau cu rezerve tot ce citesc online.`) },
 { id: 'k-c1-7', level: 'C1', title: 'Arts and literature — Arte și literatură', icon: '🎭',
   goals: ['să scrii o recenzie nuanțată despre o carte, un film sau o expoziție', 'să legi ideile prin construcții participiale', 'să folosești relative avansate (all of whom, in which case)'],
-  topics: ['Arte și critică', 'Literatură și stil', 'Adjective nuanțate (C1)'], lessons: ['c1-13', 'c1-14'],
+  topics: ['Arte și critică', 'Literatură și stil', 'Adjective nuanțate (C1)', 'Substantive avansate (C1) · 7', 'Verbe avansate (C1) · 7', 'Adjective și adverbe avansate (C1) · 7'], lessons: ['c1-13', 'c1-14'],
   phrases: P(`
 Having read the book, I found the film rather disappointing.|După ce am citit cartea, filmul mi s-a părut destul de dezamăgitor.
 The novel is a gripping read, albeit a little long.|Romanul se citește cu sufletul la gură, deși e cam lung.
@@ -527,7 +527,7 @@ Beauty is in the eye of the beholder.|Frumusețea e în ochii privitorului.
 The plot is a bit far-fetched, but the acting is superb.|Intriga e cam greu de crezut, dar jocul actorilor e superb.`) },
 { id: 'k-c1-8', level: 'C1', title: 'Sustainable futures — Un viitor sustenabil', icon: '🌱',
   goals: ['să discuți despre mediu, urbanism și sustenabilitate', 'să folosești structuri verbale avansate (it\'s high time, would rather)', 'să faci comparații fine (nowhere near, every bit as)'],
-  topics: ['Mediu și sustenabilitate', 'Urbanism și infrastructură', 'Colocații (C1)'], lessons: ['c1-15', 'c1-16'],
+  topics: ['Mediu și sustenabilitate', 'Urbanism și infrastructură', 'Colocații (C1)', 'Substantive avansate (C1) · 8', 'Verbe avansate (C1) · 8', 'Adjective și adverbe avansate (C1) · 8'], lessons: ['c1-15', 'c1-16'],
   phrases: P(`
 It's high time we took climate change seriously.|E cu adevărat timpul să luăm în serios schimbările climatice.
 Recycling alone is nowhere near enough.|Reciclarea singură nu e nici pe departe suficientă.
@@ -538,7 +538,7 @@ Electric cars are every bit as practical as {petrol|gas} ones.|Mașinile electri
 The damage may already be irreversible.|Pagubele ar putea fi deja ireversibile.`) },
 { id: 'k-c1-9', level: 'C1', title: 'Law, conflict and memory — Lege, conflict și memorie', icon: '🏛️',
   goals: ['să vorbești despre justiție, conflicte și istorie', 'să exprimi concesia și cauza în stil formal', 'să folosești colocații puternice'],
-  topics: ['Drept și conflict', 'Istorie și memorie', 'IT: etică digitală și reglementare'], lessons: ['c1-17', 'c1-18'],
+  topics: ['Drept și conflict', 'Istorie și memorie', 'IT: etică digitală și reglementare', 'Substantive avansate (C1) · 9', 'Verbe avansate (C1) · 9', 'Adjective și adverbe avansate (C1) · 9', 'Societate, drept și știință (C1)'], lessons: ['c1-17', 'c1-18'],
   phrases: P(`
 Much as I respect the court, I think the verdict was wrong.|Oricât de mult respect instanța, cred că verdictul a fost greșit.
 Notwithstanding the ceasefire, fighting continued in the north.|În ciuda încetării focului, luptele au continuat în nord.
@@ -549,7 +549,7 @@ The war still shapes the country's collective memory.|Războiul încă modeleaz�
 The fine print contained a loophole.|Clauzele mărunte conțineau o portiță de scăpare.`) },
 { id: 'k-c1-10', level: 'C1', title: 'Mastering English — Stăpânirea limbii', icon: '🎯',
   goals: ['să folosești idiomuri și expresii fixe natural', 'să alegi verbe formale în locul celor uzuale (facilitate, entail)', 'să formezi cuvinte complexe (prefixe, sufixe, schimbări de accent)'],
-  topics: ['Verbe formale (C1)', 'Idiomuri și expresii (C1)', 'Cuvinte de legătură formale (C1)'], lessons: ['c1-19', 'c1-20'],
+  topics: ['Verbe formale (C1)', 'Idiomuri și expresii (C1)', 'Cuvinte de legătură formale (C1)', 'Substantive avansate (C1) · 10', 'Verbe avansate (C1) · 10', 'Adjective și adverbe avansate (C1) · 10', 'Adjective și adverbe avansate (C1) · 11'], lessons: ['c1-19', 'c1-20'],
   phrases: P(`
 Let's address the elephant in the room.|Hai să vorbim despre problema pe care toată lumea o evită.
 Learning a language involves a steep learning curve.|Învățarea unei limbi presupune mult de învățat într-un timp scurt.
