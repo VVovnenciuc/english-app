@@ -239,7 +239,7 @@ To be honest, I find him a bit arrogant.|Sincer să fiu, mi se pare cam arogant.
 How long have you two been together?|De cât timp sunteți împreună?`) },
 { id: 'k-b1-2', level: 'B1', title: 'Crime stories — Povești polițiste', icon: '🕵️',
   goals: ['să povestești un incident în ordine', 'să folosești timpurile povestirii', 'să vorbești despre infracțiuni și lege'],
-  topics: ['Crimă și lege', 'Verbe utile (B1)'], lessons: ['b1-03', 'b1-04'],
+  topics: ['Crimă și lege', 'Verbe utile (B1)', 'Verbe frecvente (B1)'], lessons: ['b1-03', 'b1-04'],
   phrases: P(`
 When I got back, someone had broken into my car.|Când m-am întors, cineva îmi spărsese mașina.
 I'd like to report a theft.|Aș vrea să raportez un furt.
@@ -261,7 +261,7 @@ I've taken up running to keep fit.|M-am apucat de alergat ca să mă mențin în
 I'm trying to cut down on sugar.|Încerc să reduc zahărul.`) },
 { id: 'k-b1-4', level: 'B1', title: 'Money and dreams — Bani și visuri', icon: '💰',
   goals: ['să vorbești despre bani și economii', 'să imaginezi situații ireale (if I had…)', 'să exprimi regrete și dorințe (wish)'],
-  topics: ['Bani și finanțe', 'Visuri și ambiții'], lessons: ['b1-07', 'b1-09'],
+  topics: ['Bani și finanțe', 'Visuri și ambiții', 'Muncă și economie (B1)'], lessons: ['b1-07', 'b1-09'],
   phrases: P(`
 If I won the lottery, I'd travel around the world.|Dacă aș câștiga la loto, aș călători în jurul lumii.
 I wish I had more time for myself.|Aș vrea să am mai mult timp pentru mine.
@@ -272,7 +272,7 @@ It was a real bargain!|A fost un adevărat chilipir!
 If I were you, I'd go for it.|Eu în locul tău aș încerca.`) },
 { id: 'k-b1-5', level: 'B1', title: 'At work — La muncă', icon: '💼',
   goals: ['să vorbești despre job și carieră', 'să redai ce a spus cineva', 'să participi la o discuție și să-ți spui părerea'],
-  topics: ['Locul de muncă (B1)', 'Comunicare și discuții'], lessons: ['b1-11', 'b1-12'],
+  topics: ['Locul de muncă (B1)', 'Comunicare și discuții', 'Cuvinte frecvente (B1)'], lessons: ['b1-11', 'b1-12'],
   phrases: P(`
 I'm applying for a job as a project manager.|Aplic pentru un post de manager de proiect.
 My boss told me I'd get a pay rise next year.|Șeful mi-a spus că voi primi o mărire de salariu anul viitor.
@@ -327,7 +327,7 @@ Could you review my changes before lunch?|Poți să-mi revizuiești modificăril
 Don't click on that link — it looks like phishing.|Nu da clic pe linkul ăla — pare phishing.`) },
 { id: 'k-b1-10', level: 'B1', title: 'Media and society — Media și societate', icon: '📰',
   goals: ['să discuți știri și probleme sociale', 'să legi ideile într-un text argumentativ', 'să dai informații în plus (propoziții relative)'],
-  topics: ['Știri și media', 'Societate și politică', 'Adjective utile (B1)', 'Cuvinte de legătură (B1)'], lessons: ['b1-17', 'b1-20'],
+  topics: ['Știri și media', 'Societate și politică', 'Adjective utile (B1)', 'Cuvinte de legătură (B1)', 'Adverbe (B1)'], lessons: ['b1-17', 'b1-20'],
   phrases: P(`
 Did you see the news this morning?|Ai văzut știrile azi-dimineață?
 You shouldn't believe everything you read online.|N-ar trebui să crezi tot ce citești online.

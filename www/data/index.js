@@ -10,6 +10,9 @@ import vocabItA2 from './vocab_it_a2.js';
 import vocabB1 from './vocab_b1.js';
 import vocabB1b from './vocab_b1b.js';
 import vocabB1c from './vocab_b1c.js';
+import vocabB1d from './vocab_b1d.js';
+import vocabB1e from './vocab_b1e.js';
+import vocabB1f from './vocab_b1f.js';
 import vocabItB1 from './vocab_it_b1.js';
 import vocabB2 from './vocab_b2.js';
 import vocabB2b from './vocab_b2b.js';
@@ -42,7 +45,7 @@ import { CULTURE, REGIONAL } from './culture.js';
 import { PRON } from './pronunciation.js';
 import { PHRASAL, MINI } from './trainers.js';
 
-export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabA2d, vocabItA2, vocabB1, vocabB1b, vocabB1c, vocabItB1, vocabB2, vocabB2b, vocabB2c, vocabItB2, vocabC1, vocabC1b, vocabC1c, vocabItC1];
+export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabA2d, vocabItA2, vocabB1, vocabB1b, vocabB1c, vocabB1d, vocabB1e, vocabB1f, vocabItB1, vocabB2, vocabB2b, vocabB2c, vocabItB2, vocabC1, vocabC1b, vocabC1c, vocabItC1];
 export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b, grammarC1, grammarC1b];
 export const CHAPTERS = chapters;
 export const TEXTS = [...textsA1, ...textsA2, ...textsB1, ...textsB2, ...textsC1];
