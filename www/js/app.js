@@ -7,6 +7,7 @@ import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative, scheduleRe
 import { compareSpeech } from './speech.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
+import * as VC from './vcheck.js';
 import * as C from './conj.js';
 import * as Lex from './lexicon.js';
 import TABLES from '../data/tables.js';
@@ -455,6 +456,7 @@ function Cards() {
       <button class="tile" id="deck"><span class="tn">🃏</span>Cartonașe libere</button>
       <button class="tile" id="gen"><span class="tn">🧩</span>a/an · plural · verbe</button>
     </div>
+    ${practiceRow('vchk', '🔎', 'Verifică vocabularul RO → EN', `${vcSummary()} · scrii în engleză, marchezi ce știi`)}
     ${practiceRow('list', '📋', 'Lista cuvintelor', 'caută, ascultă, marchează „Știu sigur”')}
     <details class="card"><summary><b>Progres vocabular pe niveluri</b></summary>
     ${lv.map((l) => `<div class="lvp"><div class="row-sb"><b>${l.id}</b><span class="muted">${l.known + l.learning}/${l.total}</span></div>
@@ -480,7 +482,7 @@ function Cards() {
     ${Object.keys(EXAMS).length || CULTURE.length ? '<h3 class="sec">🎓 Examen și cultură</h3>' : ''}
     ${Object.keys(EXAMS).length ? practiceRow('exams', '🎓', 'Examen și test de plasare', lastExam ? `ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : 'simulare Cambridge A2 Key → C1 Advanced · află-ți nivelul') : ''}
     ${CULTURE.length ? practiceRow('cult', '🇬🇧', 'Cultură UK · US', `${CULTURE.length} teme practice + cuvinte UK/US`) : ''}`;
-  const on = { rev: () => go(VocabReview), new: () => go(NewWords, 0), typ: () => go(TypingPractice), art: () => go(PhrasalTrainer), mini: () => go(MiniHub), deck: () => go(DeckSetup), gen: () => go(GenPractice), list: () => go(WordList),
+  const on = { rev: () => go(VocabReview), new: () => go(NewWords, 0), typ: () => go(TypingPractice), art: () => go(PhrasalTrainer), mini: () => go(MiniHub), deck: () => go(DeckSetup), vchk: () => go(VocabCheck), gen: () => go(GenPractice), list: () => go(WordList),
     allgram: () => go(GrammarList), gtab: () => go(GrammarTables), grev: () => go(GrammarReview), tenses: () => go(TenseHub), irv: () => go(IrregHub), alltx: () => go(TextList), pron: () => go(PronHub),
     allwr: () => go(WritingList), speak: () => go(SpeakHub), tchr: () => root(Teacher), tgt: () => go(Targeted, null), traps: () => go(TrapHub), exams: () => go(ExamHub), cult: () => go(CultureHub) };
   for (const [id, fn] of Object.entries(on)) { const el = $('#' + id); if (el) el.onclick = fn; }
@@ -960,6 +962,175 @@ async function MiniRun(k) {
   await finishWithEnd(tok, sum, { title: t });
 }
 MiniRun.tab = 'cards';
+
+// ---------------------------------------------------------------- VERIFICARE VOCABULAR RO → EN
+// Treci prin tot vocabularul scriind cuvintele în engleză; corect → „Știu sigur” sau „Pune la repetare”,
+// greșit → intră la învățare / repetare. Apoi exersezi doar cuvintele necunoscute.
+function vcSummary() {
+  const s = VC.vcStats(VC.vcPool('all', 'all'));
+  return s.done ? `${s.done}/${s.total} verificate${s.bad ? ` · ${s.bad} necunoscute` : ''}` : `${s.total} cuvinte`;
+}
+function vcOpts() {
+  const st = St.settings();
+  return st.vcheck || (st.vcheck = { level: 'A1', pack: 'all', count: 20, shuffle: false });
+}
+function VocabCheck() {
+  setTitle('Verifică vocabularul');
+  const o = vcOpts();
+  const levels = LEVEL_ORDER.filter((l) => WORDS.some((w) => w.level === l));
+  const render = () => {
+    const list = VC.vcPool(o.level, o.pack);
+    const s = VC.vcStats(list); const unk = s.bad;
+    const per = levels.map((l) => ({ l, s: VC.vcStats(VC.vcPool(l, o.pack)) }));
+    view.innerHTML = `
+      <div class="card">
+        <h2>🔎 Verifică-ți vocabularul</h2>
+        <p class="muted">Apare cuvântul în română, tu îl scrii în engleză. Dacă știi, îl marchezi „știu sigur”; dacă greșești, intră la învățare și repetare. La final exersezi doar cuvintele necunoscute.</p>
+      </div>
+      <div class="card form">
+        <label>Nivel <select id="lv"><option value="all" ${o.level === 'all' ? 'selected' : ''}>Toate nivelurile</option>${levels.map((l) => `<option ${l === o.level ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label>Pachet <select id="pk"><option value="all">Toate</option><option value="daily" ${o.pack === 'daily' ? 'selected' : ''}>Zi cu zi</option><option value="it" ${o.pack === 'it' ? 'selected' : ''}>IT</option></select></label>
+        <label>Câte odată <select id="cnt">${[10, 20, 50, 100, 0].map((n) => `<option value="${n}" ${n === o.count ? 'selected' : ''}>${n || 'Toate'}</option>`).join('')}</select></label>
+        <label class="chk"><input id="shf" type="checkbox" ${o.shuffle ? 'checked' : ''}> Ordine aleatorie (altfel: ca în manual)</label>
+        <div class="lvp"><div class="row-sb"><b>${o.level === 'all' ? 'Tot vocabularul' : o.level}</b><span class="muted">${s.done}/${s.total} verificate</span></div>
+          <div class="bar2"><div class="b-known" style="width:${100 * (s.known + s.ok) / Math.max(1, s.total)}%"></div><div class="b-bad" style="width:${100 * s.bad / Math.max(1, s.total)}%"></div></div>
+          <div class="muted small">✓✓ știute sigur: ${s.known} · ✓ știute (la repetare): ${s.ok} · ✗ necunoscute: ${s.bad} · rămase: ${s.todo}</div></div>
+        <button id="go" class="primary wide" ${s.todo ? '' : 'disabled'}>${s.todo ? `▶ ${s.done ? 'Continuă' : 'Începe'} verificarea (${s.todo} rămase)` : '✓ Ai verificat tot'}</button>
+        <button id="unk" class="ghost wide" ${unk ? '' : 'disabled'}>🔁 Exersează doar necunoscutele (${unk})</button>
+      </div>
+      <details class="card"><summary><b>Progres pe niveluri</b></summary>
+        ${per.map(({ l, s: x }) => `<div class="lvp"><div class="row-sb"><b>${l}</b><span class="muted">${x.done}/${x.total}</span></div>
+          <div class="bar2"><div class="b-known" style="width:${100 * (x.known + x.ok) / Math.max(1, x.total)}%"></div><div class="b-bad" style="width:${100 * x.bad / Math.max(1, x.total)}%"></div></div>
+          <div class="muted small">✓ ${x.known + x.ok} · ✗ ${x.bad} · rămase ${x.todo}</div></div>`).join('')}
+      </details>
+      ${s.done ? '<button id="rst" class="linkbtn">↺ Ia verificarea de la capăt (pentru selecția de mai sus)</button>' : ''}
+      <p class="muted small">„Știute sigur” nu mai apar nici aici, nici la repetare. Le poți pune înapoi din Lista cuvintelor.</p>`;
+    $('#lv').onchange = (e) => { o.level = e.target.value; St.save(); render(); };
+    $('#pk').onchange = (e) => { o.pack = e.target.value; St.save(); render(); };
+    $('#cnt').onchange = (e) => { o.count = +e.target.value; St.save(); };
+    $('#shf').onchange = (e) => { o.shuffle = e.target.checked; St.save(); };
+    $('#go').onclick = () => {
+      let todo = VC.vcTodo(list); if (!todo.length) return;
+      if (o.shuffle) todo = shuffle(todo);
+      if (o.count) todo = todo.slice(0, o.count);
+      go(VocabCheckRun, todo.map((w) => w.id), 'check');
+    };
+    $('#unk').onclick = () => {
+      let u = shuffle(VC.vcUnknown(list)); if (!u.length) return;
+      if (o.count) u = u.slice(0, o.count);
+      go(VocabCheckRun, u.map((w) => w.id), 'unknown');
+    };
+    const rst = $('#rst');
+    if (rst) rst.onclick = () => { if (confirm('Iei verificarea de la capăt pentru această selecție? Repetările și cuvintele „știute sigur” rămân cum sunt.')) { VC.vcReset(list); render(); } };
+  };
+  render();
+}
+VocabCheck.tab = 'cards';
+
+function vcCard(tok, w, prog) {
+  return screen(tok, `
+    ${progressHTML(prog)}
+    <div class="card flash">
+      <div class="lvl muted">${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)} · RO → EN</div>
+      <div class="ro ro-front">${esc(w.ro)}</div>
+      <div class="muted small">${POS[w.pos] || ''}${w.sense ? ` · ${esc(w.sense)}` : ''}${w.type === 'v' ? ' · scrie verbul' : ''}</div>
+      <div id="ans">
+        <input id="inp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Scrie în engleză…">
+        <div class="row"><button id="skip" class="ghost">Nu știu</button><button id="chk" class="primary">Verifică</button></div>
+      </div>
+      <div id="fb"></div>
+    </div>`, (done) => {
+    const inp = $('#inp'); setTimeout(() => inp.focus(), 50);
+    let checked = false;
+    const result = (r, given) => {
+      const ok = r.res !== 'wrong';
+      sayAuto(w.en);
+      $('#ans').innerHTML = given ? `<div class="muted small">Ai scris: <b>${esc(given)}</b></div>` : '';
+      $('#fb').innerHTML = `
+        <div class="fb ${r.res}">
+          <div class="fb-h">${r.res === 'ok' ? '✅ Corect!' : r.res === 'almost' ? '🟡 Aproape corect' : '❌ Greșit'}</div>
+          ${r.why ? `<div class="why">${esc(r.why)}</div>` : ''}
+        </div>
+        <hr>${wordHTML(w)} <button class="ghost small say" data-say="${esc(w.en)}">🔊</button>${infoHTML(w)}${exampleHTML(w)}
+        <div id="act">${ok ? `
+          <button id="sure" class="primary wide">✓✓ Știu sigur — marchează ca știut</button>
+          <button id="rev" class="ghost wide">↻ Îl știu, dar vreau să-l repet</button>` : `
+          <div class="muted small">Cuvântul a fost pus la învățare și repetare.</div>
+          <button id="cont" class="primary wide">Continuă →</button>
+          ${given ? '<button id="right" class="linkbtn">Răspunsul meu era tot corect (ex. sinonim)…</button>' : ''}`}
+        </div>`;
+      const b = (id, fn) => { const el = $('#' + id); if (el) el.onclick = fn; };
+      b('sure', () => done({ res: r.res, how: 'sure', given }));
+      b('rev', () => done({ res: r.res, how: 'review', given }));
+      b('cont', () => done({ res: 'wrong', how: 'bad', given }));
+      b('right', () => result({ res: 'almost', why: 'Ai considerat răspunsul corect.' }, given));
+      const f = $('#sure') || $('#cont'); if (f) f.focus();
+    };
+    const doCheck = (skip) => {
+      if (checked) return;
+      const given = skip ? '' : inp.value.trim();
+      if (!skip && !given) { inp.focus(); return; }
+      checked = true; inp.blur();
+      result(skip ? { res: 'wrong' } : VC.vcCheck(w, given), given);
+    };
+    $('#chk').onclick = () => doCheck(false);
+    $('#skip').onclick = () => doCheck(true);
+    inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); doCheck(false); } };
+  });
+}
+
+async function VocabCheckRun(ids, mode) {
+  const unknownMode = mode === 'unknown';
+  setTitle(unknownMode ? 'Necunoscutele' : 'Verifică vocabularul');
+  const tok = navToken;
+  const queue = ids.map((id) => ({ w: WORD[id], tries: 0 })).filter((q) => q.w);
+  const total = queue.length;
+  const res = { sure: 0, review: 0, bad: [] };
+  let n = 0;
+  while (queue.length) {
+    const q = queue.shift();
+    const r = await vcCard(tok, q.w, { i: n, n: n + queue.length + 1, label: (unknownMode ? 'Necunoscute' : 'Verificare RO → EN') + (q.tries ? ' · din nou' : '') });
+    n++;
+    if (q.tries === 0) {
+      VC.vcRecord(q.w.id, r.how);
+      St.recordAttempt('vocab', r.how !== 'bad', r.how === 'bad' ? { q: q.w.ro, given: r.given || '(gol)', exp: q.w.en } : null);
+      if (r.how === 'bad') res.bad.push({ it: { q: q.w.ro, a: answersOf(q.w), say: q.w.en }, given: r.given }); else { res[r.how]++; St.addXP(1); }
+    } else if (r.how === 'sure') St.markKnown(q.w.id);
+    // la exersarea necunoscutelor, greșelile revin în aceeași sesiune (de max. 2 ori)
+    if (unknownMode && r.how === 'bad' && q.tries < 2) queue.splice(Math.min(queue.length, 3), 0, { w: q.w, tries: q.tries + 1 });
+  }
+  const o = vcOpts(); const list = VC.vcPool(o.level, o.pack);
+  const left = VC.vcTodo(list).length, unk = VC.vcUnknown(list).length;
+  const pct = total ? Math.round(100 * (res.sure + res.review) / total) : 100;
+  const r = await screen(tok, `
+    <div class="card center">
+      <div class="big-emoji">${pct >= 85 ? '🏆' : pct >= 60 ? '👍' : '💪'}</div>
+      <h2>${unknownMode ? 'Exersare terminată' : 'Verificare terminată'}</h2>
+      <div class="score">${pct}%</div>
+      <div class="muted">✓✓ știu sigur: ${res.sure} · ✓ la repetare: ${res.review} · ✗ de învățat: ${res.bad.length} din ${total}</div>
+      <p class="muted small">${unknownMode ? 'Cuvintele știute acum au ieșit din lista necunoscutelor.' : 'Cuvintele greșite au fost puse la învățare și repetare.'} ${left ? `Mai ai ${left} de verificat.` : 'Ai verificat toată selecția.'}</p>
+    </div>
+    ${res.bad.length ? `<div class="card"><h3>De învățat</h3>${res.bad.map((m) => `
+      <div class="mist"><div class="muted">${esc(m.it.q)}</div><div>${m.given ? `<s>${esc(m.given)}</s> → ` : ''}<b class="say" data-say="${esc(m.it.say)}">${esc(m.it.a[0])}</b></div></div>`).join('')}</div>` : ''}
+    <div class="row-col">
+      ${left && !unknownMode ? `<button id="more" class="primary wide">▶ Următoarele ${o.count ? Math.min(o.count, left) : left}</button>` : ''}
+      ${unk ? `<button id="unk" class="${left && !unknownMode ? 'ghost' : 'primary'} wide">🔁 Exersează necunoscutele (${unk})</button>` : ''}
+      <button id="fin" class="ghost wide">Gata</button>
+    </div>`, (done) => {
+    $('#fin').onclick = () => done('fin');
+    const m = $('#more'); if (m) m.onclick = () => done('more');
+    const u = $('#unk'); if (u) u.onclick = () => done('unk');
+  });
+  stack.pop();
+  if (r === 'more') {
+    let todo = VC.vcTodo(list); if (o.shuffle) todo = shuffle(todo); if (o.count) todo = todo.slice(0, o.count);
+    go(VocabCheckRun, todo.map((w) => w.id), 'check');
+  } else if (r === 'unk') {
+    let u = shuffle(VC.vcUnknown(list)); if (o.count) u = u.slice(0, o.count);
+    go(VocabCheckRun, u.map((w) => w.id), 'unknown');
+  } else draw();
+}
+VocabCheckRun.tab = 'cards';
 
 // ---------------------------------------------------------------- CARTONAȘE LIBERE (deck)
 function ensureDeck() {

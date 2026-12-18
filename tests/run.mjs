@@ -258,5 +258,26 @@ console.log(`Generate OK: ${gens.length}`);
   if (compareSpeech('I live in London.', ['xyz', 'I live in London']).score !== 100) err('compareSpeech: nu alege cea mai bună variantă');
   console.log(`Vorbire: ${ROLEPLAYS.length} role-play-uri, ${SPEAKING.length} sarcini Speaking`);
 }
+// verificarea vocabularului RO → EN
+{
+  const VC = await import('../www/js/vcheck.js');
+  const a1 = VC.vcPool('A1', 'all'); const [w1, w2, w3] = a1;
+  if (a1.length < 500 || VC.vcPool().length !== WORDS.length) err('vcheck: lista de cuvinte greșită');
+  if (VC.vcTodo(a1).length !== a1.filter((w) => !St.S().cards[w.id]?.known).length) err('vcheck: neverificate greșit la început');
+  VC.vcRecord(w1.id, 'sure'); VC.vcRecord(w2.id, 'bad'); VC.vcRecord(w3.id, 'review');
+  const s = VC.vcStats(a1);
+  if (!St.S().cards[w1.id].known || s.known < 1) err('vcheck: „știu sigur” nu marchează cuvântul');
+  const c2 = St.S().cards[w2.id]; if (!c2.reps || c2.known || c2.due > Date.now() + 86400000) err('vcheck: greșeala nu pune cuvântul la repetare curând');
+  if (!St.S().cards[w3.id].reps || St.S().cards[w3.id].known) err('vcheck: „îl repet” nu pune cuvântul la repetare');
+  if (VC.vcUnknown(a1).map((w) => w.id).join() !== w2.id) err('vcheck: necunoscutele greșite');
+  if (VC.vcTodo(a1).some((w) => [w1.id, w2.id, w3.id].includes(w.id))) err('vcheck: cuvintele verificate apar iar');
+  VC.vcRecord(w2.id, 'review'); if (VC.vcUnknown(a1).length) err('vcheck: cuvântul știut la exersare rămâne necunoscut');
+  if (VC.vcCheck(w1, w1.en).res !== 'ok' || VC.vcCheck(w1, 'zzzz').res !== 'wrong') err('vcheck: verificarea răspunsului');
+  const syn = WORDS.find((w) => WORDS.some((x) => x.id !== w.id && x.ro === w.ro && x.en.toLowerCase() !== w.en.toLowerCase() && !w.alts.includes(x.en)));
+  if (syn) { const x = WORDS.find((y) => y.id !== syn.id && y.ro === syn.ro && y.en.toLowerCase() !== syn.en.toLowerCase()); const r = VC.vcCheck(syn, x.en); if (r.res === 'wrong') err(`vcheck: sinonimul ${x.en} pentru ${syn.en} respins`); }
+  VC.vcReset(a1); if (VC.vcStats(a1).bad || Object.keys(VC.vc()).length) err('vcheck: resetarea');
+  St.resetAll();
+  console.log(`Verificare vocabular OK (${a1.length} cuvinte A1)`);
+}
 console.log(fail ? `\n${fail} ERORI` : '\n✅ Toate testele au trecut', warn ? `(${warn} avertismente, V=1 pentru detalii)` : '');
 process.exit(fail ? 1 : 0);

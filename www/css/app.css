@@ -342,3 +342,6 @@ button.big .sub { display: block; font-size: 14px; font-weight: 400; opacity: .9
 .okw { color: var(--ok, #16a34a); font-weight: 600; }
 .badw { color: var(--bad); font-weight: 600; text-decoration: underline wavy; text-underline-offset: 4px; }
 .composer .mic, .form .mic { padding: 13px 12px; }
+.b-bad { background: var(--bad); }
+.row-col { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.row-col > button, #act > button.wide { margin-top: 8px; }

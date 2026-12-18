@@ -80,6 +80,10 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Finisare: T/F fals adăugat în t-a1-9; test UI cu microfon simulat (Playwright, `Object.defineProperty(window, 'SpeechRecognition', …)` — Chromium are deja API-ul real).
 - Teste noi: role-play/sarcini complete (≥4 role-play pe nivel, ≥3 sarcini A2–C1, model ≥40 cuvinte, fără marcaj rămas), `compareSpeech`.
 
+## 1.0.9 — Verifică vocabularul RO → EN
+- Antrenament → „🔎 Verifică vocabularul RO → EN” (`vcheck.js` + `VocabCheck`/`VocabCheckRun` în `app.js`): apare cuvântul în română, scrii în engleză. Corect → „✓✓ Știu sigur” (known) sau „↻ Îl știu, dar vreau să-l repet” (intră în FSRS cu „Știu”); greșit / „Nu știu” → intră în FSRS cu „Nu știu” (la repetare curând). Sinonimele (alt cuvânt cu aceeași traducere) sunt „aproape corect”.
+- Progres persistent în `state.vcheck` (id → {r:'ok'|'bad', n, err}); parcurgi nivelul în tranșe (10/20/50/100/toate), ordinea ca în manual sau aleatorie; apoi „Exersează doar necunoscutele” (greșelile revin în sesiune de max. 2 ori). Se poate lua de la capăt pe selecție.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.
