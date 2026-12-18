@@ -84,6 +84,11 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Antrenament → „🔎 Verifică vocabularul RO → EN” (`vcheck.js` + `VocabCheck`/`VocabCheckRun` în `app.js`): apare cuvântul în română, scrii în engleză. Corect → „✓✓ Știu sigur” (known) sau „↻ Îl știu, dar vreau să-l repet” (intră în FSRS cu „Știu”); greșit / „Nu știu” → intră în FSRS cu „Nu știu” (la repetare curând). Sinonimele (alt cuvânt cu aceeași traducere) sunt „aproape corect”.
 - Progres persistent în `state.vcheck` (id → {r:'ok'|'bad', n, err}); parcurgi nivelul în tranșe (10/20/50/100/toate), ordinea ca în manual sau aleatorie; apoi „Exersează doar necunoscutele” (greșelile revin în sesiune de max. 2 ori). Se poate lua de la capăt pe selecție.
 
+## 1.0.10+ — completarea vocabularului până la țintele CEFR
+- Ținte cumulate: A2 ≈1.300, B1 ≈2.200, B2 ≈3.700, C1 ≈5.000+ cuvinte. Fiecare completare într-un fișier nou `vocab_<nivel>d.js` (…`e`, `f`), importat imediat după fișierele nivelului în `VOCAB_SOURCES`; cuvintele intră în temele existente (aceleași nume) sau în teme noi adăugate în `topics` ale unui capitol.
+- Candidații vin din lista de frecvență `wordfreq` (pip, în /tmp) minus cuvintele existente; script de verificare: duplicate față de toate `vocab_*`, format 7 câmpuri, ortografie GB nemarcată.
+- **1.0.10 (A2)**: +230 cuvinte în `vocab_a2d.js` (teme noi: „Cuvinte frecvente (A2)”, „Adverbe și prepoziții (A2)”) → A2 = 778.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.

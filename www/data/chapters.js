@@ -139,7 +139,7 @@ In the end, everything was fine.|Până la urmă, totul a fost bine.
 You'll never guess who I met yesterday!|N-o să ghicești pe cine am întâlnit ieri!`) },
 { id: 'k-a2-3', level: 'A2', title: 'Experiences — Experiențe și călătorii', icon: '🧳',
   goals: ['să vorbești despre experiențe de viață', 'să alegi între Present Perfect și Past Simple', 'să te descurci la hotel și la aeroport'],
-  topics: ['Călătorii: hotel și aeroport', 'Adjective utile (A2)'], lessons: ['a2-03', 'a2-04'],
+  topics: ['Călătorii: hotel și aeroport', 'Adjective utile (A2)', 'Adverbe și prepoziții (A2)'], lessons: ['a2-03', 'a2-04'],
   phrases: P(`
 Have you ever been to Scotland? — Yes, I went there last year.|Ai fost vreodată în Scoția? — Da, am fost anul trecut.
 I've never tried Thai food.|N-am încercat niciodată mâncare thailandeză.
@@ -150,7 +150,7 @@ Could I have a room with a view?|Aș putea avea o cameră cu vedere?
 It was one of the best trips of my life.|A fost una dintre cele mai frumoase călătorii din viața mea.`) },
 { id: 'k-a2-4', level: 'A2', title: 'At home — Acasă', icon: '🏡',
   goals: ['să vorbești despre treburile casnice', 'să spui ce ai făcut deja și ce nu încă', 'să folosești for/since și make/do'],
-  topics: ['Casa: mobilă și treburi', 'Verbe utile (A2)'], lessons: ['a2-05', 'a2-18'],
+  topics: ['Casa: mobilă și treburi', 'Verbe utile (A2)', 'Cuvinte frecvente (A2)'], lessons: ['a2-05', 'a2-18'],
   phrases: P(`
 Who does the housework in your family?|Cine face treburile casnice în familia ta?
 I've already done the washing-up.|Am spălat deja vasele.
