@@ -92,6 +92,11 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - **1.0.12 (B2)**: +1.493 cuvinte în `vocab_b2d.js` … `vocab_b2o.js` (12 fișiere; teme noi „Verbe/Substantive/Adjective utile (B2) · N”, repartizate pe cele 10 capitole) → B2 = 2.036. Tot acum: ~35 de exemple vechi cu ortografie doar britanică au primit marcaj `{GB|US}` (script `gbfix`: doar câmpurile engleze 0/3/5, fără a schimba cuvântul-titlu, ca să rămână id-urile).
 - **1.0.13 (C1)**: +2.339 cuvinte în `vocab_c1d.js` … `vocab_c1o.js` (12 fișiere; teme „Substantive/Verbe/Adjective și adverbe avansate (C1) · N” + „Societate, drept și știință (C1)”, câte 3 pe capitol în k-c1-1…10) → C1 ≈ 2.840; total aplicație 7.270 cuvinte (ținta cumulată ~7.000+ atinsă). Următorul pas: testul de plasare adaptiv.
 
+## 1.0.14 — test de plasare adaptiv
+- Bancă proprie: `www/data/placement.js` — 300 de întrebări (60/nivel A1→C1: 24 gramatică, 15 vocabular/colocații/phrasal/word formation, 12 citire pe 6 texte scurte, 9 ascultare citite de TTS). Fiecare întrebare are o „abilitate” (`SKILLS`) pentru punctele slabe; marcaj {GB|US} localizat în `data.js`.
+- Motor: `www/js/placement.js` (fără UI, testat în node): θ pe scara A1=1…C1=5, model logistic cu ghicire, pas descrescător; tipurile după proporții 40/25/20/15; nivelul întrebării ≈ θ; start ~A2/B1; 35–50 întrebări, oprire când θ e stabil. Rezultat: nivel (floor θ), „aproape de” (fracție ≥ 0,6), puncte slabe la nivelul tău, ce lipsește pentru nivelul următor, puncte forte, % pe nivel; salvat în `state.placement`.
+- UI: `Placement()` în app.js (variante + „Nu știu”, fără feedback, ascultare cu o singură reascultare). Simulare în teste: elev B1/C1/începător → nivelul corect în ≥60% din rulări.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.

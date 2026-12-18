@@ -258,6 +258,45 @@ console.log(`Generate OK: ${gens.length}`);
   if (compareSpeech('I live in London.', ['xyz', 'I live in London']).score !== 100) err('compareSpeech: nu alege cea mai bună variantă');
   console.log(`Vorbire: ${ROLEPLAYS.length} role-play-uri, ${SPEAKING.length} sarcini Speaking`);
 }
+// test de plasare adaptiv
+{
+  const { PLACEMENT, PL_SKILLS } = await import('../www/js/data.js');
+  const PE = await import('../www/js/placement.js');
+  if (PLACEMENT.length < 300) err('plasare: sub 300 de întrebări');
+  for (const lv of PE.LEVELS) {
+    const L = PLACEMENT.filter((p) => p.lv === lv);
+    if (L.length < 60) err('plasare: sub 60 de întrebări la ' + lv);
+    const c = { g: 0, v: 0, r: 0, l: 0 }; L.forEach((p) => c[p.k]++);
+    if (c.g < 20 || c.v < 12 || c.r < 10 || c.l < 8) err(`plasare ${lv}: proporții greșite ${JSON.stringify(c)}`);
+  }
+  const pids = new Set();
+  for (const p of PLACEMENT) {
+    if (pids.has(p.id)) err('plasare: id duplicat ' + p.id); pids.add(p.id);
+    if (!['g', 'v', 'r', 'l'].includes(p.k)) err('plasare: tip necunoscut ' + p.id);
+    if (!PL_SKILLS[p.sk]) err('plasare: abilitate necunoscută ' + p.id + ' ' + p.sk);
+    if (p.opts.length !== 4 || new Set(p.opts).size !== 4 || p.opts[0] !== p.a) err('plasare: variante greșite ' + p.id);
+    if (p.k === 'r' && !p.text) err('plasare: text lipsă ' + p.id);
+    if (p.k === 'l' && !p.audio) err('plasare: audio lipsă ' + p.id);
+    if (/[{}|]/.test([p.q, p.text, p.audio, ...p.opts].join(' '))) err('plasare: marcaj GB/US rămas ' + p.id);
+  }
+  // simulare: un elev „B1” și unul „C1” ajung aproape de nivelul lor, în 35–50 de întrebări
+  let seed = 7; const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (const [t, want] of [[3.6, 'B1'], [5.8, 'C1'], [0.3, '< A1']]) {
+    const lvs = {}; let qmin = 99, qmax = 0;
+    for (let r = 0; r < 60; r++) {
+      const P = PE.createPlacement(PLACEMENT, { rng });
+      while (!P.done()) { const it = P.next(); if (!it) break; P.answer(it, rng() < 0.1 + 0.9 / (1 + Math.exp(-2 * (t - 0.3 - it.li)))); }
+      const R = P.result(); lvs[R.level] = (lvs[R.level] || 0) + 1; qmin = Math.min(qmin, R.n); qmax = Math.max(qmax, R.n);
+      const k = P.st.cnt; if (R.n >= 35 && Math.abs(k.g / R.n - 0.4) > 0.06) err('plasare: proporția de gramatică ' + JSON.stringify(k));
+    }
+    if ((lvs[want] || 0) < 36) err(`plasare: elev ${t} → ${JSON.stringify(lvs)}`);
+    if (qmin < PE.MIN_Q || qmax > PE.MAX_Q) err(`plasare: număr de întrebări ${qmin}–${qmax}`);
+  }
+  const P = PE.createPlacement(PLACEMENT, { rng });
+  for (let i = 0; i < 40; i++) { const it = P.next(); P.answer(it, it.sk !== 'perfect' && it.li <= 3); }
+  { const R = P.result(); const li = Math.max(1, ['A1', 'A2', 'B1', 'B2', 'C1'].indexOf(R.level) + 1); if (!R.weak.includes('perfect') && P.st.log.filter((e) => e.sk === 'perfect' && e.li <= li).length >= 2) err('plasare: „perfect” nu apare ca punct slab'); }
+  console.log(`Test de plasare: ${PLACEMENT.length} întrebări, adaptiv ${PE.MIN_Q}–${PE.MAX_Q}`);
+}
 // verificarea vocabularului RO → EN
 {
   const VC = await import('../www/js/vcheck.js');

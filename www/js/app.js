@@ -1,7 +1,8 @@
 import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
-import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL, PHRASAL, MINI, POS, irregularPlural, answersOf, ROLEPLAYS, SPEAKING } from './data.js';
+import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL, PHRASAL, MINI, POS, irregularPlural, answersOf, ROLEPLAYS, SPEAKING, PLACEMENT, PL_SKILLS } from './data.js';
+import { createPlacement, MIN_Q, MAX_Q } from './placement.js';
 import { VARIANT } from './variant.js';
 import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission, canListen, listen, stopListening } from './native.js';
 import { compareSpeech } from './speech.js';
@@ -1665,7 +1666,7 @@ function ExamHub() {
   const hist = (St.S().exams || []).slice().reverse();
   const pl = St.S().placement;
   view.innerHTML = `
-    <button class="step" id="plc"><span class="ic">🧭</span><span class="st"><b>Test de plasare</b><span class="muted">~10 min · gramatică, vocabular și exerciții de examen A1→C1${pl ? ` · ultimul rezultat: <b>${pl.level}</b>` : ''}</span></span><span class="chev">›</span></button>
+    <button class="step" id="plc"><span class="ic">🧭</span><span class="st"><b>Test de plasare</b><span class="muted">~25 min · adaptiv, 35–50 întrebări: gramatică, vocabular, citire, ascultare${pl ? ` · ultimul rezultat: <b>${pl.level}${pl.close ? ' (aproape de ' + pl.close + ')' : ''}</b>` : ''}</span></span><span class="chev">›</span></button>
     <h3 class="sec">Simulare examen (model Cambridge English)</h3>
     <p class="muted small">4 părți: Reading, Listening, Use of English (cloze, word formation, key word transformation, gramatică, vocabular), Writing cu text model. Fără feedback pe parcurs, cu cronometru; rezultatul la final. Promovat: ≥ 60% la fiecare parte.</p>
     ${Object.keys(EXAMS).map((l) => { const last = hist.find((h) => h.level === l); return `<button class="step" data-ex="${l}"><span class="ic">🎓</span><span class="st"><b>${esc(EXAMS[l].name || l)}</b><span class="muted">${EXAMS[l].mins} min${last ? ` · ultima dată ${last.total}% ${last.pass ? '✅' : '❌'}` : ''}</span></span><span class="chev">›</span></button>`; }).join('')}
@@ -1978,33 +1979,50 @@ async function selfGradeWriting(tok, W, text, nWords) {
   });
 }
 
+const PL_KIND = { g: 'Gramatică', v: 'Vocabular', r: 'Citire', l: 'Ascultare' };
+const PL_DONT = 'Nu știu 🤷';
+function placementItem(it) {
+  const q = esc(it.q).replace(/_{3,}/g, '<span class="gap">_____</span>');
+  const base = { t: 'mc', exam: true, fixedOrder: true, a: [it.a], opts: [...shuffle(it.opts), PL_DONT], tag: `🧭 ${PL_KIND[it.k]}` };
+  if (it.k === 'r') return { ...base, q: `<div class="pltext">${esc(it.text)}</div><div class="plq">${q}</div>` };
+  if (it.k === 'l') return { ...base, q: `<button class="ghost plsay" data-say="${esc(it.audio)}">🔊 Ascultă din nou</button><div class="plq">${q}</div>`, sayFirst: it.audio, forceSay: true };
+  return { ...base, q };
+}
 async function Placement() {
   setTitle('🧭 Test de plasare'); const tok = navToken;
-  await screen(tok, `<div class="card"><h2>Test de plasare</h2>
-      <p>Întrebări de gramatică și vocabular, de la A1 în sus. Testul se oprește singur când devine prea greu. Fără feedback pe parcurs.</p>
-      <p class="muted small">Răspunde sincer — dacă nu știi, apasă „Nu știu”. Nu ghici la întâmplare.</p></div>
+  await screen(tok, `<div class="card"><h2>Test de plasare adaptiv</h2>
+      <p>Între ${MIN_Q} și ${MAX_Q} de întrebări (~25 min): gramatică, vocabular și colocații, texte scurte de citit și fraze de ascultat. Începe pe la A2–B1; după un răspuns corect întrebările devin mai grele, după unul greșit mai ușoare. Testul se oprește când nivelul tău e clar.</p>
+      <p class="muted small">Fără feedback pe parcurs. Dacă nu știi, alege „Nu știu” — nu ghici, altfel rezultatul iese mai puțin exact. La ascultare fraza se citește o dată; o poți reasculta o singură dată.</p></div>
     <button id="go" class="primary wide">Încep</button>`, (done) => { $('#go').onclick = () => done(); });
-  const res = {};
-  const PL = ['A1', 'A2', 'B1', 'B2', 'C1'].filter((l) => grammarPool(l).length >= 6);
-  for (const lv of PL) {
-    const items = shuffle([...examGrammarItems(lv, EXAMS[lv]?.use ? 5 : 6), ...examVocabItems(lv, EXAMS[lv]?.use ? 3 : 4), ...examUseItems(lv, 2)]).map((it) => ({ ...it, tag: `Test de plasare · ${lv}`, rule: 'ex:plasare' }));
-    const sum = await runSession(tok, items, { label: `🧭 ${lv}`, exam: true });
-    res[lv] = pctOf(sum);
-    if (res[lv] < 50) break;
+  const P = createPlacement(PLACEMENT);
+  while (!P.done()) {
+    const it = P.next(); if (!it) break;
+    const n = P.st.n;
+    const pr = askItem(tok, placementItem(it), { i: n, n: Math.max(MIN_Q, n + 1), label: '🧭 Test de plasare' });
+    const b = $('.plsay'); if (b) b.onclick = () => { say(b.dataset.say); b.disabled = true; };
+    const r = await pr;
+    stopSpeech();
+    P.answer(it, r.res === 'ok');
   }
-  let reached = null;
-  for (const lv of PL) { if ((res[lv] ?? 0) >= 60) reached = lv; else break; }
-  const order = PL;
-  const start = !reached ? 'A1' : reached === PL[PL.length - 1] ? reached : order[order.indexOf(reached) + 1];
-  St.S().placement = { date: Date.now(), res, level: reached || '< A1', start }; St.save();
+  const R = P.result();
+  const lvLabel = R.level === '< A1' ? 'începător (sub A1)' : R.level;
+  const weakTxt = R.weak.map((k) => PL_SKILLS[k]).join(', ');
+  St.S().placement = { date: Date.now(), level: R.level, close: R.close, theta: R.theta, n: R.n, weak: R.weak, nextUp: R.nextUp, strong: R.strong, res: Object.fromEntries(Object.entries(R.per).map(([l, p]) => [l, Math.round(100 * p.ok / p.n)])), start: R.start };
+  St.save();
+  const lv = ['A1', 'A2', 'B1', 'B2', 'C1'].filter((l) => R.per[l]);
   await screen(tok, `<div class="card center"><div class="big-emoji">🧭</div>
-      <h2>Nivelul tău: ${reached ? reached + ' (stăpânit)' : 'începător'}</h2>
-      <p>Îți recomand să lucrezi de la <b>${start}</b>.</p></div>
-    <div class="card">${order.filter((l) => res[l] !== undefined).map((l) => `<div class="row-line"><span>${l}</span><b class="${res[l] >= 60 ? 'okc' : 'badc'}">${res[l]}%</b></div><div class="bar thin"><i style="width:${res[l]}%"></i></div>`).join('')}
-      <p class="muted small">Un nivel e „stăpânit” de la 60%. Materialele de la nivelurile anterioare rămân accesibile oricând din Capitole.</p></div>
-    ${start !== (St.settings().startLevel || 'A1') ? `<button id="set" class="primary wide">Lecțiile și cuvintele noi să înceapă de la ${start}</button>` : ''}
+      <h2>Nivelul tău: ${lvLabel}</h2>
+      ${R.close ? `<p><b>Aproape de ${R.close}</b> — încă puțin și treci la nivelul următor.</p>` : ''}
+      ${weakTxt ? `<p class="muted">${R.level !== '< A1' ? R.level : 'Începător'}, slab la ${esc(weakTxt)}</p>` : ''}
+      <p class="muted small">${R.n} întrebări</p></div>
+    ${R.weak.length ? `<div class="card"><h3>De lucrat</h3><ul>${R.weak.map((k) => `<li>${esc(PL_SKILLS[k])}</li>`).join('')}</ul></div>` : ''}
+    ${R.nextUp.length ? `<div class="card"><h3>Pentru ${['A1', 'A2', 'B1', 'B2', 'C1'][Math.max(0, ['A1', 'A2', 'B1', 'B2', 'C1'].indexOf(R.level)) + 1] || 'nivelul următor'}</h3><p class="muted small">Ce ți-a dat cel mai mult de furcă la întrebările de nivelul următor:</p><ul>${R.nextUp.map((k) => `<li>${esc(PL_SKILLS[k])}</li>`).join('')}</ul></div>` : ''}
+    ${R.strong.length ? `<div class="card"><h3>Puncte forte</h3><ul>${R.strong.map((k) => `<li>${esc(PL_SKILLS[k])}</li>`).join('')}</ul></div>` : ''}
+    <div class="card"><h3>Răspunsuri corecte pe nivel</h3>${lv.map((l) => { const p = Math.round(100 * R.per[l].ok / R.per[l].n); return `<div class="row-line"><span>${l} <span class="muted small">(${R.per[l].n} întrebări)</span></span><b class="${p >= 60 ? 'okc' : 'badc'}">${p}%</b></div><div class="bar thin"><span style="width:${p}%"></span></div>`; }).join('')}
+      <p class="muted small">Îți recomand să lucrezi de la <b>${R.start}</b>. Materialele de la nivelurile anterioare rămân accesibile oricând din Capitole.</p></div>
+    ${R.start !== (St.settings().startLevel || 'A1') ? `<button id="set" class="primary wide">Lecțiile și cuvintele noi să înceapă de la ${R.start}</button>` : ''}
     <button id="fin" class="ghost wide">Gata</button>`, (done) => {
-    const b = $('#set'); if (b) b.onclick = () => { St.settings().startLevel = start; St.save(); done(); };
+    const b = $('#set'); if (b) b.onclick = () => { St.settings().startLevel = R.start; St.save(); done(); };
     $('#fin').onclick = () => done();
   });
   back();

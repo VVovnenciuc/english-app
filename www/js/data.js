@@ -3,9 +3,11 @@ import { VOCAB_SOURCES, LESSON_SOURCES, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING,
 import { V, alts, localize } from './variant.js';
 import { ROLEPLAYS, SPEAKING } from '../data/speaking.js';
 import { anOf } from './check.js';
+import { PLACEMENT, SKILLS as PL_SKILLS } from '../data/placement.js';
 
 localize(LESSON_SOURCES); localize(CHAPTERS); localize(TEXTS); localize(EXAMS); localize(WRITING);
-localize(FRIENDS); localize(TRAP_LESSONS); localize(CULTURE); localize(PRON); localize(PHRASAL); localize(MINI); localize(ROLEPLAYS); localize(SPEAKING);
+localize(FRIENDS); localize(TRAP_LESSONS); localize(CULTURE); localize(PRON); localize(PHRASAL); localize(MINI); localize(ROLEPLAYS); localize(SPEAKING); localize(PLACEMENT);
+export { PLACEMENT, PL_SKILLS };
 export { LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, ROLEPLAYS, SPEAKING };
 
 export const WORDS = [];
