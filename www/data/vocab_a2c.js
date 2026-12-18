@@ -15,7 +15,7 @@ star|n|stea; vedetă|You can see a lot of stars tonight.|Se văd multe stele dis
 earth|n|pământ; Pământul|The Earth goes round the Sun.|Pământul se învârte în jurul Soarelui.|Plant the seeds in the earth.|Plantează semințele în pământ.
 plant|n|plantă; a planta|Water the plants, please.|Udă plantele, te rog.|We planted three trees.|Am plantat trei copaci.
 tree|n|copac|There's a big tree in our garden.|E un copac mare în grădina noastră.|They cut down the old trees.|Au tăiat copacii bătrâni.
-flower|n|floare|She brought me some flowers.|Mi-a adus niște flori.|What's your favourite flower?|Care e floarea ta preferată?
+flower|n|floare|She brought me some flowers.|Mi-a adus niște flori.|What's your {favourite|favorite} flower?|Care e floarea ta preferată?
 grass|n, unc|iarbă|Don't walk on the grass.|Nu călcați pe iarbă.|The grass is wet.|Iarba e udă.
 pollution|n, unc|poluare|Air pollution is a big problem in cities.|Poluarea aerului e o mare problemă în orașe.|Cars cause a lot of pollution.|Mașinile produc multă poluare.
 recycle|v|a recicla|We recycle paper and glass.|Reciclăm hârtia și sticla.|Do you recycle?|Reciclezi?
@@ -28,7 +28,7 @@ ice|n, unc|gheață|Be careful — there's ice on the road.|Ai grijă — e ghea
 protect|v|a proteja|We must protect the forests.|Trebuie să protejăm pădurile.|Sun cream protects your skin.|Crema de soare îți protejează pielea.
 
 #Animale
-animal|n|animal|What's your favourite animal?|Care e animalul tău preferat?|Wild animals live in the forest.|Animalele sălbatice trăiesc în pădure.
+animal|n|animal|What's your {favourite|favorite} animal?|Care e animalul tău preferat?|Wild animals live in the forest.|Animalele sălbatice trăiesc în pădure.
 pet|n|animal de companie|Do you have any pets?|Ai animale de companie?|A rabbit is a good pet for children.|Iepurele e un animal de companie bun pentru copii.
 dog|n|câine|We take the dog for a walk every evening.|Scoatem câinele la plimbare în fiecare seară.|Her dog is very friendly.|Câinele ei e foarte prietenos.
 cat|n|pisică|Our cat sleeps all day.|Pisica noastră doarme toată ziua.|Do you like cats?|Îți plac pisicile?
@@ -63,7 +63,7 @@ gate|n|poartă (de îmbarcare); poartă|Please go to gate 12.|Vă rugăm să mer
 luggage|n, unc|bagaje (nenumărabil!)|How much luggage do you have?|Câte bagaje aveți?|My luggage didn't arrive.|Bagajele mele n-au ajuns.
 security|n, unc|control de securitate; securitate|We waited forty minutes at security.|Am așteptat patruzeci de minute la controlul de securitate.|Security is very strict.|Securitatea e foarte strictă.
 delay|n|întârziere; a întârzia|There's a two-hour delay.|E o întârziere de două ore.|The train was delayed by snow.|Trenul a întârziat din cauza zăpezii.
-cancel|v|a anula|Our flight was cancelled.|Zborul nostru a fost anulat.|I had to cancel the meeting.|A trebuit să anulez ședința.
+cancel|v|a anula|Our flight was {cancelled|canceled}.|Zborul nostru a fost anulat.|I had to cancel the meeting.|A trebuit să anulez ședința.
 departure|n|plecare|Departures are on the first floor.|Plecările sunt la etajul întâi.|Check the departure time.|Verifică ora plecării.
 arrival|n|sosire|What's the arrival time?|Care e ora sosirii?|Meet me in arrivals.|Așteaptă-mă la sosiri.
 single room|n|cameră single|I'd like a single room for two nights.|Aș vrea o cameră single pentru două nopți.|A single room costs 80 euros.|O cameră single costă 80 de euro.
@@ -85,18 +85,18 @@ miss (a flight)|v|a pierde (un zbor, trenul)|We missed our flight!|Am pierdut zb
 #Media și divertisment
 television|n|televiziune, televizor|What's on television tonight?|Ce e la televizor diseară?|I don't watch much television.|Nu mă uit mult la televizor.
 channel|n|canal, post TV|Change the channel, please.|Schimbă canalul, te rog.|It's on channel four.|E pe canalul patru.
-{programme|program}|n|emisiune, program|It's my favourite TV {programme|program}.|E emisiunea mea TV preferată.|Did you see that {programme|program} about sharks?|Ai văzut emisiunea aia despre rechini?
+programme|n|emisiune, program|It's my {favourite|favorite} TV {programme|program}.|E emisiunea mea TV preferată.|Did you see that {programme|program} about sharks?|Ai văzut emisiunea aia despre rechini?
 series|n, pl. series|serial; serie|I'm watching a great series on Netflix.|Mă uit la un serial grozav pe Netflix.|The second series starts in May.|Al doilea sezon începe în mai.
 news|n, unc|știri (nenumărabil, cu verb la singular!)|The news is on at six.|Știrile încep la șase.|I have some good news.|Am o veste bună.
-actor|n|actor|He's a famous Hollywood actor.|E un actor faimos de la Hollywood.|Who's your favourite actor?|Care e actorul tău preferat?
+actor|n|actor|He's a famous Hollywood actor.|E un actor faimos de la Hollywood.|Who's your {favourite|favorite} actor?|Care e actorul tău preferat?
 actress|n|actriță|She's a brilliant actress.|E o actriță strălucită.|The actress won an Oscar.|Actrița a câștigat un Oscar.
 director|n|regizor; director|Who's the director of this film?|Cine e regizorul acestui film?|He's the director of a big company.|E directorul unei firme mari.
 comedy|n|comedie|I prefer comedies to horror films.|Prefer comediile filmelor de groază.|It's a romantic comedy.|E o comedie romantică.
 horror film|n|film de groază|I can't watch horror films alone.|Nu pot să mă uit singur la filme de groază.|That horror film was really scary.|Filmul ăla de groază a fost chiar înfricoșător.
 documentary|n|documentar|We watched a documentary about the ocean.|Ne-am uitat la un documentar despre ocean.|I love nature documentaries.|Ador documentarele despre natură.
-cartoon|n|desen animat|The kids are watching cartoons.|Copiii se uită la desene animate.|It's my favourite cartoon.|E desenul meu animat preferat.
+cartoon|n|desen animat|The kids are watching cartoons.|Copiii se uită la desene animate.|It's my {favourite|favorite} cartoon.|E desenul meu animat preferat.
 concert|n|concert|We went to a jazz concert.|Am fost la un concert de jazz.|The concert starts at eight.|Concertul începe la opt.
-band|n|formație, trupă|What's your favourite band?|Care e trupa ta preferată?|My brother plays in a band.|Fratele meu cântă într-o trupă.
+band|n|formație, trupă|What's your {favourite|favorite} band?|Care e trupa ta preferată?|My brother plays in a band.|Fratele meu cântă într-o trupă.
 singer|n|cântăreț|She's a great singer.|E o cântăreață grozavă.|The singer was from Jamaica.|Cântărețul era din Jamaica.
 song|n|cântec|I love this song!|Ador cântecul ăsta!|She wrote a song for her mother.|A scris un cântec pentru mama ei.
 magazine|n|revistă (NU „magazin”)|I read a magazine on the plane.|Am citit o revistă în avion.|It's a fashion magazine.|E o revistă de modă.

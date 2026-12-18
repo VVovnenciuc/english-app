@@ -77,7 +77,7 @@ headline|n|titlu (de știre)|Did you see the headlines this morning?|Ai văzut t
 article|n|articol|I read an interesting article about sleep.|Am citit un articol interesant despre somn.|She writes articles for a magazine.|Scrie articole pentru o revistă.
 journalist|n|jurnalist|The journalist interviewed the minister.|Jurnalistul l-a intervievat pe ministru.|She works as a journalist in Nairobi.|Lucrează ca jurnalistă în Nairobi.
 reporter|n|reporter|A reporter asked me some questions.|Un reporter mi-a pus câteva întrebări.|The reporter was standing in the rain.|Reporterul stătea în ploaie.
-broadcast|v, broadcast, broadcast|a difuza, a transmite|The match was broadcast live.|Meciul a fost transmis în direct.|The programme is broadcast every Sunday.|Emisiunea se difuzează în fiecare duminică.
+broadcast|v, broadcast, broadcast|a difuza, a transmite|The match was broadcast live.|Meciul a fost transmis în direct.|The {programme|program} is broadcast every Sunday.|Emisiunea se difuzează în fiecare duminică.
 live|adj|în direct|We watched the concert live on TV.|Am urmărit concertul în direct la televizor.|Is this a live broadcast?|E o transmisie în direct?
 advertisement|n|reclamă, anunț|I saw an advertisement for the job.|Am văzut un anunț pentru post.|There are too many advertisements on TV.|Sunt prea multe reclame la televizor.
 fake news|phr|știri false|Be careful — it could be fake news.|Ai grijă — ar putea fi știri false.|Fake news spreads quickly online.|Știrile false se răspândesc repede online.
@@ -90,7 +90,7 @@ report|v|a relata, a raporta; reportaj|The newspapers reported the story.|Ziarel
 announce|v|a anunța|They announced the winner at midnight.|Au anunțat câștigătorul la miezul nopții.|The company announced new jobs.|Compania a anunțat noi locuri de muncă.
 editor|n|redactor, editor|The editor checked the article.|Redactorul a verificat articolul.|She's the editor of a fashion magazine.|E redactor-șef la o revistă de modă.
 breaking news|phr|știri de ultimă oră|Here's some breaking news.|Avem o știre de ultimă oră.|I saw the breaking news on my phone.|Am văzut știrea de ultimă oră pe telefon.
-current affairs|phr|actualitate, evenimente curente|She's interested in current affairs.|O interesează actualitatea.|It's a current affairs programme.|E o emisiune de actualități.
+current affairs|phr|actualitate, evenimente curente|She's interested in current affairs.|O interesează actualitatea.|It's a current affairs {programme|program}.|E o emisiune de actualități.
 front page|phr|prima pagină|The story was on the front page.|Povestea a fost pe prima pagină.|Did you see the front page today?|Ai văzut prima pagină azi?
 podcast|n|podcast|I listen to podcasts on my way to work.|Ascult podcasturi în drum spre muncă.|She has a podcast about history.|Are un podcast despre istorie.
 presenter|n|prezentator|The presenter introduced the guests.|Prezentatorul i-a prezentat pe invitați.|He's a TV presenter.|E prezentator TV.
@@ -126,7 +126,7 @@ efficient|adj|eficient|The new system is more efficient.|Noul sistem e mai efici
 effective|adj|eficace|This medicine is very effective.|Medicamentul ăsta e foarte eficace.|What's the most effective way to learn?|Care e cel mai eficient mod de a învăța?
 convenient|adj|convenabil, comod|Is Monday convenient for you?|Îți convine lunea?|The hotel is in a convenient location.|Hotelul are o poziție avantajoasă.
 familiar|adj|familiar, cunoscut|Your face looks familiar.|Fața ta îmi pare cunoscută.|Are you familiar with this program?|Cunoști programul ăsta?
-various|adj|diverși, variați|We talked about various things.|Am vorbit despre diverse lucruri.|The shirt comes in various colours.|Cămașa există în diverse culori.
+various|adj|diverși, variați|We talked about various things.|Am vorbit despre diverse lucruri.|The shirt comes in various {colours|colors}.|Cămașa există în diverse culori.
 huge|adj|uriaș|They live in a huge house.|Locuiesc într-o casă uriașă.|It was a huge mistake.|A fost o greșeală uriașă.
 tiny|adj|minuscul|The flat is tiny.|Apartamentul e minuscul.|There's a tiny mark on the shirt.|E o pată minusculă pe cămașă.
 ancient|adj|antic, străvechi|We visited an ancient temple.|Am vizitat un templu antic.|We learnt about ancient Egypt at school.|Am învățat despre Egiptul antic la școală.
@@ -162,6 +162,6 @@ such as|phr|cum ar fi|I like water sports such as surfing and diving.|Îmi plac 
 apart from|phr|în afară de|Apart from Tom, everyone came.|În afară de Tom, a venit toată lumea.|Apart from the price, it's perfect.|În afară de preț, e perfect.
 nevertheless|adv|cu toate acestea|It was difficult. Nevertheless, we finished.|A fost greu. Cu toate acestea, am terminat.|He's young; nevertheless, he's very wise.|E tânăr; cu toate acestea, e foarte înțelept.
 as well as|phr|precum și, pe lângă|She speaks French as well as English.|Vorbește franceză, pe lângă engleză.|We visited Rome as well as Florence.|Am vizitat Roma, precum și Florența.
-due to|phr|din cauza, datorită|The match was cancelled due to rain.|Meciul a fost anulat din cauza ploii.|Due to the strike, there are no trains.|Din cauza grevei, nu circulă trenuri.
+due to|phr|din cauza, datorită|The match was {cancelled|canceled} due to rain.|Meciul a fost anulat din cauza ploii.|Due to the strike, there are no trains.|Din cauza grevei, nu circulă trenuri.
 in fact|phr|de fapt, în realitate|I don't mind. In fact, I'm happy to help.|Nu mă deranjează. De fapt, mă bucur să ajut.|He says he's thirty, but in fact he's forty.|Spune că are treizeci de ani, dar de fapt are patruzeci.
 `};

@@ -89,6 +89,7 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Candidații vin din lista de frecvență `wordfreq` (pip, în /tmp) minus cuvintele existente; script de verificare: duplicate față de toate `vocab_*`, format 7 câmpuri, ortografie GB nemarcată.
 - **1.0.10 (A2)**: +230 cuvinte în `vocab_a2d.js` (teme noi: „Cuvinte frecvente (A2)”, „Adverbe și prepoziții (A2)”) → A2 = 778.
 - **1.0.11 (B1)**: +491 cuvinte în `vocab_b1d.js`, `vocab_b1e.js`, `vocab_b1f.js` (teme noi: „Verbe frecvente (B1)”, „Muncă și economie (B1)”, „Cuvinte frecvente (B1)”, „Adverbe (B1)”) → B1 = 1.031.
+- **1.0.12 (B2)**: +1.493 cuvinte în `vocab_b2d.js` … `vocab_b2o.js` (12 fișiere; teme noi „Verbe/Substantive/Adjective utile (B2) · N”, repartizate pe cele 10 capitole) → B2 = 2.036. Tot acum: ~35 de exemple vechi cu ortografie doar britanică au primit marcaj `{GB|US}` (script `gbfix`: doar câmpurile engleze 0/3/5, fără a schimba cuvântul-titlu, ca să rămână id-urile).
 
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.

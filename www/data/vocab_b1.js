@@ -64,7 +64,7 @@ arrest|v|a aresta; arestare|The police arrested two men.|Poliția a arestat doi 
 prison|n|închisoare|He spent five years in prison.|A stat cinci ani în închisoare.|The prison is outside the city.|Închisoarea e în afara orașului.
 court|n|tribunal, instanță|She had to go to court.|A trebuit să meargă la tribunal.|The case is in court next week.|Cazul e în instanță săptămâna viitoare.
 judge|n|judecător; a judeca|The judge listened carefully.|Judecătorul a ascultat cu atenție.|Don't judge people by their clothes.|Nu judeca oamenii după haine.
-law|n|lege; drept|It's against the law to drive without a licence.|E ilegal să conduci fără permis.|She's studying law.|Studiază dreptul.
+law|n|lege; drept|It's against the law to drive without a {licence|license}.|E ilegal să conduci fără permis.|She's studying law.|Studiază dreptul.
 illegal|adj|ilegal|It's illegal to park here.|E ilegal să parchezi aici.|Selling alcohol to children is illegal.|E ilegal să vinzi alcool copiilor.
 guilty|adj|vinovat|The jury found him guilty.|Juriul l-a găsit vinovat.|I feel guilty about forgetting her birthday.|Mă simt vinovat că i-am uitat ziua.
 innocent|adj|nevinovat|He says he's innocent.|Spune că e nevinovat.|Innocent people were hurt.|Au fost răniți oameni nevinovați.
@@ -78,7 +78,7 @@ shoplifting|n, unc|furt din magazine|Shoplifting is a serious problem for small 
 pickpocket|n|hoț de buzunare|Watch out for pickpockets on the metro.|Ai grijă la hoții de buzunare în metrou.|A pickpocket took my phone.|Un hoț de buzunare mi-a luat telefonul.
 #Verbe utile (B1)
 achieve|v|a realiza, a obține|She achieved all her goals.|Și-a atins toate obiectivele.|What do you want to achieve this year?|Ce vrei să realizezi anul acesta?
-avoid|v|a evita|Try to avoid the city centre at rush hour.|Încearcă să eviți centrul la ora de vârf.|I avoid eating late.|Evit să mănânc târziu.
+avoid|v|a evita|Try to avoid the city {centre|center} at rush hour.|Încearcă să eviți centrul la ora de vârf.|I avoid eating late.|Evit să mănânc târziu.
 admit|v|a recunoaște, a admite|He admitted that he was wrong.|A recunoscut că a greșit.|She admitted taking the money.|A recunoscut că a luat banii.
 deny|v|a nega|He denied breaking the window.|A negat că a spart geamul.|She denies everything.|Neagă totul.
 suggest|v|a sugera, a propune|I suggest that we leave early.|Propun să plecăm devreme.|He suggested going to the beach.|A propus să mergem la plajă.
@@ -88,7 +88,7 @@ manage|v|a reuși; a conduce|I managed to finish on time.|Am reușit să termin 
 {realise|realize}|v|a-și da seama|I didn't {realise|realize} it was so late.|Nu mi-am dat seama că e atât de târziu.|She suddenly {realised|realized} her mistake.|Și-a dat seama brusc de greșeală.
 {recognise|recognize}|v|a recunoaște (pe cineva)|I didn't {recognise|recognize} you with short hair!|Nu te-am recunoscut cu părul scurt!|Do you {recognise|recognize} this song?|Recunoști cântecul ăsta?
 expect|v|a se aștepta|I expect he'll be late again.|Mă aștept să întârzie iar.|We didn't expect so many people.|Nu ne așteptam la atât de mulți oameni.
-involve|v|a implica|The job involves a lot of travelling.|Postul implică multe deplasări.|Don't involve me in your arguments.|Nu mă implica în certurile voastre.
+involve|v|a implica|The job involves a lot of {travelling|traveling}.|Postul implică multe deplasări.|Don't involve me in your arguments.|Nu mă implica în certurile voastre.
 mention|v|a menționa, a pomeni|He didn't mention his new job.|Nu și-a pomenit noul job.|Don't mention it.|Nu ai pentru ce.
 pretend|v|a se preface|He pretended to be asleep.|S-a prefăcut că doarme.|Don't pretend you didn't see me!|Nu te preface că nu m-ai văzut!
 prevent|v|a preveni, a împiedica|Washing your hands prevents illness.|Spălatul pe mâini previne bolile.|The rain prevented us from going out.|Ploaia ne-a împiedicat să ieșim.
@@ -117,7 +117,7 @@ residential|adj|rezidențial|It's a residential area with lots of parks.|E o zon
 {pavement|sidewalk}|n|trotuar (GB)|Don't ride your bike on the {pavement|sidewalk}.|Nu merge cu bicicleta pe trotuar.|The {pavement|sidewalk} was icy.|Trotuarul era înghețat.
 traffic lights|n, pl|semafor|Turn left at the traffic lights.|Fă la stânga la semafor.|The traffic lights are red.|Semaforul e roșu.
 local|adj|local, din zonă|We buy bread from a local bakery.|Cumpărăm pâine de la o brutărie din zonă.|Ask a local for directions.|Întreabă un localnic pe unde s-o iei.
-community|n|comunitate|There's a strong sense of community here.|Aici e un puternic spirit de comunitate.|The community centre has free classes.|Centrul comunitar are cursuri gratuite.
+community|n|comunitate|There's a strong sense of community here.|Aici e un puternic spirit de comunitate.|The community {centre|center} has free classes.|Centrul comunitar are cursuri gratuite.
 peaceful|adj|liniștit, pașnic|The village is very peaceful.|Satul e foarte liniștit.|It was a peaceful protest.|A fost un protest pașnic.
 facilities|n, pl|facilități, dotări|The town has good sports facilities.|Orașul are dotări sportive bune.|The hotel facilities include a pool.|Facilitățile hotelului includ o piscină.
 {estate agent|real estate agent}|phr|agent imobiliar|The {estate agent|real estate agent} showed us three flats.|Agentul imobiliar ne-a arătat trei apartamente.|Call the {estate agent|real estate agent} tomorrow.|Sună-l pe agentul imobiliar mâine.

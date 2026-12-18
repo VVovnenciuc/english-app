@@ -138,7 +138,7 @@ utility bills|phr|facturi la utilități|The rent doesn't include utility bills.
 cuisine|n|bucătărie (stil culinar)|I love Thai cuisine.|Ador bucătăria thailandeză.|The restaurant serves traditional Greek cuisine.|Restaurantul servește bucătărie grecească tradițională.
 {flavour|flavor}|n|aromă, gust|This ice cream comes in ten {flavours|flavors}.|Înghețata asta are zece arome.|Add some lemon for extra {flavour|flavor}.|Adaugă puțină lămâie pentru mai mult gust.
 bland|adj|fad, fără gust|The soup was a bit bland.|Supa era cam fadă.|Hospital food is often bland.|Mâncarea de la spital e adesea fadă.
-savoury|adj|sărat, nedulce (gustos)|Do you prefer sweet or savoury snacks?|Preferi gustări dulci sau sărate?|We had a savoury pancake with cheese.|Am mâncat o clătită sărată cu brânză.
+savoury|adj|sărat, nedulce (gustos)|Do you prefer sweet or {savoury|savory} snacks?|Preferi gustări dulci sau sărate?|We had a {savoury|savory} pancake with cheese.|Am mâncat o clătită sărată cu brânză.
 mouth-watering|adj|apetisant|The smell from the bakery was mouth-watering.|Mirosul de la brutărie îți lăsa gura apă.|They served mouth-watering desserts.|Au servit deserturi apetisante.
 starving|adj|lihnit, mort de foame|I'm starving — let's eat!|Mor de foame — hai să mâncăm!|The kids were starving after the walk.|Copiii erau lihniți după plimbare.
 vegan|adj|vegan|The café has lots of vegan options.|Cafeneaua are multe opțiuni vegane.|She's been vegan for five years.|E vegană de cinci ani.

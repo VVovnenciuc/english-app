@@ -60,7 +60,7 @@ ingredient|n|ingredient|You only need four ingredients.|Ai nevoie doar de patru 
 boil|v|a fierbe|Boil the water first.|Fierbe întâi apa.|Boil the eggs for eight minutes.|Fierbe ouăle opt minute.
 fry|v|a prăji (în tigaie)|Fry the onions in a little oil.|Călește ceapa în puțin ulei.|I fried some eggs for breakfast.|Am prăjit niște ouă la micul dejun.
 bake|v|a coace|My dad bakes bread every Sunday.|Tata coace pâine în fiecare duminică.|Bake the cake for forty minutes.|Coace prăjitura patruzeci de minute.
-mix|v|a amesteca|Mix the flour and the sugar.|Amestecă făina cu zahărul.|Don't mix the colours.|Nu amesteca culorile.
+mix|v|a amesteca|Mix the flour and the sugar.|Amestecă făina cu zahărul.|Don't mix the {colours|colors}.|Nu amesteca culorile.
 pour|v|a turna|Pour the milk into the bowl.|Toarnă laptele în bol.|Can you pour me some water?|Îmi torni puțină apă?
 slice|n|felie; a tăia felii|Would you like a slice of bread?|Vrei o felie de pâine?|Slice the tomatoes.|Taie roșiile felii.
 pan|n|tigaie, cratiță|Heat some oil in a pan.|Încălzește puțin ulei într-o tigaie.|The pan is very hot.|Tigaia e foarte fierbinte.
@@ -93,7 +93,7 @@ tip|n|bacșiș; sfat|We left a ten per cent tip.|Am lăsat bacșiș zece la sut�
 book|v|a rezerva|I've booked a table for four.|Am rezervat o masă pentru patru.|Did you book the hotel?|Ai rezervat hotelul?
 reservation|n|rezervare|I have a reservation for eight o'clock.|Am o rezervare pentru ora opt.|Do we need a reservation?|Avem nevoie de rezervare?
 vegetarian|adj|vegetarian|Is this dish vegetarian?|Felul ăsta e vegetarian?|My sister is a vegetarian.|Sora mea e vegetariană.
-dish|n|fel de mâncare; vas|What's your favourite dish?|Care e felul tău preferat?|Paella is a Spanish dish.|Paella e un fel de mâncare spaniol.
+dish|n|fel de mâncare; vas|What's your {favourite|favorite} dish?|Care e felul tău preferat?|Paella is a Spanish dish.|Paella e un fel de mâncare spaniol.
 spicy|adj|picant, iute|Indian food is often spicy.|Mâncarea indiană e adesea picantă.|Is it very spicy?|E foarte iute?
 sweet|adj|dulce|This tea is too sweet.|Ceaiul ăsta e prea dulce.|I don't eat sweet things.|Nu mănânc lucruri dulci.
 salty|adj|sărat|The soup is a bit salty.|Supa e puțin sărată.|I love salty snacks.|Ador gustările sărate.
@@ -107,7 +107,7 @@ full|adj|plin; sătul|I'm full, thank you.|Sunt sătul, mulțumesc.|The restaura
 Enjoy your meal!|phr|Poftă bună!|Here's your pizza. Enjoy your meal!|Iată pizza. Poftă bună!|Thank you — enjoy your meal!|Mulțumesc — poftă bună!
 
 #Cumpărături și servicii
-shopping centre|n|centru comercial (US: mall)|There's a new shopping {centre|center} in town.|E un nou centru comercial în oraș.|We met at the shopping {centre|center}.|Ne-am întâlnit la mall.
+shopping {centre|center}|n|centru comercial (US: mall)|There's a new shopping {centre|center} in town.|E un nou centru comercial în oraș.|We met at the shopping {centre|center}.|Ne-am întâlnit la mall.
 department store|n|magazin universal|Harrods is a famous department store.|Harrods e un magazin universal faimos.|I bought it in a department store.|L-am cumpărat de la un magazin universal.
 customer|n|client|The customer is always right.|Clientul are întotdeauna dreptate.|There were lots of customers today.|Au fost mulți clienți azi.
 queue|n|coadă, rând (US: line); a sta la coadă|There was a long queue at the bank.|Era o coadă lungă la bancă.|We queued for an hour.|Am stat la coadă o oră.
@@ -125,7 +125,7 @@ refund|n|rambursare (a banilor)|Can I get a refund?|Pot să-mi recuperez banii?|
 exchange|v|a schimba (un produs, bani)|Can I exchange this shirt for a bigger one?|Pot schimba cămașa asta cu una mai mare?|Where can I exchange money?|Unde pot schimba bani?
 changing room|n|cabină de probă|Where are the changing rooms?|Unde sunt cabinele de probă?|You can try it on in the changing room.|Puteți s-o probați în cabină.
 fit|v|a se potrivi (ca mărime)|These shoes don't fit me.|Pantofii ăștia nu-mi vin.|Does the jacket fit?|Îți vine geaca?
-suit|v|a-i sta bine|That colour really suits you.|Culoarea asta chiar îți stă bine.|Short hair suits her.|Părul scurt îi stă bine.
+suit|v|a-i sta bine|That {colour|color} really suits you.|Culoarea asta chiar îți stă bine.|Short hair suits her.|Părul scurt îi stă bine.
 deliver|v|a livra|They deliver on Saturdays too.|Livrează și sâmbăta.|The package was delivered yesterday.|Coletul a fost livrat ieri.
 parcel|n|colet (US: package)|There's a parcel for you.|E un colet pentru tine.|I sent the parcel by post.|Am trimis coletul prin poștă.
 hairdresser|n|frizer, coafor|I'm going to the hairdresser's on Friday.|Merg la coafor vineri.|My hairdresser is from Brazil.|Coafeza mea e din Brazilia.
@@ -133,10 +133,10 @@ cash machine|n|bancomat (US: ATM)|Is there a cash machine near here?|E vreun ban
 
 #Școală și educație
 education|n, unc|educație, învățământ|Education is free in this country.|Educația e gratuită în țara asta.|She works in education.|Lucrează în învățământ.
-subject|n|materie, disciplină|What's your favourite subject?|Care e materia ta preferată?|I'm good at science subjects.|Sunt bun la materiile științifice.
+subject|n|materie, disciplină|What's your {favourite|favorite} subject?|Care e materia ta preferată?|I'm good at science subjects.|Sunt bun la materiile științifice.
 {maths|math}|n, unc|matematică|I was terrible at {maths|math}.|Eram groaznic la matematică.|We have {maths|math} on Monday.|Avem matematică luni.
 history|n, unc|istorie|I love history.|Ador istoria.|We visited the history museum.|Am vizitat muzeul de istorie.
-geography|n, unc|geografie|Geography is my favourite subject.|Geografia e materia mea preferată.|Our geography teacher is very funny.|Profesorul nostru de geografie e foarte amuzant.
+geography|n, unc|geografie|Geography is my {favourite|favorite} subject.|Geografia e materia mea preferată.|Our geography teacher is very funny.|Profesorul nostru de geografie e foarte amuzant.
 science|n|știință, științe|She's studying science at university.|Studiază științe la facultate.|Science helps us understand the world.|Știința ne ajută să înțelegem lumea.
 lesson|n|lecție, oră de curs|The lesson starts at nine.|Ora începe la nouă.|I have a piano lesson today.|Am oră de pian azi.
 class|n|clasă; curs|There are twenty students in my class.|Sunt douăzeci de elevi în clasa mea.|I take a yoga class on Fridays.|Merg la un curs de yoga vinerea.

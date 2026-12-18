@@ -241,7 +241,7 @@ July|n|iulie|It's very hot in July.|E foarte cald în iulie.|We go to the sea in
 August|n|august|Many people are on holiday in August.|Mulți oameni sunt în concediu în august.|I was born in August.|M-am născut în august.
 September|n|septembrie|School starts in September.|Școala începe în septembrie.|September is a good month to travel.|Septembrie e o lună bună pentru călătorii.
 October|n|octombrie|The leaves fall in October.|Frunzele cad în octombrie.|The conference is in October.|Conferința e în octombrie.
-November|n|noiembrie|November is grey and rainy.|Noiembrie e gri și ploios.|Her birthday is in November.|Ziua ei e în noiembrie.
+November|n|noiembrie|November is {grey|gray} and rainy.|Noiembrie e gri și ploios.|Her birthday is in November.|Ziua ei e în noiembrie.
 December|n|decembrie|Christmas is in December.|Crăciunul e în decembrie.|It snows in December.|Ninge în decembrie.
 now|adv|acum|I'm busy now.|Sunt ocupat acum.|Where are you now?|Unde ești acum?
 later|adv|mai târziu|Call me later.|Sună-mă mai târziu.|I'll do it later.|O fac mai târziu.

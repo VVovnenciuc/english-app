@@ -8,14 +8,14 @@ look like|phr|a semăna cu, a arăta ca|You look like your father.|Semeni cu tat
 slim|adj|suplu, zvelt|My sister is tall and slim.|Sora mea e înaltă și zveltă.|He was slim when he was young.|Era zvelt când era tânăr.
 thin|adj|slab, subțire|He's very thin — does he eat enough?|E foarte slab — mănâncă destul?|Cut the bread into thin slices.|Taie pâinea în felii subțiri.
 overweight|adj|supraponderal|The doctor said I was a bit overweight.|Doctorul a spus că sunt puțin supraponderal.|Many people are overweight these days.|Mulți oameni sunt supraponderali în ziua de azi.
-medium height|phr|de înălțime medie|Our new neighbour is of medium height.|Noul nostru vecin e de înălțime medie.|He's medium height with dark hair.|E de înălțime medie, cu părul închis la culoare.
+medium height|phr|de înălțime medie|Our new {neighbour|neighbor} is of medium height.|Noul nostru vecin e de înălțime medie.|He's medium height with dark hair.|E de înălțime medie, cu părul închis la culoare.
 curly|adj|creț, ondulat|Nadia has long curly hair.|Nadia are părul lung și creț.|My son's hair is very curly.|Fiul meu are părul foarte creț.
 straight|adj|drept (păr), lins|She has straight blonde hair.|Are părul drept și blond.|Is his hair straight or curly?|Are părul drept sau creț?
 blonde|adj|blond|Her daughter is blonde.|Fiica ei e blondă.|He dyed his hair blonde.|Și-a vopsit părul blond.
 dark|adj|închis (la culoare), brunet; întunecat|He has dark eyes.|Are ochii închiși la culoare.|It gets dark early in winter.|Se întunecă devreme iarna.
 fair|adj|blond, deschis (păr, piele); corect|People with fair skin should use sun cream.|Oamenii cu pielea deschisă ar trebui să folosească cremă de soare.|That's not fair!|Nu e corect!
 bald|adj|chel|My grandfather is completely bald.|Bunicul meu e complet chel.|He started going bald at thirty.|A început să chelească la treizeci de ani.
-beard|n|barbă|My uncle has a long grey beard.|Unchiul meu are o barbă lungă și căruntă.|He shaved off his beard.|Și-a ras barba.
+beard|n|barbă|My uncle has a long {grey|gray} beard.|Unchiul meu are o barbă lungă și căruntă.|He shaved off his beard.|Și-a ras barba.
 moustache|n|mustață|He's got a big {moustache|mustache}.|Are o mustață mare.|Does your dad have a {moustache|mustache}?|Tatăl tău are mustață?
 good-looking|adj|arătos, chipeș|He's a good-looking young man.|E un tânăr arătos.|Everyone in that family is good-looking.|Toată lumea din familia aia arată bine.
 pretty|adj|drăguț(ă), frumușel(ă)|What a pretty dress!|Ce rochie drăguță!|She's very pretty.|E foarte drăguță.

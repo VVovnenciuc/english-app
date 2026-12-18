@@ -339,7 +339,7 @@ That's a fair point.|E un argument valid.`) },
 // ------------------------------------------------------------------ B2
 { id: 'k-b2-1', level: 'B2', title: 'Turning points — Momente decisive', icon: '🧭',
   goals: ['să descrii personalitatea și emoțiile în nuanțe', 'să povestești momentele importante din viață', 'să vorbești despre ce vei fi făcut în viitor'],
-  topics: ['Personalitate și emoții', 'Etapele vieții'], lessons: ['b2-01', 'b2-02'],
+  topics: ['Personalitate și emoții', 'Etapele vieții', 'Adjective utile (B2) · 1'], lessons: ['b2-01', 'b2-02'],
   phrases: P(`
 Looking back on it, leaving home was the best decision I've ever made.|Privind în urmă, plecarea de acasă a fost cea mai bună decizie pe care am luat-o.
 I'd been working there for ten years when I finally resigned.|Lucram acolo de zece ani când în sfârșit mi-am dat demisia.
@@ -350,7 +350,7 @@ This time next year, I'll be living in Canada.|Anul viitor pe vremea asta, o să
 It was a real turning point in my life.|A fost un adevărat moment decisiv în viața mea.`) },
 { id: 'k-b2-2', level: 'B2', title: 'Ambition — Carieră și afaceri', icon: '💼',
   goals: ['să vorbești despre carieră, angajare și condiții de muncă', 'să discuți despre economie și afaceri', 'să exprimi planuri și probabilități în viitor'],
-  topics: ['Muncă și carieră', 'Afaceri și economie', 'IT: management de proiect'], lessons: ['b2-03', 'b2-04'],
+  topics: ['Muncă și carieră', 'Afaceri și economie', 'IT: management de proiect', 'Verbe utile (B2) · 1'], lessons: ['b2-03', 'b2-04'],
   phrases: P(`
 I'm snowed under at the moment, but I'm bound to finish by Friday.|Sunt îngropat în muncă acum, dar sigur termin până vineri.
 If I hadn't taken that internship, I wouldn't be working here now.|Dacă n-aș fi făcut stagiul acela, acum n-aș lucra aici.
@@ -361,7 +361,7 @@ I'm looking for a better work-life balance.|Caut un echilibru mai bun între mun
 Let's put that on the agenda for the next meeting.|Să punem asta pe ordinea de zi a următoarei ședințe.`) },
 { id: 'k-b2-3', level: 'B2', title: 'Body and mind — Sănătate', icon: '🩺',
   goals: ['să vorbești despre boli, tratamente și stil de viață', 'să pui condiții (provided that, as long as)', 'să exprimi regrete și dorințe'],
-  topics: ['Sănătate și medicină', 'Sport și stil de viață', 'Mâncare și gastronomie'], lessons: ['b2-05', 'b2-06'],
+  topics: ['Sănătate și medicină', 'Sport și stil de viață', 'Mâncare și gastronomie', 'Substantive utile (B2) · 1'], lessons: ['b2-05', 'b2-06'],
   phrases: P(`
 I've been feeling a bit under the weather lately.|M-am simțit cam rău în ultima vreme.
 You'll be fine, provided that you rest for a few days.|O să fii bine, cu condiția să te odihnești câteva zile.
@@ -372,7 +372,7 @@ I'm trying to cut back on sugar.|Încerc să reduc zahărul.
 I'd rather you didn't smoke in the house.|Aș prefera să nu fumezi în casă.`) },
 { id: 'k-b2-4', level: 'B2', title: 'Whodunnit? — Mistere și justiție', icon: '🔍',
   goals: ['să faci deducții despre trecut', 'să vorbești despre lege, tribunal și pedepse', 'să exprimi obligații și reguli'],
-  topics: ['Lege și justiție', 'Investigații și mistere'], lessons: ['b2-07', 'b2-08'],
+  topics: ['Lege și justiție', 'Investigații și mistere', 'Verbe utile (B2) · 2'], lessons: ['b2-07', 'b2-08'],
   phrases: P(`
 He must have left before midnight.|Trebuie să fi plecat înainte de miezul nopții.
 She can't have done it — she has a strong alibi.|E imposibil s-o fi făcut ea — are un alibi solid.
@@ -383,7 +383,7 @@ You'd better call a lawyer.|Ar fi bine să suni un avocat.
 It might have been a coincidence.|Poate a fost o coincidență.`) },
 { id: 'k-b2-5', level: 'B2', title: 'Science and tech — Știință și tehnologie', icon: '🔬',
   goals: ['să vorbești despre descoperiri și tehnologie', 'să relatezi știri științifice impersonal (It is believed…)', 'să spui ce faci tu și ce faci să ți se facă'],
-  topics: ['Știință și cercetare', 'Tehnologia în viața noastră', 'IT: securitate cibernetică', 'IT: date și inteligență artificială'], lessons: ['b2-09', 'b2-10'],
+  topics: ['Știință și cercetare', 'Tehnologia în viața noastră', 'IT: securitate cibernetică', 'IT: date și inteligență artificială', 'Substantive utile (B2) · 2'], lessons: ['b2-09', 'b2-10'],
   phrases: P(`
 It is believed that the vaccine will be ready next year.|Se crede că vaccinul va fi gata anul viitor.
 The scientists are thought to have made a major breakthrough.|Se crede că oamenii de știință au făcut un progres major.
@@ -394,7 +394,7 @@ We need to carry out more research.|Trebuie să facem mai multe cercetări.
 Make sure you turn on two-factor authentication.|Asigură-te că activezi autentificarea în doi pași.`) },
 { id: 'k-b2-6', level: 'B2', title: 'The media — Presă și comunicare', icon: '🗞️',
   goals: ['să relatezi ce au spus alții cu verbe precise', 'să analizezi o știre și sursa ei', 'să argumentezi politicos'],
-  topics: ['Mass-media și jurnalism', 'Comunicare și argumentare'], lessons: ['b2-11', 'b2-12'],
+  topics: ['Mass-media și jurnalism', 'Comunicare și argumentare', 'Adjective utile (B2) · 2'], lessons: ['b2-11', 'b2-12'],
   phrases: P(`
 The minister denied having received the money.|Ministrul a negat că ar fi primit banii.
 She suggested that we check the source first.|Ea a sugerat să verificăm mai întâi sursa.
@@ -405,7 +405,7 @@ That headline is completely misleading.|Titlul acela e complet înșelător.
 Stop beating around the bush!|Nu o mai lua pe ocolite!`) },
 { id: 'k-b2-7', level: 'B2', title: 'Our planet — Mediu și natură', icon: '🌍',
   goals: ['să vorbești despre schimbările climatice și protecția naturii', 'să scrii concis cu propoziții participiale', 'să accentuezi o idee prin inversiune'],
-  topics: ['Mediu și climă', 'Natură și animale'], lessons: ['b2-13', 'b2-14'],
+  topics: ['Mediu și climă', 'Natură și animale', 'Substantive utile (B2) · 3'], lessons: ['b2-13', 'b2-14'],
   phrases: P(`
 Not only is it cheaper, but it's also better for the environment.|Nu doar că e mai ieftin, dar e și mai bun pentru mediu.
 Never before have we seen such extreme weather.|Niciodată până acum n-am văzut fenomene meteo atât de extreme.
@@ -416,7 +416,7 @@ Under no circumstances should you feed the animals.|În niciun caz nu hrăniți 
 Every little helps.|Fiecare gest mic contează.`) },
 { id: 'k-b2-8', level: 'B2', title: 'Journeys and the arts — Călătorii și cultură', icon: '🎭',
   goals: ['să povestești o călătorie memorabilă', 'să recomanzi sau să critici un film, o carte, o expoziție', 'să pui accent cu It was… that / What… is'],
-  topics: ['Călătorii și aventură', 'Artă și cultură'], lessons: ['b2-15', 'b2-16'],
+  topics: ['Călătorii și aventură', 'Artă și cultură', 'Verbe utile (B2) · 3'], lessons: ['b2-15', 'b2-16'],
   phrases: P(`
 What I loved most was the people.|Ce mi-a plăcut cel mai mult au fost oamenii.
 It was in Lisbon that I fell in love with {travelling|traveling}.|În Lisabona m-am îndrăgostit de călătorii.
@@ -427,7 +427,7 @@ It's well worth seeing.|Merită din plin văzut.
 All I want is to get away from it all.|Tot ce vreau e să evadez de toate.`) },
 { id: 'k-b2-9', level: 'B2', title: 'Society — Societate și politică', icon: '⚖️',
   goals: ['să discuți probleme sociale și politice', 'să compari situații cu nuanțe (far better, twice as…)', 'să vorbești despre bani, locuințe și oraș'],
-  topics: ['Societate și probleme sociale', 'Politică și guvernare', 'Bani și consum', 'Locuință și oraș'], lessons: ['b2-17', 'b2-18'],
+  topics: ['Societate și probleme sociale', 'Politică și guvernare', 'Bani și consum', 'Locuință și oraș', 'Substantive utile (B2) · 4', 'Adjective utile (B2) · 3'], lessons: ['b2-17', 'b2-18'],
   phrases: P(`
 The gap between the rich and the poor is getting wider and wider.|Prăpastia dintre bogați și săraci se adâncește tot mai mult.
 Rents are twice as high as they were ten years ago.|Chiriile sunt de două ori mai mari decât acum zece ani.
@@ -438,7 +438,7 @@ Many families are struggling to make ends meet.|Multe familii se chinuie să se 
 The government must tackle the housing crisis.|Guvernul trebuie să rezolve criza locuințelor.`) },
 { id: 'k-b2-10', level: 'B2', title: 'Learning for life — Educație și limbă', icon: '🎓',
   goals: ['să vorbești despre educație și învățarea limbilor', 'să legi ideile într-un eseu (whereas, nevertheless, as a result)', 'să formezi cuvinte cu prefixe și sufixe'],
-  topics: ['Educație și învățare', 'Limbă și cuvinte', 'Expresii și cuvinte de legătură', 'IT: cloud și infrastructură'], lessons: ['b2-19', 'b2-20'],
+  topics: ['Educație și învățare', 'Limbă și cuvinte', 'Expresii și cuvinte de legătură', 'IT: cloud și infrastructură', 'Verbe utile (B2) · 4', 'Substantive utile (B2) · 5'], lessons: ['b2-19', 'b2-20'],
   phrases: P(`
 I picked up a bit of Italian while I was living in Rome.|Am deprins puțină italiană cât am locuit la Roma.
 On the whole, I think online learning works well.|În general, cred că învățarea online funcționează bine.

@@ -5,7 +5,7 @@ export default { level: 'B2', pack: 'daily', text: `
 #Personalitate și emoții
 self-confident|adj|sigur pe sine|She's become much more self-confident since she started university.|A devenit mult mai sigură pe ea de când a început facultatea.|You need to sound self-confident in an interview.|Trebuie să pari sigur pe tine la un interviu.
 resilient|adj|rezilient, care își revine ușor|Children are often more resilient than adults.|Copiii sunt adesea mai rezilienți decât adulții.|The team proved resilient after losing three games.|Echipa s-a dovedit rezilientă după trei meciuri pierdute.
-open-minded|adj|deschis la minte|Travelling has made me more open-minded.|Călătoriile m-au făcut mai deschis la minte.|Try to be open-minded about the new plan.|Încearcă să fii deschis față de noul plan.
+open-minded|adj|deschis la minte|{Travelling|Traveling} has made me more open-minded.|Călătoriile m-au făcut mai deschis la minte.|Try to be open-minded about the new plan.|Încearcă să fii deschis față de noul plan.
 narrow-minded|adj|îngust la minte|It's narrow-minded to judge people by their accent.|E o îngustime de minte să judeci oamenii după accent.|Some of his opinions are rather narrow-minded.|Unele dintre opiniile lui sunt destul de înguste.
 conscientious|adj|conștiincios|Lin is a conscientious student who never misses a deadline.|Lin e o studentă conștiincioasă care nu ratează niciun termen.|We need a conscientious person for this job.|Avem nevoie de o persoană conștiincioasă pentru acest post.
 outgoing|adj|sociabil, deschis|Our new {neighbour|neighbor} is very outgoing.|Noul nostru vecin e foarte sociabil.|Outgoing people often enjoy working in sales.|Oamenii sociabili lucrează adesea cu plăcere în vânzări.

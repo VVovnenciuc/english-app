@@ -72,7 +72,7 @@ receipt|n|bon, chitanță|Can I have a receipt, please?|Îmi dați bonul, vă ro
 open|adj|deschis|Is the bank open today?|E banca deschisă azi?|The shop is open until ten.|Magazinul e deschis până la zece.
 closed|adj|închis|The museum is closed on Mondays.|Muzeul e închis lunea.|Sorry, we're closed.|Ne pare rău, suntem închiși.
 #Orașul
-city|n, pl. cities|oraș (mare)|New York is a big city.|New York e un oraș mare.|I live in the city centre.|Locuiesc în centrul orașului.
+city|n, pl. cities|oraș (mare)|New York is a big city.|New York e un oraș mare.|I live in the city {centre|center}.|Locuiesc în centrul orașului.
 town|n|oraș (mic)|My grandparents live in a small town.|Bunicii mei locuiesc într-un oraș mic.|The town has a nice park.|Orașul are un parc frumos.
 village|n|sat|She comes from a village in Scotland.|Ea vine dintr-un sat din Scoția.|The village is very quiet.|Satul e foarte liniștit.
 street|n|stradă|I live in Oxford Street.|Locuiesc pe Oxford Street.|This street is very busy.|Strada asta e foarte aglomerată.
@@ -130,7 +130,7 @@ play|v|a juca; a cânta (la un instrument)|The children play in the garden.|Copi
 watch|v|a privi, a se uita la|I watch TV in the evening.|Mă uit la televizor seara.|We watch football on Sundays.|Ne uităm la fotbal duminica.
 listen|v|a asculta (+ to)|I listen to the radio.|Ascult radioul.|Listen to me, please.|Ascultă-mă, te rog.
 swim|v, swam, swum|a înota|I swim twice a week.|Înot de două ori pe săptămână.|Can you swim?|Știi să înoți?
-run|v, ran, run|a alerga|He runs in the park every morning.|Aleargă în parc în fiecare dimineață.|I can run five kilometres.|Pot alerga cinci kilometri.
+run|v, ran, run|a alerga|He runs in the park every morning.|Aleargă în parc în fiecare dimineață.|I can run five {kilometres|kilometers}.|Pot alerga cinci kilometri.
 dance|v|a dansa|Do you like to dance?|Îți place să dansezi?|They dance salsa on Fridays.|Dansează salsa vinerea.
 sing|v, sang, sung|a cânta (cu vocea)|She sings in a choir.|Ea cântă într-un cor.|I can't sing!|Nu știu să cânt!
 draw|v, drew, drawn|a desena|The children draw animals.|Copiii desenează animale.|Can you draw a map?|Poți desena o hartă?
@@ -170,7 +170,7 @@ jacket|n|geacă, sacou|Where is my jacket?|Unde e geaca mea?|He wears a jacket a
 coat|n|palton, haină groasă|Put on your coat.|Pune-ți paltonul.|This coat is very warm.|Haina asta e foarte călduroasă.
 shoes|n, pl|pantofi|These shoes are comfortable.|Pantofii ăștia sunt comozi.|Take off your shoes, please.|Descălțați-vă, vă rog.
 hat|n|pălărie, căciulă|It's cold — wear a hat.|E frig — pune-ți o căciulă.|I like your hat.|Îmi place pălăria ta.
-socks|n, pl|șosete|I need new socks.|Am nevoie de șosete noi.|Your socks are different colours!|Ai șosete de culori diferite!
+socks|n, pl|șosete|I need new socks.|Am nevoie de șosete noi.|Your socks are different {colours|colors}!|Ai șosete de culori diferite!
 size|n|mărime|What size are you?|Ce mărime porți?|Do you have this in a bigger size?|Aveți asta într-o mărime mai mare?
 wear|v, wore, worn|a purta (haine)|I wear glasses.|Port ochelari.|What are you wearing tonight?|Ce porți diseară?
 try on|v, tried on, tried on|a proba|Can I try on these shoes?|Pot să probez pantofii ăștia?|Try it on!|Probează-l!

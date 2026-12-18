@@ -64,7 +64,7 @@ advise|v|a sfătui|The doctor advised me to rest.|Doctorul m-a sfătuit să mă 
 warn|v|a avertiza|I warned you about the dog!|Te-am avertizat de câine!|They warned us not to swim there.|Ne-au avertizat să nu înotăm acolo.
 whisper|v|a șopti|She whispered something in my ear.|Mi-a șoptit ceva la ureche.|Why are you whispering?|De ce șoptești?
 shout|v|a striga, a țipa|Don't shout at me!|Nu țipa la mine!|He shouted for help.|A strigat după ajutor.
-gossip|n, unc|bârfă; a bârfi|Don't listen to office gossip.|Nu asculta bârfele de la birou.|They're always gossiping about their neighbours.|Mereu își bârfesc vecinii.
+gossip|n, unc|bârfă; a bârfi|Don't listen to office gossip.|Nu asculta bârfele de la birou.|They're always gossiping about their {neighbours|neighbors}.|Mereu își bârfesc vecinii.
 {rumour|rumor}|n|zvon|There's a {rumour|rumor} that the shop is closing.|Umblă un zvon că se închide magazinul.|Don't believe every {rumour|rumor} you hear.|Nu crede orice zvon auzi.
 misunderstanding|n|neînțelegere|There must be a misunderstanding.|Trebuie să fie o neînțelegere.|It was just a misunderstanding.|A fost doar o neînțelegere.
 get to the point|phr|a trece la subiect|Please get to the point.|Te rog, treci la subiect.|He talked for ages before he got to the point.|A vorbit o veșnicie până să treacă la subiect.
@@ -111,13 +111,13 @@ develop|v|a dezvolta|They're developing a new medicine.|Dezvoltă un nou medicam
 laboratory|n|laborator|She works in a laboratory.|Lucrează într-un laborator.|The samples were sent to the laboratory.|Probele au fost trimise la laborator.
 theory|n|teorie|It's an interesting theory.|E o teorie interesantă.|In theory, it should work.|Teoretic, ar trebui să meargă.
 prove|v|a dovedi|Can you prove it?|Poți dovedi asta?|Scientists proved that the theory was wrong.|Oamenii de știință au dovedit că teoria era greșită.
-result|n|rezultat|The results were surprising.|Rezultatele au fost surprinzătoare.|As a result, the flight was cancelled.|Drept urmare, zborul a fost anulat.
+result|n|rezultat|The results were surprising.|Rezultatele au fost surprinzătoare.|As a result, the flight was {cancelled|canceled}.|Drept urmare, zborul a fost anulat.
 space|n, unc|spațiu (cosmic); loc|Would you like to travel to space?|Ți-ar plăcea să călătorești în spațiu?|There isn't enough space in the car.|Nu e destul loc în mașină.
 planet|n|planetă|Mars is the red planet.|Marte e planeta roșie.|We only have one planet.|Avem o singură planetă.
 astronaut|n|astronaut|The astronauts landed safely.|Astronauții au aterizat cu bine.|As a child I wanted to be an astronaut.|Copil fiind, voiam să fiu astronaut.
 robot|n|robot|Robots build cars in this factory.|Roboții construiesc mașini în fabrica asta.|We have a robot that cleans the floor.|Avem un robot care curăță podeaua.
 device|n|dispozitiv, aparat|Turn off all electronic devices.|Opriți toate dispozitivele electronice.|This small device measures your heart rate.|Acest mic dispozitiv îți măsoară pulsul.
-artificial|adj|artificial|The drink contains artificial colours.|Băutura conține coloranți artificiali.|Artificial intelligence is everywhere now.|Inteligența artificială e peste tot acum.
+artificial|adj|artificial|The drink contains artificial {colours|colors}.|Băutura conține coloranți artificiali.|Artificial intelligence is everywhere now.|Inteligența artificială e peste tot acum.
 microscope|n|microscop|We looked at the cells under a microscope.|Ne-am uitat la celule la microscop.|The microscope was invented in the 1600s.|Microscopul a fost inventat în anii 1600.
 breakthrough|n|descoperire importantă, progres major|Scientists have made a breakthrough in cancer research.|Oamenii de știință au făcut un progres major în cercetarea cancerului.|It was a breakthrough in the talks.|A fost un progres decisiv în negocieri.
 chemical|n|substanță chimică; chimic|Don't use dangerous chemicals at home.|Nu folosi substanțe chimice periculoase acasă.|There was a chemical reaction.|A avut loc o reacție chimică.
@@ -130,7 +130,7 @@ accommodation|n, unc|cazare|The price includes accommodation.|Prețul include ca
 fully booked|phr|complet rezervat|Sorry, the hotel is fully booked.|Ne pare rău, hotelul e complet rezervat.|The flights were fully booked.|Zborurile erau complet rezervate.
 check in|phr|a face check-in|We checked in at the hotel at three.|Ne-am cazat la hotel la trei.|You can check in online.|Poți face check-in online.
 currency|n|valută, monedă|What's the local currency?|Care e moneda locală?|I need to change some currency.|Trebuie să schimb niște valută.
-backpacker|n|turist cu rucsacul|The hostel is full of backpackers.|Hostelul e plin de turiști cu rucsacul.|She travelled around Asia as a backpacker.|A călătorit prin Asia cu rucsacul în spate.
+backpacker|n|turist cu rucsacul|The hostel is full of backpackers.|Hostelul e plin de turiști cu rucsacul.|She {travelled|traveled} around Asia as a backpacker.|A călătorit prin Asia cu rucsacul în spate.
 hostel|n|hostel, cămin|We stayed in a youth hostel.|Am stat la un hostel pentru tineri.|Hostels are cheaper than hotels.|Hostelurile sunt mai ieftine decât hotelurile.
 breathtaking|adj|care îți taie respirația|The view from the top was breathtaking.|Priveliștea de sus îți tăia respirația.|It's a breathtaking landscape.|E un peisaj uluitor.
 off the beaten track|phr|departe de traseele turistice|We found a village off the beaten track.|Am găsit un sat departe de traseele turistice.|I prefer places off the beaten track.|Prefer locurile ferite de turiști.
