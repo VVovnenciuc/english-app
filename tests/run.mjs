@@ -1,7 +1,7 @@
 // Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
 globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
 globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
-const { WORDS, LESSONS, GITEM, POS, pluralOf, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, ROLEPLAYS, SPEAKING } = await import('../www/js/data.js');
+const { WORDS, LESSONS, GITEM, POS, pluralOf, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS, ROLEPLAYS, SPEAKING } = await import('../www/js/data.js');
 const { schedule, retrievability } = await import('../www/js/fsrs.js');
 const { check, dictCheck, norm } = await import('../www/js/check.js');
 const Gen = await import('../www/js/gen.js');
@@ -100,6 +100,8 @@ for (const t of TEXTS) {
   }
   const tfs = t.q.filter((q) => q[0] === 'tf'); if (tfs.length && tfs.every((q) => q[3]) ) wrn('toate T/F sunt „true” ' + t.id);
 }
+for (const c of CHAPTERS) if (TEXTS.filter((t) => t.ch === c.id).length < 2) err('capitol cu mai puțin de două texte: ' + c.id);
+for (const t of TEXTS) if (/[{}|]/.test(t.en + t.dict.join())) err('marcaj rămas în text ' + t.id);
 const chNoText = CHAPTERS.filter((c) => !TEXTS.some((t) => t.ch === c.id));
 if (chNoText.length) wrn('capitole fără text: ' + chNoText.map((c) => c.id).join(', '));
 const dc = [['i live in london', 'I live in London.', 'almost'], ['I live', 'I live in London.', 'wrong'], ['I do not know where he lives', 'I don\'t know where he lives.', 'ok'], ['My favorite color is blue', 'My favourite colour is blue.', 'ok'], ['She is a nurse', 'She\'s a nurse.', 'ok']];
@@ -201,6 +203,18 @@ for (const [k, list] of Object.entries(MINI)) for (const e of list) {
 }
 console.log(`Phrasal verbs: ${PHRASAL.length} · mini-antrenori: ${Object.entries(MINI).map(([k, v]) => k + ' ' + v.length).join(', ')}`);
 
+// colocații
+{
+  const seen = new Set();
+  for (const x of COLLOCATIONS) {
+    if (seen.has(x.id)) err('colocație dublată ' + x.id); seen.add(x.id);
+    for (const k of ['key', 'form', 'ro', 'ex', 'exRo']) if (!x[k]) err(`colocație incompletă ${x.id}: ${k}`);
+    if (x.bad.length !== 3 || new Set([x.key, ...x.bad].map((b) => b.toLowerCase())).size !== 4) err('colocație: variante greșite ' + x.id);
+    if (!x.gap.includes('_____') || !x.exGap.includes('_____') || /[{}|\[\]]/.test(x.phrase + x.ex + x.gap + x.exGap + x.form)) err('colocație: marcaj greșit ' + x.id);
+  }
+  for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1']) if (COLLOCATIONS.filter((x) => x.level === lv).length < 25) err('colocații: sub 25 la ' + lv);
+  console.log(`Colocații: ${COLLOCATIONS.length}`);
+}
 // FSRS
 let c = schedule(null, 3); if (c.ivl < 1 || c.ivl > 5) err('FSRS interval inițial ciudat ' + c.ivl);
 let t = Date.now(), ivls = [];

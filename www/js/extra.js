@@ -20,3 +20,24 @@ export function parseExtra(text) {
   }
   return out;
 }
+
+// Texte în format compact (data/texts2_<nivel>.js), blocuri separate cu un rând „~”:
+//   #id|capitol|tip|titlu  →  textul englez  ~  traducerea  ~  întrebări și dictare:
+//   T / F propoziție|traducere · M întrebare|traducere|corect|greșit 1|greșit 2 · D propoziție de dictare (exact ca în text)
+export function parseTexts(text) {
+  return text.split(/\n(?=#)/).map((x) => x.trim()).filter(Boolean).map((block) => {
+    const [head, ...rest] = block.split('\n');
+    const [id, ch, kind, title] = cut(head.slice(1));
+    const [en, ro, tasks] = rest.join('\n').split(/\n~\n/).map((x) => x.trim());
+    const q = [], dict = [];
+    for (const line of tasks.split('\n')) {
+      const p = cut(line.slice(2));
+      if (line.startsWith('T ')) q.push(['tf', p[0], p[1], true]);
+      else if (line.startsWith('F ')) q.push(['tf', p[0], p[1], false]);
+      else if (line.startsWith('M ')) q.push(['mc', p[0], p[1], p.slice(2)]);
+      else if (line.startsWith('D ')) dict.push(line.slice(2).trim());
+      else throw new Error('texte: rând necunoscut în ' + id + ': ' + line);
+    }
+    return { id, ch, level: ch.slice(2, 4).toUpperCase(), kind, title, en, ro, q, dict };
+  });
+}

@@ -1,7 +1,7 @@
 import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
-import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, lessonItems, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL, PHRASAL, MINI, POS, irregularPlural, answersOf, ROLEPLAYS, SPEAKING, PLACEMENT, PL_SKILLS } from './data.js';
+import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, lessonItems, COLLOCATIONS, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL, PHRASAL, MINI, POS, irregularPlural, answersOf, ROLEPLAYS, SPEAKING, PLACEMENT, PL_SKILLS } from './data.js';
 import { createPlacement, MIN_Q, MAX_Q } from './placement.js';
 import { VARIANT } from './variant.js';
 import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission, canListen, listen, stopListening } from './native.js';
@@ -480,6 +480,7 @@ function Cards() {
       <button class="tile" id="gen"><span class="tn">🧩</span>a/an · plural · verbe</button>
     </div>
     ${practiceRow('vchk', '🔎', 'Verifică vocabularul RO → EN', `${vcSummary()} · scrii în engleză, marchezi ce știi`)}
+    ${practiceRow('col', '🔗', 'Colocații', `make a mistake · heavy rain · ${COLLOCATIONS.length} de perechi${colDue().length ? ` · ${colDue().length} de repetat` : ''}`)}
     ${practiceRow('list', '📋', 'Lista cuvintelor', 'caută, ascultă, marchează „Știu sigur”')}
     <details class="card"><summary><b>Progres vocabular pe niveluri</b></summary>
     ${lv.map((l) => `<div class="lvp"><div class="row-sb"><b>${l.id}</b><span class="muted">${l.known + l.learning}/${l.total}</span></div>
@@ -506,7 +507,7 @@ function Cards() {
     ${Object.keys(EXAMS).length || CULTURE.length ? '<h3 class="sec">🎓 Examen și cultură</h3>' : ''}
     ${Object.keys(EXAMS).length ? practiceRow('exams', '🎓', 'Examen și test de plasare', lastExam ? `ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : 'simulare Cambridge A2 Key → C1 Advanced · află-ți nivelul') : ''}
     ${CULTURE.length ? practiceRow('cult', '🇬🇧', 'Cultură UK · US', `${CULTURE.length} teme practice + cuvinte UK/US`) : ''}`;
-  const on = { tips: () => go(LearnTips), mixr: () => go(MixedReview), rev: () => go(VocabReview), new: () => go(NewWords, 0), typ: () => go(TypingPractice), art: () => go(PhrasalTrainer), mini: () => go(MiniHub), deck: () => go(DeckSetup), vchk: () => go(VocabCheck), gen: () => go(GenPractice), list: () => go(WordList),
+  const on = { col: () => go(ColHub), tips: () => go(LearnTips), mixr: () => go(MixedReview), rev: () => go(VocabReview), new: () => go(NewWords, 0), typ: () => go(TypingPractice), art: () => go(PhrasalTrainer), mini: () => go(MiniHub), deck: () => go(DeckSetup), vchk: () => go(VocabCheck), gen: () => go(GenPractice), list: () => go(WordList),
     allgram: () => go(GrammarList), gtab: () => go(GrammarTables), grev: () => go(GrammarReview), tenses: () => go(TenseHub), irv: () => go(IrregHub), alltx: () => go(TextList), pron: () => go(PronHub),
     allwr: () => go(WritingList), speak: () => go(SpeakHub), tchr: () => root(Teacher), tgt: () => go(Targeted, null), traps: () => go(TrapHub), exams: () => go(ExamHub), cult: () => go(CultureHub) };
   for (const [id, fn] of Object.entries(on)) { const el = $('#' + id); if (el) el.onclick = fn; }
@@ -1566,8 +1567,8 @@ function txSave(id, mode, score) {
 }
 function nextText() {
   const lv = currentLevel(); const max = LEVEL_ORDER.indexOf(lv);
-  return TEXTS.find((t) => LEVEL_ORDER.indexOf(t.level) <= max && !Object.keys(txStat(t.id)).some((k) => k !== 't'))
-    || null;
+  const open = TEXTS.filter((t) => LEVEL_ORDER.indexOf(t.level) <= max && !Object.keys(txStat(t.id)).some((k) => k !== 't'));
+  return open.find((t) => t.level === lv) || open[0] || null; // întâi nivelul la care lucrezi
 }
 const pctTag = (v, ic) => (v === undefined ? '' : `${ic} ${Math.round(v * 100)}%`);
 function textStepHTML(t) {
@@ -2601,7 +2602,7 @@ function LearnTips() {
   const goal = St.settings().dailyGoal || 60; const lv = currentLevel(); const i = LEVEL_ORDER.indexOf(lv);
   const hrs = HOURS[lv] - (i ? HOURS[LEVEL_ORDER[i - 1]] : 0); const months = Math.max(1, Math.round(hrs * 60 / goal / 30));
   const acts = { rev: () => go(VocabReview), mix: () => go(MixedReview), shadow: () => go(ShadowRun, lv), text: () => { const t = nextText(); if (t) go(TextView, t.id); else go(TextList); },
-    traps: () => go(TrapHub), target: () => go(Targeted, null), write: () => go(WritingList), lib: () => go(TextList) };
+    traps: () => go(TrapHub), target: () => go(Targeted, null), write: () => go(WritingList), col: () => go(ColHub), lib: () => go(TextList) };
   view.innerHTML = `
     ${TIPS.map((x, k) => `<div class="card tip1"><h3>${k + 1}. ${x.ic} ${esc(x.t)}</h3><p>${esc(x.why)}</p><p class="how">👉 ${esc(x.how)}</p>${x.go ? `<button class="ghost small" data-go="${x.go}">${esc(x.b)} ›</button>` : ''}</div>`).join('')}
     <div class="card"><h3>🗓️ Săptămâna-model</h3>${WEEK.map(([d, t]) => `<div class="row-line"><span>${d}</span><span>${esc(t)}</span></div>`).join('')}
@@ -2651,6 +2652,7 @@ function itemsForRule(rule, n) {
   if (rule === 'gen-art') return Gen.articleItems(n);
   if (rule.startsWith('mini:') && MINI[rule.slice(5)]) return shuffle(MINI[rule.slice(5)]).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
   if (rule === 'pv') return pvItems(n);
+  if (rule === 'co') return colItems(n);
   if (rule === 'gen-pl') return Gen.pluralItems(n);
   if (rule === 'gen-conj') return Gen.conjItems(n, unlockedLevels());
   if (rule === 'vocab') return shuffle(leechWords()).slice(0, n).map((w) => Gen.vocabTypingItem(w));
@@ -2717,11 +2719,50 @@ async function Targeted(onlyRule) {
       if (it.id && GITEM[it.id]) St.setCard(it.id, schedule(St.card(it.id), grade(res)));
       if (it.wid && res === 'wrong') { const c = St.card(it.wid); if (c) St.setCard(it.wid, schedule(c, 1)); }
       if (it.mk) markMistake(it, res);
+      if (it.cid) colSave(it, res);
     },
   });
   St.today().steps.targeted = 1; St.save();
   await finishWithEnd(tok, sum, { title: 'Antrenament terminat' });
 }
+
+// ---- colocații: cuvinte care merg împreună. Prima dată alegi cuvântul, la repetări îl scrii în propoziție.
+// la scris, și alte cuvinte corecte în aceeași propoziție
+const COL_ALSO = { 'have a shower': ['take'], 'have a break': ['take'], 'keep in touch': ['stay'], 'make a decision': ['take'], 'give a speech': ['made', 'delivered'], 'hold a meeting': ['have'], 'have a meeting': ['hold'], 'take an exam': ['sitting', 'doing'],
+  'bear in mind': ['keep'], 'gain experience': ['got'], 'completely different': ['totally', 'entirely', 'very'], 'seriously injured': ['badly', 'severely'], 'deeply sorry': ['very', 'so', 'really'], 'highly unlikely': ['very', 'extremely'], 'strongly agree': ['completely', 'totally', 'fully'],
+  'reach a compromise': ['made'], 'big family': ['large'], 'a big family': ['large'], 'have an argument': ['got into'], 'take responsibility': ['accept', 'assume'], 'take the bus': ['catch', 'get'], 'catch a train': ['take', 'get'], 'catch a cold': ['get'], 'spend money': ['waste'], 'harbour a grudge': ['hold', 'bear'], 'harbor a grudge': ['hold', 'bear'], 'raise awareness': ['increased'], 'wash the dishes': ['does'], 'express an opinion': ['voice', 'have'], 'face a problem': ['having'] };
+const colLevels = () => LEVEL_ORDER.slice(0, Math.max(LEVEL_ORDER.indexOf(currentLevel()), startIdx()) + 1);
+const colPool = () => { const lv = colLevels(); return COLLOCATIONS.filter((x) => lv.includes(x.level)); };
+const colDue = () => { const c = St.S().cards, t = now(); return COLLOCATIONS.filter((x) => c[x.id]?.reps && c[x.id].due <= t); };
+// noi: întâi nivelul la care lucrezi, apoi golurile de la nivelurile mai mici
+const colFresh = () => { const c = St.S().cards; return colPool().filter((x) => !c[x.id]).sort((a, b) => LEVEL_ORDER.indexOf(b.level) - LEVEL_ORDER.indexOf(a.level)); };
+function colItem(x) {
+  const c = St.card(x.id); const base = { rule: 'co', cid: x.id, tag: `Colocații · ${x.level}`, say: x.ex, ex: `${x.phrase} = ${x.ro}. ${x.ex} — ${x.exRo}` };
+  if (!c?.reps) return { ...base, t: 'mc', q: `${esc(x.ro)}<br><span class="big">${esc(x.gap)}</span>`, opts: [x.key, ...x.bad.map((b) => (/^[A-Z]/.test(x.key) ? b : b.charAt(0).toLowerCase() + b.slice(1)))], a: [x.key] };
+  return { ...base, t: 'type', q: `Completează colocația <span class="muted">(${esc(x.ro)})</span>:<br><span class="big">${esc(x.exGap)}</span>`, ro: x.exRo, a: [x.form, ...(COL_ALSO[x.phrase] || [])], hint: Gen.hintOf(x.form) };
+}
+const colSave = (it, res) => St.setCard(it.cid, schedule(St.card(it.cid), grade(res)));
+const colItems = (n) => { const c = St.S().cards; const seen = shuffle(COLLOCATIONS.filter((x) => c[x.id]?.reps)); return [...seen, ...colFresh()].slice(0, n).map(colItem); };
+function ColHub() {
+  setTitle('Colocații');
+  const c = St.S().cards; const due = colDue().length, fresh = colFresh().length;
+  view.innerHTML = `<div class="card"><h2>🔗 Cuvinte care merg împreună</h2>
+      <p>În română „faci” o greșeală și „faci” temele. În engleză: <b>make</b> a mistake, dar <b>do</b> your homework. Regulă nu există, dar perechile se pot învăța.</p>
+      <p class="muted small">Prima dată alegi cuvântul potrivit. La repetări îl scrii singur în propoziție.</p>
+      <button id="go" class="primary wide" ${due + fresh ? '' : 'disabled'}>${due || fresh ? `Începe${due ? ` · ${due} de repetat` : ''}${fresh ? ` · ${Math.min(10, fresh)} noi` : ''}` : 'Nimic de repetat acum'}</button></div>
+    ${LEVEL_ORDER.map((l) => { const xs = COLLOCATIONS.filter((x) => x.level === l); const n = xs.filter((x) => c[x.id]?.reps).length;
+      return `<details class="card" ${l === currentLevel() ? 'open' : ''}><summary><b>${l}</b> <span class="muted small">${n}/${xs.length} exersate</span></summary>${xs.map((x) => `<div class="phrase say" data-say="${esc(x.ex)}">🔊 <b>${esc(x.phrase)}</b> <span class="muted">— ${esc(x.ro)}</span><div class="muted">${esc(x.ex)}</div></div>`).join('')}</details>`; }).join('')}`;
+  $('#go').onclick = () => go(ColRun);
+}
+ColHub.tab = 'cards';
+async function ColRun() {
+  setTitle('Colocații'); const tok = navToken;
+  const items = shuffle([...shuffle(colDue()).slice(0, 20), ...colFresh().slice(0, 10)]).map(colItem);
+  if (!items.length) { back(); return; }
+  const sum = await runSession(tok, items, { label: 'Colocații', onFirst: colSave });
+  await finishWithEnd(tok, sum, { title: 'Colocații exersate', note: 'Revin la repetare la intervale tot mai mari. Spune-le cu voce tare ca pe un singur cuvânt.' });
+}
+ColRun.tab = 'cards';
 
 // phrasal verbs ca exerciții obișnuite (antrenament țintit)
 function pvItems(n) {
@@ -2895,6 +2936,7 @@ function skillProfile() {
     { k: 'gram', ic: '🧩', name: 'Gramatică', v: gram, d: `${lesDone}/${LESSONS.length} lecții`, go: () => go(GrammarList) },
     { k: 'verbs', ic: '🔤', name: 'Verbe și timpuri', v: verbs, d: `${iv.mastered}/${IRREG.length} verbe neregulate stăpânite`, go: () => go(IrregHub) },
     { k: 'pv', ic: '🧲', name: 'Phrasal verbs', v: aggAcc((r) => r === 'pv'), d: 'acuratețe recentă', go: () => go(PhrasalTrainer) },
+    { k: 'col', ic: '🔗', name: 'Colocații', v: aggAcc((r) => r === 'co'), d: `${COLLOCATIONS.filter((x) => c[x.id]?.reps).length}/${COLLOCATIONS.length} exersate`, go: () => go(ColHub) },
     { k: 'mini', ic: '🎯', name: 'Articole și prepoziții', v: aggAcc((r) => r.startsWith('mini:') || r === 'gen-art'), d: 'a/an/the · in/on/at · ordinea adjectivelor', go: () => go(MiniHub) },
     { k: 'read', ic: '📖', name: 'Citire', v: read, d: `${tx.filter((t) => t.read !== undefined).length} texte citite`, go: () => go(TextList) },
     { k: 'listen', ic: '🎧', name: 'Ascultare', v: listen, d: `${tx.filter((t) => t.listen !== undefined).length} texte ascultate`, go: () => go(TextList) },
