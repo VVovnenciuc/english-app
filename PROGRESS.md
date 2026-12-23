@@ -132,6 +132,12 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Fișierul: `{app, version, savedAt, state}`, fără cheia AI. `St.readBackup` acceptă și textul vechi (starea direct); lipirea textului a rămas într-o secțiune pliată.
 - Pluginul are două apeluri (`createFile`, apoi `write`): datele mari nu au voie în apelul care deschide o activitate.
 
+## 1.0.21 — traduceri mai clare, sfat schimbat la fiecare accesare
+- **Traduceri**: toate cele 7.973 de cuvinte au fost recitite; ~1.050 au traducerea corectată sau completată. Regula: întâi cuvântul românesc uzual, apoi cel livresc; la cuvintele rare se adaugă un sinonim simplu sau o explicație scurtă („a fi falit, a nu avea niciun ban”). `,` = sinonime, `;` = alt sens.
+- `vcheck.js`: două cuvinte sunt sinonime dacă au cel puțin o traducere comună (nu tot textul identic).
+- **Azi**: sfatul se schimbă la fiecare deschidere a paginii (`state.tipN`, pe rând).
+- **Backup**: conține toată starea, deci tot istoricul (verificat prin test); confirmarea arată și zilele de învățare.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.

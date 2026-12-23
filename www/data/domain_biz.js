@@ -43,7 +43,7 @@ headcount|n|număr de angajați|Our headcount has doubled since 2020.|Numărul n
 *job description|phr|fișa postului|That isn't in my job description.|Asta nu e în fișa postului meu.|The job description was very short.|Fișa postului era foarte scurtă.
 @C1
 =streamline;franchise;supply chain;win-win;conglomerate;synergy;leverage;benchmark;diversify;accountability;attrition;divest;insolvency
-due diligence|phr|verificare prealabilă (due diligence)|They did months of due diligence before buying the firm.|Au făcut luni de verificări prealabile înainte să cumpere firma.|Due diligence revealed hidden debts.|Verificarea prealabilă a scos la iveală datorii ascunse.
+due diligence|phr|verificare atentă înainte de o tranzacție (due diligence)|They did months of due diligence before buying the firm.|Au făcut luni de verificări prealabile înainte să cumpere firma.|Due diligence revealed hidden debts.|Verificarea prealabilă a scos la iveală datorii ascunse.
 corporate governance|phr|guvernanță corporativă|Investors care about corporate governance.|Investitorii țin la guvernanța corporativă.|Weak corporate governance led to the scandal.|Guvernanța corporativă slabă a dus la scandal.
 contingency plan|phr|plan de rezervă, de urgență|What's our contingency plan if the supplier fails?|Care e planul nostru de rezervă dacă furnizorul nu livrează?|Every project needs a contingency plan.|Orice proiect are nevoie de un plan de rezervă.
 restructuring|n|restructurare|The restructuring affected two hundred jobs.|Restructurarea a afectat două sute de posturi.|After the restructuring, there were fewer managers.|După restructurare erau mai puțini manageri.
@@ -52,7 +52,7 @@ succession planning|phr|planificarea succesiunii (la conducere)|Family firms oft
 value proposition|phr|propunere de valoare|Our value proposition is speed.|Propunerea noastră de valoare e viteza.|The value proposition must be clear in one sentence.|Propunerea de valoare trebuie să fie clară într-o propoziție.
 core competency|phr|competență de bază|Design is their core competency.|Designul e competența lor de bază.|Focus on your core competencies.|Concentrați-vă pe competențele de bază.
 hostile takeover|phr|preluare ostilă|The board fought off a hostile takeover.|Consiliul a respins o preluare ostilă.|Rumours of a hostile takeover raised the share price.|Zvonurile despre o preluare ostilă au crescut prețul acțiunilor.
-procurement|n, unc|achiziții (departament, proces)|She's head of procurement.|E șefa departamentului de achiziții.|Public procurement must be transparent.|Achizițiile publice trebuie să fie transparente.
+procurement|n, unc|achiziții, aprovizionare (departament, proces)|She's head of procurement.|E șefa departamentului de achiziții.|Public procurement must be transparent.|Achizițiile publice trebuie să fie transparente.
 buy-in|n, unc|susținere, adeziune|We need buy-in from senior management.|Avem nevoie de susținerea conducerii.|Without staff buy-in, the change will fail.|Fără adeziunea angajaților, schimbarea va eșua.
 agile|adj|agil, flexibil|Agile teams react quickly to change.|Echipele agile reacționează repede la schimbare.|The bank moved to an agile way of working.|Banca a trecut la un mod de lucru agil.
 low-hanging fruit|phr|câștiguri ușor de obținut|Let's start with the low-hanging fruit.|Hai să începem cu ce e ușor de obținut.|Cutting paper use was low-hanging fruit.|Reducerea consumului de hârtie a fost un câștig ușor.

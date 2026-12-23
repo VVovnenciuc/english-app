@@ -85,7 +85,7 @@ passage|n|pasaj; trecere|Read the passage and answer the questions.|Citește pas
 arrangement|n|aranjament; înțelegere|We have an arrangement with the hotel.|Avem o înțelegere cu hotelul.|Make your own travel arrangements.|Faceți-vă singuri aranjamentele de călătorie.
 boundary|n|graniță, limită|The river forms the boundary.|Râul formează granița.|Children need clear boundaries.|Copiii au nevoie de limite clare.
 guideline|n|ghid, recomandare|Follow the safety guidelines.|Urmați instrucțiunile de siguranță.|The government issued new guidelines.|Guvernul a emis noi recomandări.
-tribute|n|omagiu|They paid tribute to the victims.|Au adus un omagiu victimelor.|The concert was a tribute to Freddie Mercury.|Concertul a fost un omagiu adus lui Freddie Mercury.
+tribute|n|omagiu, semn de respect|They paid tribute to the victims.|Au adus un omagiu victimelor.|The concert was a tribute to Freddie Mercury.|Concertul a fost un omagiu adus lui Freddie Mercury.
 trigger|n|declanșator; trăgaci|Stress can be a trigger for migraines.|Stresul poate declanșa migrene.|He pulled the trigger.|A apăsat pe trăgaci.
 venue|n|locație (de eveniment)|The venue for the concert has changed.|Locația concertului s-a schimbat.|It's a great wedding venue.|E un loc grozav pentru nuntă.
 burden|n|povară|I don't want to be a burden.|Nu vreau să fiu o povară.|The tax burden is heavy.|Povara fiscală e mare.

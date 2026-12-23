@@ -42,7 +42,7 @@ amazed|adj|uimit|I was amazed at how fast she learnt.|Am fost uimit cât de repe
 annoyed|adj|enervat, iritat|I'm annoyed with my brother.|Sunt enervat pe fratele meu.|She was annoyed that we were late.|Era iritată că am întârziat.
 annoying|adj|enervant|That noise is really annoying.|Zgomotul ăla e foarte enervant.|He has some annoying habits.|Are niște obiceiuri enervante.
 cheerful|adj|vesel, voios|She's always cheerful in the morning.|E mereu veselă dimineața.|The room is bright and cheerful.|Camera e luminoasă și veselă.
-miserable|adj|nefericit, mizerabil|I felt miserable when I had flu.|M-am simțit mizerabil când am avut gripă.|The weather is miserable today.|Vremea e mizerabilă azi.
+miserable|adj|nefericit, foarte trist; mizerabil|I felt miserable when I had flu.|M-am simțit mizerabil când am avut gripă.|The weather is miserable today.|Vremea e mizerabilă azi.
 overwhelmed|adj|copleșit|I feel overwhelmed by all this work.|Mă simt copleșit de toată munca asta.|She was overwhelmed with emotion.|Era copleșită de emoție.
 thrilled|adj|încântat, entuziasmat|I'm thrilled with my new job.|Sunt încântat de noul meu job.|The kids were thrilled to see the snow.|Copiii au fost entuziasmați să vadă zăpada.
 furious|adj|furios|My dad was furious when I crashed his car.|Tata a fost furios când i-am făcut praf mașina.|She's furious with me.|E furioasă pe mine.

@@ -22,7 +22,7 @@ scroll|v|a derula|Scroll down to see more.|Derulează în jos ca să vezi mai mu
 surf|v|a face surfing; a naviga (pe internet)|We went surfing in Cornwall.|Am făcut surfing în Cornwall.|He spends hours surfing the internet.|Petrece ore navigând pe internet.
 constitute|v|a constitui|Women constitute 60% of the staff.|Femeile constituie 60% din personal.|This constitutes a crime.|Asta constituie o infracțiune.
 incorporate|v|a încorpora|The design incorporates new ideas.|Designul încorporează idei noi.|We incorporated your suggestions.|Am inclus sugestiile voastre.
-utter|v|a rosti; total|He didn't utter a word.|N-a scos o vorbă.|It was utter nonsense.|A fost o prostie totală.
+utter|v|a rosti, a spune; total|He didn't utter a word.|N-a scos o vorbă.|It was utter nonsense.|A fost o prostie totală.
 yell|v|a striga, a urla|Don't yell at me!|Nu țipa la mine!|She yelled for help.|A strigat după ajutor.
 confront|v|a înfrunta, a confrunta|She confronted him about the lie.|L-a confruntat în legătură cu minciuna.|We must confront the problem.|Trebuie să înfruntăm problema.
 exile|n|exil|He lived in exile for 20 years.|A trăit în exil 20 de ani.|The king was sent into exile.|Regele a fost trimis în exil.
@@ -60,7 +60,7 @@ activate|v|a activa|Activate your card online.|Activează-ți cardul online.|The
 betray|v|a trăda|He betrayed his friends.|Și-a trădat prietenii.|Her face betrayed her feelings.|Fața i-a trădat sentimentele.
 brew|v|a fierbe (ceai, bere)|He brews his own beer.|Își face singur bere.|Let the tea brew for three minutes.|Lasă ceaiul la infuzat trei minute.
 bypass|v|a ocoli|The new road bypasses the town.|Noul drum ocolește orașul.|He bypassed the usual procedure.|A ocolit procedura obișnuită.
-dispatch|v|a expedia|Your order has been dispatched.|Comanda ta a fost expediată.|An ambulance was dispatched.|A fost trimisă o ambulanță.
+dispatch|v|a trimite, a expedia|Your order has been dispatched.|Comanda ta a fost expediată.|An ambulance was dispatched.|A fost trimisă o ambulanță.
 pinch|v|a ciupi|She pinched my arm.|M-a ciupit de braț.|Add a pinch of salt.|Adaugă un vârf de cuțit de sare.
 reckon|v|a crede, a socoti|I reckon it will rain.|Cred că o să plouă.|What do you reckon?|Ce zici?
 summon|v|a convoca, a chema|He was summoned to the manager's office.|A fost chemat în biroul managerului.|She summoned up her courage.|Și-a făcut curaj.
@@ -72,7 +72,7 @@ resemble|v|a semăna cu|She resembles her mother.|Seamănă cu mama ei.|The buil
 greet|v|a saluta, a întâmpina|She greeted us at the door.|Ne-a întâmpinat la ușă.|He greeted me with a smile.|M-a salutat cu un zâmbet.
 regain|v|a recâștiga|She regained consciousness.|Și-a recăpătat cunoștința.|They regained control of the city.|Au recâștigat controlul asupra orașului.
 renew|v|a reînnoi|I need to renew my passport.|Trebuie să-mi reînnoiesc pașaportul.|Renew your membership online.|Reînnoiește-ți abonamentul online.
-thrive|v|a prospera|The business is thriving.|Afacerea prosperă.|Plants thrive in this climate.|Plantele cresc foarte bine în clima asta.
+thrive|v|a prospera, a-i merge foarte bine|The business is thriving.|Afacerea prosperă.|Plants thrive in this climate.|Plantele cresc foarte bine în clima asta.
 condemn|v|a condamna|Everyone condemned the attack.|Toată lumea a condamnat atacul.|He was condemned to death.|A fost condamnat la moarte.
 strive|v, strove, striven|a se strădui|We strive for excellence.|Ne străduim să fim excelenți.|She strives to be the best.|Se străduiește să fie cea mai bună.
 accuse|v|a acuza|He was accused of theft.|A fost acuzat de furt.|Are you accusing me of lying?|Mă acuzi că mint?
@@ -106,12 +106,12 @@ disrupt|v|a perturba|The strike disrupted flights.|Greva a perturbat zborurile.|
 abandon|v|a abandona|They abandoned the car.|Au abandonat mașina.|She abandoned her plan.|A renunțat la plan.
 accommodate|v|a caza; a găzdui|The hotel can accommodate 200 guests.|Hotelul poate caza 200 de oaspeți.|We'll try to accommodate your needs.|Vom încerca să vă satisfacem cerințele.
 #Substantive utile (B2) · 2
-sack|n|sac|A sack of potatoes.|Un sac de cartofi.|He got the sack.|A fost concediat.
+sack|n|sac; concediere (get the sack, GB)|A sack of potatoes.|Un sac de cartofi.|He got the sack.|A fost concediat.
 sphere|n|sferă|The Earth is not a perfect sphere.|Pământul nu e o sferă perfectă.|It's outside my sphere of knowledge.|E în afara sferei mele de cunoștințe.
 aggression|n, unc|agresivitate|Some dogs show aggression.|Unii câini manifestă agresivitate.|It was an act of aggression.|A fost un act de agresiune.
 coordination|n, unc|coordonare|The game requires good coordination.|Jocul necesită o bună coordonare.|There was poor coordination between the teams.|Coordonarea dintre echipe a fost slabă.
-discretion|n, unc|discreție|You can rely on my discretion.|Te poți baza pe discreția mea.|Tips are at your discretion.|Bacșișul e la latitudinea dumneavoastră.
-esteem|n, unc|stimă|She has low self-esteem.|Are o stimă de sine scăzută.|He's held in high esteem.|E foarte respectat.
+discretion|n, unc|discreție; libertatea de a decide|You can rely on my discretion.|Te poți baza pe discreția mea.|Tips are at your discretion.|Bacșișul e la latitudinea dumneavoastră.
+esteem|n, unc|stimă, respect|She has low self-esteem.|Are o stimă de sine scăzută.|He's held in high esteem.|E foarte respectat.
 historian|n|istoric|She's a historian of the Middle Ages.|E specialistă în istoria Evului Mediu.|Historians disagree about this.|Istoricii nu sunt de acord în privința asta.
 moisture|n, unc|umezeală|This cream keeps moisture in your skin.|Crema asta păstrează hidratarea pielii.|Moisture damaged the walls.|Umezeala a deteriorat pereții.
 mortality|n, unc|mortalitate|Infant mortality has fallen.|Mortalitatea infantilă a scăzut.|The illness made him think about his mortality.|Boala l-a făcut să se gândească la propria moarte.
@@ -127,12 +127,12 @@ module|n|modul|The course has six modules.|Cursul are șase module.|The space st
 plague|n|ciumă; flagel|The plague killed millions.|Ciuma a ucis milioane de oameni.|A plague of rats hit the city.|O invazie de șobolani a lovit orașul.
 specialty|n|specialitate|Fish soup is the chef's specialty.|Supa de pește e specialitatea bucătarului-șef.|What's your specialty?|Care e specialitatea ta?
 trademark|n|marcă înregistrată|The name is a registered trademark.|Numele e marcă înregistrată.|Her red hat is her trademark.|Pălăria ei roșie e semnul ei distinctiv.
-abbey|n|abație, mănăstire|We visited Westminster Abbey.|Am vizitat Westminster Abbey.|The abbey was built in the 12th century.|Abația a fost construită în secolul al XII-lea.
+abbey|n|mănăstire, abație|We visited Westminster Abbey.|Am vizitat Westminster Abbey.|The abbey was built in the 12th century.|Abația a fost construită în secolul al XII-lea.
 adjustment|n|ajustare, adaptare|I made some adjustments to the plan.|Am făcut câteva ajustări planului.|Moving abroad requires adjustment.|Mutarea în străinătate cere adaptare.
 confession|n|mărturisire|He made a full confession.|A făcut o mărturisire completă.|I have a confession to make.|Am ceva de mărturisit.
-juvenile|adj|juvenil, de minori|He was sent to a juvenile court.|A fost trimis la tribunalul pentru minori.|That's very juvenile {behaviour|behavior}.|E un comportament foarte copilăresc.
+juvenile|adj|juvenil, de minori, pentru minori|He was sent to a juvenile court.|A fost trimis la tribunalul pentru minori.|That's very juvenile {behaviour|behavior}.|E un comportament foarte copilăresc.
 obstacle|n|obstacol|There are many obstacles to peace.|Există multe obstacole în calea păcii.|She overcame every obstacle.|A depășit orice obstacol.
-proximity|n, unc|apropiere|The hotel is in close proximity to the beach.|Hotelul e foarte aproape de plajă.|We chose the house for its proximity to the school.|Am ales casa pentru că e aproape de școală.
+proximity|n, unc|apropiere (în spațiu)|The hotel is in close proximity to the beach.|Hotelul e foarte aproape de plajă.|We chose the house for its proximity to the school.|Am ales casa pentru că e aproape de școală.
 economist|n|economist|Economists predict a recession.|Economiștii prevăd o recesiune.|She's a leading economist.|E o economistă de top.
 foreigner|n|străin|Many foreigners live in this area.|Mulți străini locuiesc în zona asta.|As a foreigner, I found it strange.|Ca străin, mi s-a părut ciudat.
 forgiveness|n, unc|iertare|She asked for his forgiveness.|I-a cerut iertare.|Forgiveness is not easy.|Iertarea nu e ușoară.

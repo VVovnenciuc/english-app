@@ -6,10 +6,10 @@ patience|n, unc|răbdare|I'm running out of patience.|Îmi pierd răbdarea.|Teac
 wisdom|n, unc|înțelepciune|With age comes wisdom.|Cu vârsta vine și înțelepciunea.|She shared her wisdom with us.|Și-a împărtășit înțelepciunea cu noi.
 determination|n, unc|hotărâre, determinare|She won through sheer determination.|A câștigat prin pură determinare.|His determination impressed everyone.|Hotărârea lui i-a impresionat pe toți.
 loyalty|n, unc|loialitate|Dogs are known for their loyalty.|Câinii sunt cunoscuți pentru loialitatea lor.|The company rewards customer loyalty.|Compania răsplătește fidelitatea clienților.
-mercy|n, unc|milă, îndurare|The soldiers showed no mercy.|Soldații n-au arătat nicio milă.|They begged for mercy.|Au implorat îndurare.
+mercy|n, unc|milă, îndurare, iertare|The soldiers showed no mercy.|Soldații n-au arătat nicio milă.|They begged for mercy.|Au implorat îndurare.
 envy|n, unc|invidie|She looked at his car with envy.|S-a uitat cu invidie la mașina lui.|Their garden is the envy of the street.|Grădina lor e invidiată de toată strada.
 despair|n, unc|disperare|He was in despair after losing his job.|Era disperat după ce și-a pierdut slujba.|She cried out in despair.|A strigat disperată.
-misery|n, unc|mizerie, suferință|The war brought misery to millions.|Războiul a adus suferință milioanelor de oameni.|Stop complaining — you're making my life a misery!|Nu te mai plânge — îmi faci viața un chin!
+misery|n, unc|suferință, nefericire; sărăcie cruntă|The war brought misery to millions.|Războiul a adus suferință milioanelor de oameni.|Stop complaining — you're making my life a misery!|Nu te mai plânge — îmi faci viața un chin!
 sadness|n, unc|tristețe|There was sadness in her eyes.|Era tristețe în ochii ei.|He spoke of his father with great sadness.|A vorbit despre tatăl lui cu mare tristețe.
 excitement|n, unc|entuziasm, agitație|The children could hardly contain their excitement.|Copiii abia își stăpâneau entuziasmul.|There was a lot of excitement about the new film.|Era mare agitație în jurul noului film.
 confusion|n, unc|confuzie|There was some confusion about the time.|A fost o confuzie legată de oră.|To avoid confusion, write it down.|Ca să eviți confuzia, notează-l.
@@ -20,7 +20,7 @@ embarrassment|n, unc|jenă, stânjeneală|His face went red with embarrassment.|
 awkward|adj|stânjenitor; stângaci|There was an awkward silence.|S-a lăsat o tăcere stânjenitoare.|I feel awkward at parties.|Mă simt stingherit la petreceri.
 fond|adj|(to be fond of) a ține la, a-i plăcea|I'm very fond of my grandmother.|Țin foarte mult la bunica mea.|She's fond of old films.|Îi plac filmele vechi.
 keen|adj|dornic, pasionat|He's a keen gardener.|E un grădinar pasionat.|I'm not keen on horror films.|Nu mă dau în vânt după filmele de groază.
-reluctant|adj|reticent, șovăitor|She was reluctant to talk about it.|Era reticentă să vorbească despre asta.|He gave a reluctant smile.|A zâmbit fără tragere de inimă.
+reluctant|adj|fără tragere de inimă, șovăitor, reticent|She was reluctant to talk about it.|Era reticentă să vorbească despre asta.|He gave a reluctant smile.|A zâmbit fără tragere de inimă.
 optimistic|adj|optimist|I'm optimistic about the future.|Sunt optimist în privința viitorului.|The doctors are quite optimistic.|Medicii sunt destul de optimiști.
 hopeful|adj|plin de speranță|We're hopeful that he'll recover.|Avem speranțe că se va reface.|She gave me a hopeful look.|Mi-a aruncat o privire plină de speranță.
 enthusiastic|adj|entuziast|The audience was very enthusiastic.|Publicul a fost foarte entuziast.|She's enthusiastic about her new job.|E entuziasmată de noul job.
@@ -28,9 +28,9 @@ thoughtful|adj|grijuliu, atent; gânditor|It was very thoughtful of you to call.
 gentle|adj|blând, delicat|He's very gentle with children.|E foarte blând cu copiii.|Use a gentle soap.|Folosește un săpun delicat.
 humble|adj|modest, umil|Despite her success, she remained humble.|În ciuda succesului, a rămas modestă.|He came from a humble background.|Provenea dintr-un mediu modest.
 naughty|adj|obraznic (despre copii)|Don't be naughty!|Nu fi obraznic!|The naughty puppy ate my shoe.|Cățelul obraznic mi-a mâncat pantoful.
-foolish|adj|prostesc, nesăbuit|It was foolish to drive in that weather.|A fost o prostie să conduci pe vremea aia.|I felt foolish.|M-am simțit ridicol.
-reckless|adj|nesăbuit, imprudent|He was fined for reckless driving.|A fost amendat pentru condus imprudent.|That was a reckless decision.|A fost o decizie nesăbuită.
-vicious|adj|feroce, rău|The dog was vicious.|Câinele era feroce.|She was the victim of a vicious attack.|A fost victima unui atac sălbatic.
+foolish|adj|prostesc, nesăbuit, necugetat|It was foolish to drive in that weather.|A fost o prostie să conduci pe vremea aia.|I felt foolish.|M-am simțit ridicol.
+reckless|adj|nesăbuit, imprudent, fără grijă pentru urmări|He was fined for reckless driving.|A fost amendat pentru condus imprudent.|That was a reckless decision.|A fost o decizie nesăbuită.
+vicious|adj|crud, violent, feroce|The dog was vicious.|Câinele era feroce.|She was the victim of a vicious attack.|A fost victima unui atac sălbatic.
 sincere|adj|sincer|Please accept my sincere apologies.|Vă rog să acceptați scuzele mele sincere.|He seemed sincere.|Părea sincer.
 #Etapele vieții
 pregnancy|n|sarcină|She felt sick during her pregnancy.|I-a fost rău în timpul sarcinii.|Smoking during pregnancy is dangerous.|Fumatul în timpul sarcinii e periculos.
@@ -42,7 +42,7 @@ niece|n|nepoată (de unchi/mătușă)|My niece is starting school.|Nepoata mea �
 aunt|n|mătușă|My aunt lives in Wales.|Mătușa mea locuiește în Țara Galilor.|We spent Christmas at my aunt's.|Am petrecut Crăciunul la mătușa mea.
 heir|n|moștenitor|He's the heir to a fortune.|E moștenitorul unei averi.|The prince is heir to the throne.|Prințul e moștenitorul tronului.
 inheritance|n|moștenire|She received a large inheritance.|A primit o moștenire mare.|They argued over the inheritance.|S-au certat pe moștenire.
-farewell|n|rămas-bun|We had a farewell party for her.|I-am dat o petrecere de rămas-bun.|He said farewell to his friends.|Și-a luat rămas-bun de la prieteni.
+farewell|n|rămas-bun, adio|We had a farewell party for her.|I-am dat o petrecere de rămas-bun.|He said farewell to his friends.|Și-a luat rămas-bun de la prieteni.
 destiny|n|destin|She believes it was her destiny.|Ea crede că a fost destinul ei.|We are masters of our own destiny.|Suntem stăpânii propriului destin.
 fortune|n|avere; noroc|He made a fortune in property.|A făcut avere din imobiliare.|I had the good fortune to meet her.|Am avut norocul s-o cunosc.
 burial|n|înmormântare|The burial took place on Monday.|Înmormântarea a avut loc luni.|It's an ancient burial site.|E un loc de înmormântare antic.
@@ -63,7 +63,7 @@ supplier|n|furnizor|We changed our electricity supplier.|Ne-am schimbat furnizor
 vendor|n|vânzător (ambulant)|Street vendors sell hot food.|Vânzătorii ambulanți vând mâncare caldă.|The software vendor offers support.|Furnizorul de software oferă asistență.
 apprentice|n|ucenic|He started as an apprentice electrician.|A început ca ucenic electrician.|The apprentice learns from the master.|Ucenicul învață de la meșter.
 paperwork|n, unc|acte, hârțogărie|There's a lot of paperwork to do.|Sunt multe acte de completat.|I hate paperwork.|Urăsc hârțogăraia.
-payroll|n|stat de plată|The company has 200 people on the payroll.|Compania are 200 de oameni pe statul de plată.|Payroll is processed on the 25th.|Salariile se procesează pe 25.
+payroll|n|stat de plată, lista salariilor|The company has 200 people on the payroll.|Compania are 200 de oameni pe statul de plată.|Payroll is processed on the 25th.|Salariile se procesează pe 25.
 allowance|n|alocație, indemnizație; bani de buzunar|Do you give your kids a weekly allowance?|Le dai copiilor bani de buzunar săptămânal?|The job includes a travel allowance.|Postul include o indemnizație de transport.
 earnings|n, pl|câștiguri, venituri|Her earnings have doubled.|Câștigurile ei s-au dublat.|The company reported record earnings.|Compania a raportat venituri record.
 compensation|n, unc|despăgubire, compensație|He received compensation for the injury.|A primit despăgubiri pentru accidentare.|The airline offered compensation.|Compania aeriană a oferit o compensație.
@@ -73,13 +73,13 @@ venture|n|afacere, inițiativă riscantă|It's a joint venture between two compa
 startup|n|start-up, firmă nouă|She works for a tech startup.|Lucrează la un start-up tehnologic.|Many startups fail in the first year.|Multe start-up-uri eșuează în primul an.
 #Afaceri și economie
 investor|n|investitor|Investors are worried about the market.|Investitorii sunt îngrijorați de piață.|She found an investor for her business.|A găsit un investitor pentru afacerea ei.
-asset|n|activ; atu|The company's assets are worth millions.|Activele companiei valorează milioane.|She's a real asset to the team.|E un adevărat câștig pentru echipă.
+asset|n|bun, activ (al unei firme); atu, avantaj|The company's assets are worth millions.|Activele companiei valorează milioane.|She's a real asset to the team.|E un adevărat câștig pentru echipă.
 acquisition|n|achiziție|The acquisition cost two billion dollars.|Achiziția a costat două miliarde de dolari.|The museum's latest acquisition is a Monet.|Cea mai recentă achiziție a muzeului e un Monet.
 auction|n|licitație|The painting was sold at auction.|Tabloul a fost vândut la licitație.|They bought the house at an auction.|Au cumpărat casa la o licitație.
 commodity|n|marfă, produs de bază|Oil is a valuable commodity.|Petrolul e o marfă valoroasă.|Time is a precious commodity.|Timpul e un bun prețios.
 monopoly|n|monopol|The company has a monopoly on the market.|Compania deține monopolul pieței.|Nobody should have a monopoly on the truth.|Nimeni nu ar trebui să aibă monopolul adevărului.
 marketplace|n|piață|It's a very competitive marketplace.|E o piață foarte competitivă.|The town has a medieval marketplace.|Orașul are o piață medievală.
-dividend|n|dividend|Shareholders received a dividend.|Acționarii au primit un dividend.|Regular exercise pays dividends.|Mișcarea regulată dă roade.
+dividend|n|dividend (parte din profit plătită acționarilor)|Shareholders received a dividend.|Acționarii au primit un dividend.|Regular exercise pays dividends.|Mișcarea regulată dă roade.
 broker|n|broker, intermediar|He works as a stock broker.|Lucrează ca broker la bursă.|An insurance broker can find you a better deal.|Un broker de asigurări îți poate găsi o ofertă mai bună.
 shortage|n|lipsă, criză|There's a shortage of nurses.|E o lipsă de asistente.|The country faces a water shortage.|Țara se confruntă cu o criză de apă.
 expense|n|cheltuială|Travel expenses are paid by the company.|Cheltuielile de călătorie sunt plătite de companie.|We spared no expense.|N-am precupețit nicio cheltuială.
@@ -98,7 +98,7 @@ arrange|v|a aranja, a organiza|I've arranged a meeting for Monday.|Am organizat 
 attract|v|a atrage|The festival attracts thousands of visitors.|Festivalul atrage mii de vizitatori.|What attracted you to this job?|Ce te-a atras la jobul ăsta?
 define|v|a defini|How would you define success?|Cum ai defini succesul?|The word is hard to define.|Cuvântul e greu de definit.
 enable|v|a permite, a face posibil|The grant enabled her to study abroad.|Bursa i-a permis să studieze în străinătate.|Enable notifications in the settings.|Activează notificările din setări.
-derive|v|a deriva, a proveni|The word derives from Latin.|Cuvântul provine din latină.|She derives great pleasure from her garden.|Grădina îi aduce o mare plăcere.
+derive|v|a proveni, a deriva|The word derives from Latin.|Cuvântul provine din latină.|She derives great pleasure from her garden.|Grădina îi aduce o mare plăcere.
 integrate|v|a integra|It takes time to integrate into a new culture.|E nevoie de timp ca să te integrezi într-o cultură nouă.|The app integrates with your calendar.|Aplicația se integrează cu calendarul tău.
 rely|v|a se baza (pe)|You can rely on me.|Te poți baza pe mine.|Many families rely on one income.|Multe familii depind de un singur venit.
 submit|v|a trimite, a depune|Submit your application by Friday.|Trimiteți cererea până vineri.|He refused to submit to their demands.|A refuzat să se supună cererilor lor.
@@ -107,7 +107,7 @@ execute|v|a executa|The plan was perfectly executed.|Planul a fost executat perf
 pursue|v|a urmări, a continua|She wants to pursue a career in law.|Vrea să urmeze o carieră în drept.|The police pursued the car.|Poliția a urmărit mașina.
 accompany|v|a însoți|Children must be accompanied by an adult.|Copiii trebuie să fie însoțiți de un adult.|She accompanied him to the doctor.|L-a însoțit la doctor.
 vary|v|a varia|Prices vary from shop to shop.|Prețurile variază de la un magazin la altul.|Opinions vary.|Părerile diferă.
-relate|v|a lega; a se identifica (cu)|I can relate to that.|Mă regăsesc în asta.|The two problems are related.|Cele două probleme sunt legate.
+relate|v|a pune în legătură; a se identifica (cu)|I can relate to that.|Mă regăsesc în asta.|The two problems are related.|Cele două probleme sunt legate.
 generate|v|a genera|Wind turbines generate electricity.|Turbinele eoliene generează electricitate.|The film generated a lot of interest.|Filmul a generat mult interes.
 demonstrate|v|a demonstra|The study demonstrates the link.|Studiul demonstrează legătura.|Let me demonstrate how it works.|Să vă arăt cum funcționează.
 communicate|v|a comunica|We communicate mainly by email.|Comunicăm mai ales prin e-mail.|Babies communicate by crying.|Bebelușii comunică plângând.
@@ -128,7 +128,7 @@ accomplish|v|a realiza, a îndeplini|We accomplished a lot today.|Am realizat mu
 eliminate|v|a elimina|We need to eliminate waste.|Trebuie să eliminăm risipa.|The team was eliminated in the first round.|Echipa a fost eliminată în primul tur.
 inform|v|a informa|Please inform us of any changes.|Vă rugăm să ne anunțați orice schimbare.|She wasn't informed about the meeting.|N-a fost anunțată de ședință.
 justify|v|a justifica|How can you justify the cost?|Cum poți justifica costul?|Nothing justifies violence.|Nimic nu justifică violența.
-acquire|v|a dobândi, a achiziționa|She acquired a good knowledge of French.|A dobândit cunoștințe bune de franceză.|The company acquired a rival firm.|Compania a cumpărat o firmă rivală.
+acquire|v|a dobândi, a obține, a achiziționa|She acquired a good knowledge of French.|A dobândit cunoștințe bune de franceză.|The company acquired a rival firm.|Compania a cumpărat o firmă rivală.
 combine|v|a combina|Combine the flour and the eggs.|Amestecă făina cu ouăle.|She combines work and study.|Combină munca cu studiul.
 breathe|v|a respira|Breathe in slowly.|Inspiră încet.|I could hardly breathe.|Abia puteam respira.
 disappear|v|a dispărea|My keys have disappeared.|Mi-au dispărut cheile.|The sun disappeared behind a cloud.|Soarele a dispărut după un nor.
@@ -136,7 +136,7 @@ encounter|v|a întâlni, a se confrunta cu|We encountered some problems.|Am înt
 dare|v|a îndrăzni|How dare you!|Cum îndrăznești!|I didn't dare to ask.|N-am îndrăznit să întreb.
 praise|v|a lăuda; laudă|The teacher praised her work.|Profesorul i-a lăudat lucrarea.|The film received high praise.|Filmul a primit laude mari.
 sacrifice|v|a sacrifica; sacrificiu|She sacrificed her career for her family.|Și-a sacrificat cariera pentru familie.|Parents make many sacrifices.|Părinții fac multe sacrificii.
-worship|v|a venera, a se închina|They worship in a small church.|Se roagă într-o biserică mică.|He worships his older brother.|Își adoră fratele mai mare.
+worship|v|a se închina la, a venera|They worship in a small church.|Se roagă într-o biserică mică.|He worships his older brother.|Își adoră fratele mai mare.
 slip|v|a aluneca|I slipped on the ice.|Am alunecat pe gheață.|The glass slipped out of my hand.|Paharul mi-a alunecat din mână.
 tap|v|a bate ușor; a atinge (ecranul)|Someone tapped me on the shoulder.|Cineva m-a bătut ușor pe umăr.|Tap the screen to start.|Atinge ecranul ca să începi.
 pump|v|a pompa; pompă|My heart was pumping.|Inima îmi bubuia.|Can I borrow your bike pump?|Pot să-ți împrumut pompa de bicicletă?

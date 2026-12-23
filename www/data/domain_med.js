@@ -13,7 +13,7 @@ injection|n|injecție|The injection didn't hurt.|Injecția nu m-a durut.|She gav
 =blood pressure;wheelchair;prescription;symptom;surgeon;treatment;painkiller;vaccine;infection;tablet;first aid;side effect;bruise;heart attack;check-up;examine;blood test
 *X-ray|n|radiografie|You need an X-ray of your hand.|Aveți nevoie de o radiografie la mână.|The X-ray shows a small crack.|Radiografia arată o mică fisură.
 stretcher|n|targă|They carried the man out on a stretcher.|L-au scos pe bărbat pe targă.|Bring a stretcher, quickly!|Aduceți o targă, repede!
-ointment|n|unguent, alifie|Rub this ointment on your knee twice a day.|Dați-vă cu acest unguent pe genunchi de două ori pe zi.|The ointment helped with the itching.|Unguentul a ajutat la mâncărime.
+ointment|n|unguent, alifie, cremă|Rub this ointment on your knee twice a day.|Dați-vă cu acest unguent pe genunchi de două ori pe zi.|The ointment helped with the itching.|Unguentul a ajutat la mâncărime.
 syringe|n|seringă|Use a new syringe for every patient.|Folosiți o seringă nouă pentru fiecare pacient.|The nurse filled the syringe.|Asistenta a umplut seringa.
 {operating theatre|operating room}|phr|sală de operație|She's in the {operating theatre|operating room} now.|E în sala de operație acum.|The {operating theatre|operating room} must be spotless.|Sala de operație trebuie să fie impecabil de curată.
 rash (skin)|n|erupție pe piele|The baby has a rash on her back.|Bebelușul are o erupție pe spate.|This cream will help with the rash.|Crema asta va ajuta la erupție.
@@ -52,23 +52,23 @@ defibrillator|n|defibrilator|There's a defibrillator next to the {lift|elevator}
 pacemaker|n|stimulator cardiac|My grandfather has had a pacemaker for ten years.|Bunicul are stimulator cardiac de zece ani.|The pacemaker keeps the heart beating regularly.|Stimulatorul cardiac menține bătăile regulate ale inimii.
 @C1
 =diagnose;outpatient;inpatient;anaesthetic;transplant;palliative care;fracture;benign;malignant;sterile;relapse;miscarriage;prognosis;adverse reaction;clinical trial;placebo;epidemiology;pathogen;hypertension;autopsy;debilitating
-{haemorrhage|hemorrhage}|n|hemoragie|The surgeon stopped the {haemorrhage|hemorrhage} quickly.|Chirurgul a oprit repede hemoragia.|A brain {haemorrhage|hemorrhage} is a medical emergency.|O hemoragie cerebrală e o urgență medicală.
+{haemorrhage|hemorrhage}|n|hemoragie, sângerare puternică|The surgeon stopped the {haemorrhage|hemorrhage} quickly.|Chirurgul a oprit repede hemoragia.|A brain {haemorrhage|hemorrhage} is a medical emergency.|O hemoragie cerebrală e o urgență medicală.
 comorbidity|n|comorbiditate|Comorbidities make treatment more complicated.|Comorbiditățile complică tratamentul.|Obesity is a common comorbidity in these patients.|Obezitatea e o comorbiditate frecventă la acești pacienți.
-sepsis|n, unc|septicemie|Sepsis can develop within hours.|Septicemia se poate instala în câteva ore.|The team is trained to spot early signs of sepsis.|Echipa e instruită să observe semnele timpurii de septicemie.
+sepsis|n, unc|septicemie, infecție generalizată|Sepsis can develop within hours.|Septicemia se poate instala în câteva ore.|The team is trained to spot early signs of sepsis.|Echipa e instruită să observe semnele timpurii de septicemie.
 metastasis|n, pl. metastases|metastază|The scan revealed no metastases.|Scanarea nu a arătat metastaze.|Metastasis to the liver is common in this cancer.|Metastaza la ficat e frecventă în acest cancer.
 remission|n, unc|remisie|The patient has been in remission for two years.|Pacientul e în remisie de doi ani.|The aim of the therapy is complete remission.|Scopul terapiei e remisia completă.
 contraindication|n|contraindicație|Pregnancy is a contraindication for this drug.|Sarcina e o contraindicație pentru acest medicament.|Check for contraindications before prescribing.|Verificați contraindicațiile înainte de a prescrie.
-{aetiology|etiology}|n|etiologie, cauză a bolii|The {aetiology|etiology} of the disease is unknown.|Etiologia bolii e necunoscută.|Several papers discuss its {aetiology|etiology}.|Mai multe lucrări discută etiologia ei.
+{aetiology|etiology}|n|cauza bolii, etiologie|The {aetiology|etiology} of the disease is unknown.|Etiologia bolii e necunoscută.|Several papers discuss its {aetiology|etiology}.|Mai multe lucrări discută etiologia ei.
 intravenous|adj|intravenos|She was given intravenous antibiotics.|I s-au administrat antibiotice intravenos.|Intravenous fluids were started at once.|S-au administrat imediat lichide intravenos.
 resuscitate|v|a resuscita|Doctors tried to resuscitate him for forty minutes.|Medicii au încercat să-l resusciteze patruzeci de minute.|The swimmer was resuscitated on the beach.|Înotătorul a fost resuscitat pe plajă.
 incision|n|incizie|The surgeon made a small incision.|Chirurgul a făcut o incizie mică.|Keep the incision clean and dry.|Păstrați incizia curată și uscată.
-lesion|n|leziune|The skin lesion should be examined.|Leziunea pielii trebuie examinată.|Several lesions were visible on the scan.|Pe scanare erau vizibile mai multe leziuni.
+lesion|n|leziune, rană|The skin lesion should be examined.|Leziunea pielii trebuie examinată.|Several lesions were visible on the scan.|Pe scanare erau vizibile mai multe leziuni.
 dehydration|n, unc|deshidratare|Dehydration is dangerous for elderly patients.|Deshidratarea e periculoasă pentru pacienții vârstnici.|Headaches are often a sign of dehydration.|Durerile de cap sunt adesea un semn de deshidratare.
 bedside manner|phr|felul de a se purta cu bolnavii|Dr Khan has a wonderful bedside manner.|Dr. Khan se poartă minunat cu bolnavii.|Good bedside manner calms nervous patients.|O purtare bună la patul bolnavului liniștește pacienții emotivi.
 differential diagnosis|phr|diagnostic diferențial|The differential diagnosis includes pneumonia.|Diagnosticul diferențial include pneumonia.|We discussed the differential diagnosis as a team.|Am discutat diagnosticul diferențial în echipă.
 aneurysm|n|anevrism|The aneurysm was discovered by chance.|Anevrismul a fost descoperit întâmplător.|A ruptured aneurysm is often fatal.|Un anevrism rupt e adesea fatal.
 cardiac arrest|phr|stop cardiac|He went into cardiac arrest in the ambulance.|A intrat în stop cardiac în ambulanță.|Every minute counts after a cardiac arrest.|După un stop cardiac, fiecare minut contează.
 congenital|adj|congenital|The baby was born with a congenital heart defect.|Bebelușul s-a născut cu o malformație congenitală a inimii.|Some congenital conditions are treated before birth.|Unele afecțiuni congenitale se tratează înainte de naștere.
-ventilator|n|ventilator, aparat de respirat|She was on a ventilator for a week.|A fost conectată la ventilator o săptămână.|The hospital ordered more ventilators.|Spitalul a comandat mai multe ventilatoare.
+ventilator|n|aparat de ventilație (de respirat)|She was on a ventilator for a week.|A fost conectată la ventilator o săptămână.|The hospital ordered more ventilators.|Spitalul a comandat mai multe ventilatoare.
 asymptomatic|adj|asimptomatic|Asymptomatic carriers can still spread the virus.|Purtătorii asimptomatici pot răspândi totuși virusul.|The condition is often asymptomatic for years.|Afecțiunea e adesea asimptomatică ani de zile.
 ` };

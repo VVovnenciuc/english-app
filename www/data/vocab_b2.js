@@ -4,12 +4,12 @@
 export default { level: 'B2', pack: 'daily', text: `
 #Personalitate și emoții
 self-confident|adj|sigur pe sine|She's become much more self-confident since she started university.|A devenit mult mai sigură pe ea de când a început facultatea.|You need to sound self-confident in an interview.|Trebuie să pari sigur pe tine la un interviu.
-resilient|adj|rezilient, care își revine ușor|Children are often more resilient than adults.|Copiii sunt adesea mai rezilienți decât adulții.|The team proved resilient after losing three games.|Echipa s-a dovedit rezilientă după trei meciuri pierdute.
+resilient|adj|rezistent, care își revine ușor, rezilient|Children are often more resilient than adults.|Copiii sunt adesea mai rezilienți decât adulții.|The team proved resilient after losing three games.|Echipa s-a dovedit rezilientă după trei meciuri pierdute.
 open-minded|adj|deschis la minte|{Travelling|Traveling} has made me more open-minded.|Călătoriile m-au făcut mai deschis la minte.|Try to be open-minded about the new plan.|Încearcă să fii deschis față de noul plan.
 narrow-minded|adj|îngust la minte|It's narrow-minded to judge people by their accent.|E o îngustime de minte să judeci oamenii după accent.|Some of his opinions are rather narrow-minded.|Unele dintre opiniile lui sunt destul de înguste.
-conscientious|adj|conștiincios|Lin is a conscientious student who never misses a deadline.|Lin e o studentă conștiincioasă care nu ratează niciun termen.|We need a conscientious person for this job.|Avem nevoie de o persoană conștiincioasă pentru acest post.
+conscientious|adj|conștiincios, care își face treaba cu grijă|Lin is a conscientious student who never misses a deadline.|Lin e o studentă conștiincioasă care nu ratează niciun termen.|We need a conscientious person for this job.|Avem nevoie de o persoană conștiincioasă pentru acest post.
 outgoing|adj|sociabil, deschis|Our new {neighbour|neighbor} is very outgoing.|Noul nostru vecin e foarte sociabil.|Outgoing people often enjoy working in sales.|Oamenii sociabili lucrează adesea cu plăcere în vânzări.
-introvert|n|introvertit|As an introvert, I need time alone to recharge.|Fiind introvertit, am nevoie de timp singur ca să-mi refac energia.|Introverts often prefer small groups.|Introvertiții preferă adesea grupurile mici.
+introvert|n|introvertit, închis în sine|As an introvert, I need time alone to recharge.|Fiind introvertit, am nevoie de timp singur ca să-mi refac energia.|Introverts often prefer small groups.|Introvertiții preferă adesea grupurile mici.
 envious|adj|invidios|He was envious of his brother's success.|Era invidios pe succesul fratelui său.|Don't be envious — your turn will come.|Nu fi invidios — o să-ți vină și ție rândul.
 guilt|n, unc|vinovăție|She felt a lot of guilt after the argument.|A simțit multă vinovăție după ceartă.|Guilt can stop you from sleeping.|Vinovăția te poate împiedica să dormi.
 anxiety|n, unc|anxietate|Exams cause a lot of anxiety.|Examenele provoacă multă anxietate.|Breathing exercises can reduce anxiety.|Exercițiile de respirație pot reduce anxietatea.
@@ -19,8 +19,8 @@ keep calm|phr|a rămâne calm|Try to keep calm and think clearly.|Încearcă să
 down-to-earth|adj|cu picioarele pe pământ, simplu|Despite being famous, he's very down-to-earth.|Deși e celebru, e foarte simplu.|I like her down-to-earth attitude.|Îmi place atitudinea ei pragmatică.
 assertive|adj|ferm, care își susține părerile|You need to be more assertive at work.|Trebuie să fii mai ferm la serviciu.|She's assertive but never rude.|E fermă, dar niciodată nepoliticoasă.
 impulsive|adj|impulsiv|He's impulsive and often regrets his decisions.|E impulsiv și adesea își regretă deciziile.|Don't be impulsive — think about it first.|Nu fi impulsiv — gândește-te mai întâi.
-cynical|adj|cinic|He's very cynical about politicians.|E foarte cinic în privința politicienilor.|Don't be so cynical — some people really want to help.|Nu fi atât de cinic — unii oameni chiar vor să ajute.
-gullible|adj|naiv, credul|He's so gullible that he believes everything online.|E atât de credul încât crede tot ce citește online.|Scammers target gullible people.|Escrocii îi vizează pe oamenii naivi.
+cynical|adj|cinic (nu crede în bunele intenții ale oamenilor)|He's very cynical about politicians.|E foarte cinic în privința politicienilor.|Don't be so cynical — some people really want to help.|Nu fi atât de cinic — unii oameni chiar vor să ajute.
+gullible|adj|naiv, credul, ușor de păcălit|He's so gullible that he believes everything online.|E atât de credul încât crede tot ce citește online.|Scammers target gullible people.|Escrocii îi vizează pe oamenii naivi.
 self-conscious|adj|jenat, conștient de sine (complexat)|She's self-conscious about her height.|E complexată din cauza înălțimii.|I feel self-conscious when I speak English.|Mă simt stânjenit când vorbesc engleză.
 empathy|n, unc|empatie|Good doctors show empathy.|Medicii buni dau dovadă de empatie.|Reading novels can develop empathy.|Cititul romanelor poate dezvolta empatia.
 
@@ -113,7 +113,7 @@ insomnia|n, unc|insomnie|Stress can cause insomnia.|Stresul poate provoca insomn
 sedentary|adj|sedentar|Office workers often have a sedentary lifestyle.|Cei care lucrează la birou au adesea un stil de viață sedentar.|A sedentary life is bad for your heart.|O viață sedentară e rea pentru inimă.
 work out|phr|a face exerciții (la sală)|I work out three times a week.|Fac exerciții de trei ori pe săptămână.|She works out at a gym near her office.|Face sport la o sală lângă birou.
 stamina|n, unc|rezistență (fizică)|Long-distance runners need a lot of stamina.|Alergătorii de fond au nevoie de multă rezistență.|Swimming helps build stamina.|Înotul ajută la creșterea rezistenței.
-endurance|n, unc|anduranță, rezistență|The marathon is a test of endurance.|Maratonul e un test de rezistență.|Cycling improves endurance.|Mersul pe bicicletă îmbunătățește rezistența.
+endurance|n, unc|rezistență (la efort lung), anduranță|The marathon is a test of endurance.|Maratonul e un test de rezistență.|Cycling improves endurance.|Mersul pe bicicletă îmbunătățește rezistența.
 athlete|n|atlet, sportiv|Professional athletes train every day.|Sportivii profesioniști se antrenează zilnic.|She was the youngest athlete at the Olympics.|A fost cea mai tânără sportivă la Olimpiadă.
 opponent|n|adversar|He shook hands with his opponent.|I-a strâns mâna adversarului.|Our opponents were much stronger.|Adversarii noștri erau mult mai puternici.
 referee|n|arbitru|The referee gave a penalty.|Arbitrul a dat penalti.|The players argued with the referee.|Jucătorii s-au certat cu arbitrul.
@@ -145,10 +145,10 @@ fraud|n, unc|fraudă|He was arrested for credit card fraud.|A fost arestat pentr
 community service|phr|muncă în folosul comunității|She was given a hundred hours of community service.|A primit o sută de ore de muncă în folosul comunității.|Community service is an alternative to prison.|Munca în folosul comunității e o alternativă la închisoare.
 take the law into your own hands|phr|a-și face singur dreptate|You can't take the law into your own hands.|Nu poți să-ți faci singur dreptate.|Angry {neighbours|neighbors} took the law into their own hands.|Vecinii furioși și-au făcut singuri dreptate.
 prosecute|v|a da în judecată, a urmări penal|Shoplifters will be prosecuted.|Hoții din magazine vor fi dați în judecată.|He was prosecuted for dangerous driving.|A fost urmărit penal pentru condus periculos.
-defendant|n|inculpat, acuzat|The defendant denied everything.|Inculpatul a negat totul.|The defendant was found guilty.|Inculpatul a fost găsit vinovat.
+defendant|n|inculpat, acuzat, pârât|The defendant denied everything.|Inculpatul a negat totul.|The defendant was found guilty.|Inculpatul a fost găsit vinovat.
 plead guilty|phr|a pleda vinovat|She pleaded guilty to theft.|A pledat vinovată de furt.|If you plead guilty, the sentence may be shorter.|Dacă pledezi vinovat, pedeapsa poate fi mai mică.
 appeal|n|apel (în instanță); apel, rugăminte|His lawyer is going to make an appeal.|Avocatul lui va face apel.|The police made an appeal for witnesses.|Poliția a făcut un apel către martori.
-bail|n, unc|cauțiune|He was released on bail.|A fost eliberat pe cauțiune.|The judge refused bail.|Judecătorul a refuzat cauțiunea.
+bail|n, unc|cauțiune (bani plătiți pentru eliberare)|He was released on bail.|A fost eliberat pe cauțiune.|The judge refused bail.|Judecătorul a refuzat cauțiunea.
 parole|n, unc|eliberare condiționată|He was released on parole after six years.|A fost eliberat condiționat după șase ani.|She's not eligible for parole yet.|Încă nu poate fi eliberată condiționat.
 legislation|n, unc|legislație|New legislation protects workers' rights.|Noua legislație protejează drepturile lucrătorilor.|The government is introducing legislation on AI.|Guvernul introduce o legislație privind inteligența artificială.
 vandalism|n, unc|vandalism|Vandalism costs the city millions every year.|Vandalismul costă orașul milioane în fiecare an.|Two teenagers were arrested for vandalism.|Doi adolescenți au fost arestați pentru vandalism.

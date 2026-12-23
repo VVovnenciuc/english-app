@@ -185,7 +185,7 @@ moment|n|moment, clipă|Wait a moment, please.|O clipă, vă rog.|He's busy at t
 once|adv|o dată; odată|I go swimming once a week.|Merg la înot o dată pe săptămână.|I met her once, years ago.|Am cunoscut-o odată, acum mulți ani.
 twice|adv|de două ori|I've been to Rome twice.|Am fost la Roma de două ori.|Take the medicine twice a day.|Ia medicamentul de două ori pe zi.
 maybe|adv|poate|Maybe it will rain.|Poate o să plouă.|"Are you coming?" — "Maybe."|„Vii?” — „Poate.”
-perhaps|adv|poate, probabil|Perhaps you're right.|Poate ai dreptate.|Perhaps we can meet next week.|Poate ne putem vedea săptămâna viitoare.
+perhaps|adv|poate|Perhaps you're right.|Poate ai dreptate.|Perhaps we can meet next week.|Poate ne putem vedea săptămâna viitoare.
 probably|adv|probabil|It will probably rain tomorrow.|Probabil va ploua mâine.|She's probably at home.|Probabil e acasă.
 almost|adv|aproape|It's almost midnight.|E aproape miezul nopții.|I almost forgot!|Aproape am uitat!
 exactly|adv|exact|What exactly do you want?|Ce vrei mai exact?|It costs exactly ten pounds.|Costă exact zece lire.
@@ -234,7 +234,7 @@ away|adv|departe; plecat|Go away!|Pleacă!|She's away on holiday.|E plecată în
 together|adv|împreună|Let's go together.|Hai să mergem împreună.|We work together.|Lucrăm împreună.
 alone|adv|singur|She lives alone.|Locuiește singură.|Leave me alone!|Lasă-mă în pace!
 somewhere|adv|undeva|Let's go somewhere warm.|Hai să mergem undeva la cald.|I left my keys somewhere.|Mi-am lăsat cheile undeva.
-anywhere|adv|oriunde; nicăieri (în negații)|You can sit anywhere.|Poți sta oriunde.|I can't find it anywhere.|Nu-l găsesc nicăieri.
+anywhere|adv|oriunde; undeva (în întrebări); nicăieri (în negații)|You can sit anywhere.|Poți sta oriunde.|I can't find it anywhere.|Nu-l găsesc nicăieri.
 everywhere|adv|peste tot|I looked everywhere.|Am căutat peste tot.|There were people everywhere.|Erau oameni peste tot.
 inside|adv|înăuntru|Let's go inside — it's raining.|Hai înăuntru — plouă.|What's inside the box?|Ce e în cutie?
 outside|adv|afară|The children are playing outside.|Copiii se joacă afară.|It's cold outside.|E frig afară.

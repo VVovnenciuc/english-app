@@ -46,11 +46,11 @@ shelter|n|adăpost|They found shelter from the storm.|Și-au găsit adăpost de 
 nonprofit|adj|non-profit|She works for a nonprofit {organisation|organization}.|Lucrează pentru o organizație non-profit.|It's a nonprofit project.|E un proiect non-profit.
 solidarity|n, unc|solidaritate|They showed solidarity with the workers.|Și-au arătat solidaritatea cu muncitorii.|We stand in solidarity with you.|Suntem solidari cu voi.
 cooperation|n, unc|cooperare|Thank you for your cooperation.|Vă mulțumim pentru cooperare.|The project needs international cooperation.|Proiectul necesită cooperare internațională.
-literacy|n, unc|alfabetizare|Literacy rates have improved.|Rata alfabetizării a crescut.|Digital literacy is important today.|Competențele digitale sunt importante azi.
+literacy|n, unc|știință de carte (să știi să citești și să scrii), alfabetizare|Literacy rates have improved.|Rata alfabetizării a crescut.|Digital literacy is important today.|Competențele digitale sunt importante azi.
 morality|n, unc|moralitate|They discussed the morality of war.|Au discutat moralitatea războiului.|Public morality has changed.|Morala publică s-a schimbat.
 #Politică și guvernare
 regime|n|regim|The regime controlled the media.|Regimul controla presa.|She's on a strict exercise regime.|Urmează un regim strict de exerciții.
-treaty|n|tratat|The two countries signed a peace treaty.|Cele două țări au semnat un tratat de pace.|The treaty was signed in 1919.|Tratatul a fost semnat în 1919.
+treaty|n|tratat (acord între țări)|The two countries signed a peace treaty.|Cele două țări au semnat un tratat de pace.|The treaty was signed in 1919.|Tratatul a fost semnat în 1919.
 federation|n|federație|Russia is a federation.|Rusia e o federație.|The football federation fined the club.|Federația de fotbal a amendat clubul.
 ally|n|aliat|The two countries are close allies.|Cele două țări sunt aliați apropiați.|She's my strongest ally at work.|E cel mai puternic aliat al meu la muncă.
 embassy|n|ambasadă|Contact your embassy if you lose your passport.|Contactează ambasada dacă îți pierzi pașaportul.|There was a protest outside the embassy.|A avut loc un protest în fața ambasadei.

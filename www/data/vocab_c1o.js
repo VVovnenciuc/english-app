@@ -40,7 +40,7 @@ fascism|n, unc|fascism|The rise of fascism.|Ascensiunea fascismului.|The fight a
 glacier|n|ghețar|The glacier is melting.|Ghețarul se topește.|Alpine glaciers.|Ghețari alpini.
 kernel|n|miez, sâmbure; nucleu (IT)|A kernel of truth.|Un sâmbure de adevăr.|The Linux kernel.|Nucleul Linux.
 mosaic|n|mozaic|A Roman mosaic.|Un mozaic roman.|A mosaic of cultures.|Un mozaic de culturi.
-resilience|n, unc|reziliență, capacitate de revenire|Emotional resilience.|Reziliență emoțională.|The resilience of the economy.|Capacitatea economiei de a-și reveni.
+resilience|n, unc|reziliență, putere de a-ți reveni|Emotional resilience.|Reziliență emoțională.|The resilience of the economy.|Capacitatea economiei de a-și reveni.
 blitz|n|atac fulger; campanie intensă|The Blitz on London.|Bombardamentul Londrei din 1940–41.|A marketing blitz.|O campanie de marketing intensă.
 cloak|n|mantie; paravan|A long black cloak.|O mantie lungă și neagră.|Under the cloak of darkness.|Sub mantia întunericului.
 combustion|n, unc|ardere, combustie|Internal combustion engine.|Motor cu ardere internă.|Spontaneous combustion.|Autoaprindere.
@@ -53,7 +53,7 @@ mastery|n, unc|măiestrie, stăpânire|Mastery of the language.|Stăpânirea lim
 orchard|n|livadă|An apple orchard.|O livadă de meri.|Cherry orchards.|Livezi de cireși.
 overdose|n|supradoză|A drug overdose.|O supradoză de droguri.|Die of an overdose.|A muri de supradoză.
 parameter|n|parametru|Within the parameters of the budget.|În limitele bugetului.|Set the parameters.|Setează parametrii.
-procession|n|procesiune, cortegiu|A funeral procession.|Un cortegiu funerar.|A religious procession.|O procesiune religioasă.
+procession|n|procesiune, cortegiu, alai|A funeral procession.|Un cortegiu funerar.|A religious procession.|O procesiune religioasă.
 relocation|n|relocare, mutare|Relocation costs.|Costuri de mutare.|The relocation of the factory.|Relocarea fabricii.
 secrecy|n, unc|secret, discreție|Shrouded in secrecy.|Învăluit în mister.|Sworn to secrecy.|Legat prin jurământ să păstreze secretul.
 venom|n, unc|venin|Snake venom.|Venin de șarpe.|Words full of venom.|Cuvinte pline de venin.
@@ -81,20 +81,20 @@ lore|n, unc|tradiție, folclor|Local lore.|Tradiția locală.|Ancient lore.|Înv
 meltdown|n|topire (a reactorului); criză totală|A nuclear meltdown.|O topire a reactorului nuclear.|A financial meltdown.|O prăbușire financiară.
 obstruction|n|obstrucție, blocaj|An obstruction on the line.|Un obstacol pe linie.|Obstruction of justice.|Obstrucționarea justiției.
 portrayal|n|portretizare, înfățișare|Her portrayal of the queen.|Interpretarea ei în rolul reginei.|A negative portrayal.|O imagine negativă.
-retaliation|n, unc|represalii|In retaliation for the attack.|Ca represalii pentru atac.|Fear of retaliation.|Teama de represalii.
+retaliation|n, unc|răzbunare, represalii|In retaliation for the attack.|Ca represalii pentru atac.|Fear of retaliation.|Teama de represalii.
 safeguard|n|garanție, măsură de protecție|Safeguards against fraud.|Măsuri de protecție împotriva fraudei.|A legal safeguard.|O garanție legală.
 sewage|n, unc|ape menajere, canalizare|Raw sewage.|Ape uzate netratate.|A sewage system.|Un sistem de canalizare.
 urgency|n, unc|urgență|A sense of urgency.|Un sentiment de urgență.|A matter of urgency.|O chestiune urgentă.
 avoidance|n, unc|evitare|Tax avoidance.|Evitarea impozitelor (legal).|Avoidance of conflict.|Evitarea conflictului.
 clarification|n|clarificare|Ask for clarification.|A cere clarificări.|A point of clarification.|O precizare.
 downside|n|dezavantaj|The downside is the cost.|Dezavantajul e costul.|Every plan has a downside.|Orice plan are un dezavantaj.
-flair|n, unc|fler, talent|A flair for languages.|Talent la limbi străine.|Style and flair.|Stil și fler.
+flair|n, unc|talent, fler|A flair for languages.|Talent la limbi străine.|Style and flair.|Stil și fler.
 fugitive|n|fugar|A fugitive from justice.|Un fugar urmărit de justiție.|Police caught the fugitive.|Poliția l-a prins pe fugar.
 inscription|n|inscripție|An inscription on the stone.|O inscripție pe piatră.|A Latin inscription.|O inscripție în latină.
 misuse|n|folosire abuzivă|Misuse of power.|Abuz de putere.|Drug misuse.|Consum abuziv de droguri.
 residue|n|reziduu|Chemical residue.|Reziduuri chimice.|A sticky residue.|Un reziduu lipicios.
 quota|n|cotă|An import quota.|O cotă de import.|Meet the sales quota.|A atinge cota de vânzări.
-stealth|n, unc|discreție, furișare|Move with stealth.|A se mișca pe furiș.|A stealth bomber.|Un bombardier invizibil pe radar.
+stealth|n, unc|mișcare pe furiș, discreție|Move with stealth.|A se mișca pe furiș.|A stealth bomber.|Un bombardier invizibil pe radar.
 tandem|n|tandem|Work in tandem.|A lucra în tandem.|A tandem bicycle.|O bicicletă tandem.
 vanguard|n|avangardă|In the vanguard of change.|În avangarda schimbării.|The vanguard of the army.|Avangarda armatei.
 #Verbe avansate (C1) · 10
@@ -113,7 +113,7 @@ reap|v|a culege, a recolta|Reap the benefits.|A culege roadele.|You reap what yo
 #Adjective și adverbe avansate (C1) · 11
 cerebral|adj|cerebral|A cerebral film.|Un film cerebral.|Cerebral palsy.|Paralizie cerebrală.
 cinematic|adj|cinematografic|A cinematic experience.|O experiență cinematografică.|Cinematic effects.|Efecte cinematografice.
-crimson|adj|purpuriu|Crimson lips.|Buze purpurii.|She turned crimson.|S-a făcut roșie ca racul.
+crimson|adj|roșu-închis, purpuriu|Crimson lips.|Buze purpurii.|She turned crimson.|S-a făcut roșie ca racul.
 hereby|adv|prin prezenta|I hereby declare the meeting open.|Prin prezenta declar ședința deschisă.|You are hereby notified.|Sunteți notificat prin prezenta.
 nominal|adj|nominal; simbolic|A nominal fee.|O taxă simbolică.|The nominal head of state.|Șeful de stat nominal.
 proportional|adj|proporțional|Proportional representation.|Reprezentare proporțională.|Proportional to income.|Proporțional cu venitul.
@@ -148,7 +148,7 @@ amidst|prep|în mijlocul|Amidst the chaos.|În mijlocul haosului.|Amidst {rumour
 complementary|adj|complementar|Complementary skills.|Abilități complementare.|Complementary medicine.|Medicină complementară.
 culinary|adj|culinar|Culinary skills.|Abilități culinare.|A culinary tour.|Un tur culinar.
 discrete|adj|distinct, separat|Discrete stages.|Etape distincte.|Discrete data.|Date discrete.
-eminent|adj|eminent, ilustru|An eminent scientist.|Un om de știință eminent.|Eminent scholars.|Savanți iluștri.
+eminent|adj|eminent, renumit, ilustru|An eminent scientist.|Un om de știință eminent.|Eminent scholars.|Savanți iluștri.
 irrational|adj|irațional|An irrational fear.|O frică irațională.|Irrational {behaviour|behavior}.|Comportament irațional.
 managerial|adj|managerial|Managerial skills.|Abilități manageriale.|A managerial position.|O funcție de conducere.
 multinational|adj|multinațional|A multinational company.|O companie multinațională.|A multinational force.|O forță multinațională.
@@ -157,7 +157,7 @@ repetitive|adj|repetitiv|Repetitive tasks.|Sarcini repetitive.|Repetitive strain
 upstream|adv|în amonte|Swim upstream.|A înota contra curentului.|A village upstream.|Un sat în amonte.
 compassionate|adj|compătimitor, plin de compasiune|A compassionate nurse.|O asistentă plină de compasiune.|Compassionate leave.|Concediu pentru situații familiale grave.
 cumulative|adj|cumulativ|The cumulative effect.|Efectul cumulat.|Cumulative total.|Total cumulat.
-lush|adj|luxuriant, bogat|Lush vegetation.|Vegetație luxuriantă.|Lush green hills.|Dealuri verzi și bogate.
+lush|adj|bogat (vegetație), verde și des, luxuriant|Lush vegetation.|Vegetație luxuriantă.|Lush green hills.|Dealuri verzi și bogate.
 uneven|adj|inegal, denivelat|An uneven surface.|O suprafață denivelată.|Uneven quality.|Calitate inegală.
 optimum|adj|optim|Optimum conditions.|Condiții optime.|The optimum temperature.|Temperatura optimă.
 pastoral|adj|pastoral, bucolic; pastoral (grijă)|A pastoral landscape.|Un peisaj bucolic.|Pastoral care at school.|Consiliere și grijă pentru elevi.
