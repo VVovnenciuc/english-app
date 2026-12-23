@@ -1,5 +1,5 @@
 // Încărcarea și indexarea conținutului (vocabular, lecții, verbe). Engleză GB/US: vezi variant.js.
-import { VOCAB_SOURCES, LESSON_SOURCES, EXTRA_SOURCES, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI } from '../data/index.js';
+import { VOCAB_SOURCES, LESSON_SOURCES, EXTRA_SOURCES, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS } from '../data/index.js';
 import { V, alts, localize } from './variant.js';
 import { parseExtra } from './extra.js';
 import { ROLEPLAYS, SPEAKING } from '../data/speaking.js';
@@ -7,9 +7,9 @@ import { anOf } from './check.js';
 import { PLACEMENT, SKILLS as PL_SKILLS } from '../data/placement.js';
 
 localize(LESSON_SOURCES); localize(CHAPTERS); localize(TEXTS); localize(EXAMS); localize(WRITING);
-localize(FRIENDS); localize(TRAP_LESSONS); localize(CULTURE); localize(PRON); localize(PHRASAL); localize(MINI); localize(ROLEPLAYS); localize(SPEAKING); localize(PLACEMENT);
+localize(FRIENDS); localize(TRAP_LESSONS); localize(CULTURE); localize(PRON); localize(PHRASAL); localize(MINI); localize(COLLOCATIONS); localize(ROLEPLAYS); localize(SPEAKING); localize(PLACEMENT);
 export { PLACEMENT, PL_SKILLS };
-export { LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, ROLEPLAYS, SPEAKING };
+export { LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS, ROLEPLAYS, SPEAKING };
 
 export const WORDS = [];
 export const WORD = {};
@@ -106,6 +106,7 @@ export function ruleTitle(rule) {
     'gen-conj': 'Verbul la prezent (he/she/it, be, do)',
     'vocab': 'Vocabular (tastare)',
     'pv': 'Phrasal verbs',
+    'co': 'Colocații',
     'ai': 'Exerciții de la profesorul AI',
   })[rule] || (rule.startsWith('ph:') && CHAPTER[rule.slice(3)] ? `Fraze utile · ${CHAPTER[rule.slice(3)].title}`
     : rule.startsWith('mini:') ? MINI_NAMES[rule.slice(5)] || rule

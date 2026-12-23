@@ -61,12 +61,19 @@ import extraA2 from './extra_a2.js';
 import extraB1 from './extra_b1.js';
 import extraB2 from './extra_b2.js';
 import extraC1 from './extra_c1.js';
+import { COLLOCATIONS } from './collocations.js';
 import chapters from './chapters.js';
 import textsA1 from './texts_a1.js';
 import textsA2 from './texts_a2.js';
 import textsB1 from './texts_b1.js';
 import textsB2 from './texts_b2.js';
 import textsC1 from './texts_c1.js';
+import texts2A1 from './texts2_a1.js';
+import texts2A2 from './texts2_a2.js';
+import texts2B1 from './texts2_b1.js';
+import texts2B2 from './texts2_b2.js';
+import texts2C1 from './texts2_c1.js';
+import { parseTexts } from '../js/extra.js';
 import exams from './exams.js';
 import writing from './writing.js';
 import { FRIENDS, TRAP_LESSONS } from './traps.js';
@@ -78,10 +85,14 @@ export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, v
 export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b, grammarC1, grammarC1b];
 export const EXTRA_SOURCES = [extraA1, extraA2, extraB1, extraB2, extraC1]; // regulă pe scurt + exemple + exerciții în plus
 export const CHAPTERS = chapters;
-export const TEXTS = [...textsA1, ...textsA2, ...textsB1, ...textsB2, ...textsC1];
+const T2 = (first, second) => { // al doilea text al capitolului vine imediat după primul
+  const more = parseTexts(second);
+  return first.flatMap((t) => [t, ...more.filter((x) => x.ch === t.ch)]);
+};
+export const TEXTS = [...T2(textsA1, texts2A1), ...T2(textsA2, texts2A2), ...T2(textsB1, texts2B1), ...T2(textsB2, texts2B2), ...T2(textsC1, texts2C1)];
 export const EXAMS = exams;
 export const WRITING = writing;
-export { FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI };
+export { FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS };
 
 // lessons/vocab: true = conținut disponibil în această versiune
 export const LEVELS = [

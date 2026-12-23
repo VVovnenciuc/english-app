@@ -106,6 +106,11 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - **Cum înveți eficient** (`data/tips.js`, `LearnTips`): 14 reguli de învățare, săptămâna-model, estimare de timp pe nivel; sfatul zilei pe Azi.
 - Teste noi: regulă/6 exemple/8 exerciții la fiecare lecție, fără exerciții repetate, propoziția greșită din „Corectează” nu e acceptată ca răspuns.
 
+## 1.0.16 — antrenor de colocații, al doilea text la fiecare capitol
+- **Colocații**: `www/data/collocations.js` (182, A1→C1; format `[cheie] rest|ro|exemplu cu [forma]|exRo|3 variante greșite`, variantele la forma de bază, ca să nu trădeze răspunsul). `ColHub`/`ColRun` în app.js: carduri FSRS cu id `co:…`; prima dată alegere, la repetări scris în propoziție (`COL_ALSO` = alte răspunsuri acceptate). Intră și în Antrenament, Progres și exersarea țintită (`co`).
+- **Texte**: `texts2_<nivel>.js` (50, id `t-<nivel>-<n>b`, citite de `parseTexts` din `js/extra.js`) → 100 de texte. Textul propus e întâi de la nivelul curent.
+- Teste noi: minimum 2 texte pe capitol, colocații complete și fără marcaj rămas.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.
