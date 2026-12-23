@@ -118,6 +118,12 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - IT: A1–A2 și cuvintele uzuale de la B1+ sunt acum generale; capitolele nu mai conțin cuvinte de domeniu. Id-urile `it:…` au rămas, deci progresul și alegerea veche se păstrează (`settings.packs.it`).
 - UI: Setări → Vocabular; Antrenament → „Vocabular pe domenii” (`DomainHub`/`DomainView`); alegere la prima pornire (`DomainChoice`), card pe Azi pentru cei vechi (`domAsked`).
 
+## 1.0.18 — încurajări, prima pornire, „Despre aplicație”
+- **Prima pornire** (în `Home()`, fiecare pas cu flagul lui în `settings`): `Welcome` (`welcomed`; cine are deja aplicația îl vede o dată) → `VariantChoice` → `DomainChoice` → `StartChoice` (`startAsked`: zero / test / explore) → `PlanChoice` (`planAsked`; ora = `remindHour`, locul = `planWhere`, activ = `planOn`).
+- **„Despre aplicație”** (`About`): din ⚙ Setări și de pe Azi. Textele și contactul: `www/data/about.js`. `CONTACT.email` completat → sugestiile se trimit prin `mailto:`; gol → GitHub Issues.
+- **Felicitări concrete** (`js/milestone.js` + `endScreen`): comparație cu data trecută și cu recordul, pasul următor (`next`), confetti la prima trecere; ecran de capitol („Acum poți”, statistici), examen (cea mai bună / slabă parte), plasare, `LevelDone` (din insigna de nivel, `game.party`). După o pauză, Azi arată cuvintele rămase, nu seria pierdută.
+- Principiu: feedback concret, fără laude generale și fără puncte/insigne noi.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.

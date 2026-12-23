@@ -7,6 +7,8 @@ import { VARIANT } from './variant.js';
 import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission, canListen, listen, stopListening } from './native.js';
 import { compareSpeech } from './speech.js';
 import { TIPS, WEEK, HOURS } from '../data/tips.js';
+import { CONTACT, WELCOME, HOWTO } from '../data/about.js';
+import { count, compareScore, bestAndWorst, daysAway, feedbackLink } from './milestone.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
 import * as VC from './vcheck.js';
@@ -24,7 +26,7 @@ function toast(msg) {
   el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 3500);
 }
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const strip = (h) => String(h || '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const strip = (h) => String(h || '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const view = $('#view');
 const say = (t) => speak(t, St.settings().ttsRate || 0.9);
 const sayAuto = (t) => { if (St.settings().autoAudio !== false) say(t); };
@@ -333,26 +335,34 @@ async function runSession(tok, items, { label = '', onFirst, exam = false } = {}
   return sum;
 }
 
-function endScreen(tok, sum, { title = 'Gata!', note = '', againItems = true } = {}) {
+// confetti din CSS (oprit dacă telefonul cere mai puține animații)
+const confettiHTML = () => `<div class="confetti" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${(i % 7) * 0.12}s;background:var(--c${i % 4})"></i>`).join('')}</div>`;
+const tilesHTML = (xs) => `<div class="tiles stiles">${xs.map(([n, t]) => `<div class="tile"><span class="tn">${n}</span>${t}</div>`).join('')}</div>`;
+
+function endScreen(tok, sum, { title = 'Gata!', note = '', againItems = true, party = false, cmp = '', extra = '', next = null } = {}) {
   const pct = sum.total ? Math.round(100 * (sum.ok + sum.almost * 0.5) / sum.total) : 100;
-  return screen(tok, `
+  return screen(tok, `${party ? confettiHTML() : ''}
     <div class="card center">
       <div class="big-emoji">${pct >= 85 ? '🏆' : pct >= 60 ? '👍' : '💪'}</div>
       <h2>${esc(title)}</h2>
       <div class="score">${pct}%</div>
       <div class="muted">✅ ${sum.ok} · 🟡 ${sum.almost} · ❌ ${sum.wrong} din ${sum.total}</div>
+      ${cmp ? `<p class="cmp">${esc(cmp)}</p>` : ''}
       ${sum.xp ? `<div class="xpwin">⭐ +${sum.xp} puncte</div>` : ''}
       ${note ? `<p>${note}</p>` : ''}
     </div>
+    ${extra}
     ${sum.mist.length ? `<div class="card"><h3>De reținut</h3>${sum.mist.map((m) => `
       <div class="mist"><div class="muted">${esc(strip(m.it.q))}</div>
       <div><s>${esc(m.given || '—')}</s> → <b class="say" data-say="${esc(m.it.say || m.it.a[0])}">${esc(m.it.a[0])}</b></div></div>`).join('')}</div>` : ''}
     <div class="row">
       ${sum.mist.length && againItems ? '<button id="again" class="ghost">Repetă greșelile</button>' : ''}
-      <button id="fin" class="primary">Gata</button>
-    </div>`, (done) => {
+      <button id="fin" class="${next ? 'ghost' : 'primary'}">Gata</button>
+    </div>
+    ${next ? `<button id="nextgo" class="primary wide">${esc(next.label)}</button>` : ''}`, (done) => {
     $('#fin').onclick = () => done('fin');
     const a = $('#again'); if (a) a.onclick = () => done('again');
+    const nx = $('#nextgo'); if (nx) nx.onclick = () => done('next');
   });
 }
 
@@ -365,8 +375,8 @@ async function finishWithEnd(tok, sum, opts) {
   }
   for (;;) {
     const r = await endScreen(tok, s, opts);
-    if (r === 'again') { s = await runSession(tok, s.mist.map((m) => m.it), { label: 'Greșeli' }); continue; }
-    back(); return;
+    if (r === 'again') { s = await runSession(tok, s.mist.map((m) => m.it), { label: 'Greșeli' }); opts = { title: 'Greșeli repetate', next: opts?.next }; continue; }
+    back(); if (r === 'next') opts.next.run(); return;
   }
 }
 
@@ -402,8 +412,13 @@ function sessionBlocks() {
 const st0 = () => St.settings();
 function Home() {
   setTitle('VV English');
+  const fresh = !Object.keys(St.S().cards).length;
+  if (!st0().welcomed) { Welcome(); return; }
   if (!st0().variantAsked) { VariantChoice(); return; }
-  if (!st0().domAsked && !Object.keys(St.S().cards).length) { DomainChoice(); return; }
+  if (!st0().domAsked && fresh) { DomainChoice(); return; }
+  if (!st0().startAsked && fresh) { StartChoice(); return; }
+  if (!st0().planAsked && fresh) { PlanChoice(); return; }
+  if (St.S().game.party) { LevelDone(St.S().game.party); return; }
   const st = St.settings(); const t = St.today();
   const goal = st.dailyGoal || 60;
   const mins = Math.round(t.time / 60);
@@ -413,19 +428,23 @@ function Home() {
   const started = mins > 2;
   if (!next && started) St.bonusOnce('session', 25, 'sesiunea zilei terminată 🎉');
   const sk = skillProfile().filter((x) => x.v !== null).sort((a, b) => a.v - b.v)[0];
+  const nWords = Gen.learnedWords().length; const lost = !St.streak() && !St.isActive(t) && nWords && daysAway(St.S().days, St.isActive, St.dayKey) >= 1;
+  const plan = planText();
   const tip = TIPS[Math.floor(Date.now() / 864e5) % TIPS.length];
   view.innerHTML = `
     <div class="card hero">
       <div class="hero-row">
-        <div><div class="muted">Serie${St.S().game.freezes ? ` · 🧊${St.S().game.freezes}` : ''}</div><div class="hero-n">🔥 ${St.streak()} ${St.streak() === 1 ? 'zi' : 'zile'}</div></div>
+        ${lost ? `<div><div class="muted">Cuvinte învățate</div><div class="hero-n">📚 ${nWords}</div></div>` : `<div><div class="muted">Serie${St.S().game.freezes ? ` · 🧊${St.S().game.freezes}` : ''}</div><div class="hero-n">🔥 ${St.streak()} ${St.streak() === 1 ? 'zi' : 'zile'}</div></div>`}
         <div class="right"><div class="muted">Azi · ⏱ ${mins} min</div><div class="hero-n">⭐ ${t.xp || 0} / ${xpGoal()}</div></div>
       </div>
       <div class="bar"><div style="width:${Math.min(100, Math.round((t.xp || 0) / xpGoal() * 100))}%"></div></div>
-      ${!St.isActive(t) ? `<p class="small center streakwarn">${St.streak() ? `🔥 Adună 10 puncte azi ca să-ți păstrezi seria de ${St.streak()} zile.` : '🔥 Adună 10 puncte azi și începi o serie nouă.'}</p>` : ''}
+      ${lost ? `<p class="small center streakwarn">👋 Bine ai revenit! ${nWords === 1 ? 'Cuvântul învățat a rămas' : `Cele ${count(nWords, 'cuvânt', 'cuvinte')} învățate au rămas`}.${dueWords().length ? ' Începe cu o repetare scurtă.' : ' Continuă de unde ai rămas.'}</p>` : !St.isActive(t) ? `<p class="small center streakwarn">${St.streak() ? `🔥 Adună 10 puncte azi ca să-ți păstrezi seria de ${St.streak()} zile.` : '🔥 Adună 10 puncte azi și începi o serie nouă.'}</p>` : ''}
       ${next ? `<button id="go" class="primary wide big">▶ ${started ? 'Continuă' : 'Începe'} sesiunea<span class="sub">pasul ${blocks.indexOf(next) + 1}/${blocks.length} · ${esc(next.t)}</span></button>`
     : `<div class="center"><p>🎉 Sesiunea de azi e gata!</p><button id="more" class="primary wide">+ Încă puțin: următoarea lecție</button></div>`}
       <div class="chips goal">${GOALS.map((g) => `<button class="chip ${g === goal ? 'on' : ''}" data-g="${g}">${g} min</button>`).join('')}</div>
+      ${plan && !St.isActive(t) ? `<p class="muted small center">🕗 Planul tău: ${esc(plan)}</p>` : ''}
     </div>
+    ${st.startAsked === 'explore' && !St.S().placement && !Object.keys(St.S().lessons).length ? '<button class="step" id="plhome"><span class="ic">🧭</span><span class="st"><b>Nu știi de unde să începi?</b><span class="muted">Fă testul de plasare, ~25 min</span></span><span class="chev">›</span></button>' : ''}
     ${st.domAsked ? '' : `<button class="step next" id="domnew"><span class="ic">🧭</span><span class="st"><b>Alege-ți domeniile</b><span class="muted">${DOMAINS.length} domenii de vocabular: medicină, afaceri, construcții…</span></span><span class="chev">›</span></button>`}
     <h3 class="sec">Sesiunea de azi <span class="muted small">${doneN}/${blocks.length}</span></h3>
     ${blocks.map((b, i) => `<button class="step ${b.done ? 'done' : ''} ${b === next ? 'next' : ''}" data-b="${i}"><span class="ic">${b.done ? '✅' : b.ic}</span>
@@ -433,7 +452,8 @@ function Home() {
     ${sk && sk.v < 0.8 ? `<button class="step" id="weak"><span class="ic">🎯</span><span class="st"><b>Punctul tău slab: ${esc(sk.name)}</b><span class="muted">${Math.round(sk.v * 100)}% — atinge ca să exersezi</span></span><span class="chev">›</span></button>` : ''}
     ${mixDue() ? '<button class="step" id="mix"><span class="ic">🔀</span><span class="st"><b>Recapitularea săptămânii</b><span class="muted">20 de exerciții amestecate din lecțiile făcute</span></span><span class="chev">›</span></button>' : ''}
     <button class="card tipday" id="tips"><b>${tip.ic} ${esc(tip.t)}</b><span>${esc(tip.how)}</span><span class="muted small">Cum înveți eficient: toate regulile ›</span></button>
-    <p class="muted small center">Restul exercițiilor: 🗺️ Curs (capitolele) · 💪 Antrenament (pe abilități)</p>`;
+    <p class="muted small center">Restul exercițiilor: 🗺️ Curs (capitolele) · 💪 Antrenament (pe abilități)</p>
+    <button id="about" class="linkbtn wide center">ℹ️ Despre aplicație · trimite o sugestie</button>`;
   $$('[data-b]').forEach((el) => el.onclick = () => blocks[+el.dataset.b].run());
   if (next) $('#go').onclick = () => next.run();
   else $('#more').onclick = () => { const l = nextLesson(); if (l) go(Lesson, l.id); else go(NewWords, 10); };
@@ -441,15 +461,108 @@ function Home() {
   const w = $('#weak'); if (w) w.onclick = () => sk.go();
   const mx = $('#mix'); if (mx) mx.onclick = () => go(MixedReview);
   $('#tips').onclick = () => go(LearnTips);
+  $('#about').onclick = () => go(About);
+  const ph = $('#plhome'); if (ph) ph.onclick = () => go(Placement);
   const dn = $('#domnew'); if (dn) dn.onclick = () => go(DomainHub);
 }
 Home.tab = 'home';
 
+// Mesajul de bun venit: la prima pornire și o singură dată pentru cine are deja aplicația
+function Welcome() {
+  setTitle('VV English');
+  view.innerHTML = `<div class="card"><div class="big-emoji center">👋</div><h2 class="center">${esc(WELCOME.title)}</h2>
+      ${WELCOME.text.map((p) => `<p>${p}</p>`).join('')}
+      <button id="ok" class="primary wide">Hai să începem</button></div>`;
+  $('#ok').onclick = () => { st0().welcomed = true; St.save(true); draw(); };
+}
+
+// Prima pornire: de unde încep?
+function StartChoice() {
+  setTitle('VV English');
+  view.innerHTML = `<div class="card"><h2>🧭 De unde începi?</h2>
+      <div class="modes">
+        <button class="mode" data-s="zero"><b>🌱 Încep de la zero</b><span>Pornești cu primul capitol din A1</span></button>
+        <button class="mode" data-s="test"><b>🧭 Fac testul de plasare</b><span>Știi deja ceva engleză? ${MIN_Q}–${MAX_Q} de întrebări, ~25 min, și afli nivelul tău</span></button>
+        <button class="mode" data-s="explore"><b>👀 Explorez singur aplicația</b><span>Te uiți liber prin ea; testul îl găsești oricând în Antrenament</span></button>
+      </div></div>`;
+  $$('[data-s]').forEach((b) => b.onclick = () => { st0().startAsked = b.dataset.s; St.save(true); draw(); });
+}
+
+// Prima pornire: când înveți? (un plan concret, cu oră și loc, se ține mai ușor)
+const HOURS_DAY = [7, 8, 9, 12, 13, 17, 18, 19, 20, 21, 22];
+const planText = () => { const st = st0(); return st.planOn ? `${st.remindHour ?? 19}:00${st.planWhere ? ' · ' + st.planWhere : ''}` : ''; };
+function PlanChoice() {
+  setTitle('VV English'); const st = st0();
+  view.innerHTML = `<div class="card form"><h2>🕗 Când vrei să înveți?</h2>
+      <p>Dacă hotărăști de pe acum ora și locul, îți va fi mai ușor să te ții de învățat.</p>
+      <label>Ora <select id="ph">${HOURS_DAY.map((h) => `<option value="${h}" ${h === 19 ? 'selected' : ''}>${h}:00</option>`).join('')}</select></label>
+      <label>Unde sau după ce? (opțional) <input id="pw" type="text" maxlength="60" placeholder="ex.: în autobuz, după cină"></label>
+      ${isNative ? '<label class="chk"><input id="pr" type="checkbox"> Trimite-mi o reamintire dacă n-am învățat în ziua aceea</label>' : ''}
+      <button id="ok" class="primary wide">Salvează planul</button>
+      <button id="skip" class="ghost wide">Sar peste</button>
+      <p class="muted small center">Poți schimba oricând din ⚙ Setări.</p></div>`;
+  const finish = () => {
+    st.planAsked = true; St.save(true); rescheduleReminders();
+    root(Home);
+    if (st.startAsked === 'zero') go(Chapter, CHAPTERS[0].id);
+    else if (st.startAsked === 'test') go(Placement);
+  };
+  $('#skip').onclick = finish;
+  $('#ok').onclick = async () => {
+    st.planOn = true; st.remindHour = +$('#ph').value; st.planWhere = $('#pw').value.trim();
+    if ($('#pr')?.checked) { st.remind = await reminderPermission(); if (!st.remind) toast('Notificările sunt oprite. Le poți permite din setările telefonului.'); }
+    finish();
+  };
+}
+
+// Nivel terminat (80%): se arată o dată, la următoarea vizită pe „Azi”
+function LevelDone(lv) {
+  setTitle(`Nivelul ${lv}`);
+  const s = St.S(); const p = levelProgress().find((x) => x.lv === lv); const up = LEVEL_ORDER[LEVEL_ORDER.indexOf(lv) + 1];
+  const mins = Object.values(s.days).reduce((a, d) => a + (d.time || 0), 0) / 60;
+  const active = Object.values(s.days).filter((d) => St.isActive(d) && !d.frozen).length;
+  view.innerHTML = `${confettiHTML()}<div class="card center"><div class="big-emoji">${LV_NAMES[lv]}</div><h2>Ai parcurs nivelul ${lv}!</h2>
+      <p>Ai ajuns aici în ${count(active, 'zi', 'zile')} de învățat.</p></div>
+    ${tilesHTML([[Gen.learnedWords().length, 'cuvinte învățate'], [LESSONS.filter((l) => s.lessons[l.id]?.done).length, 'lecții terminate'], [mins >= 120 ? `${Math.round(mins / 60)} h` : `${Math.round(mins)} min`, 'timp total'], [`${Math.round(p.tot * 100)}%`, `din nivelul ${lv}`]])}
+    ${EXAMS[lv] ? `<button id="ex" class="primary wide">🎓 Verifică-te: simulare ${esc(EXAMS[lv].name || lv)}</button>` : ''}
+    <button id="ok" class="${EXAMS[lv] ? 'ghost' : 'primary'} wide">${up ? `Mai departe spre ${up}` : 'Continuă'}</button>`;
+  const close = () => { s.game.party = ''; St.save(true); };
+  $('#ok').onclick = () => { close(); draw(); };
+  const ex = $('#ex'); if (ex) ex.onclick = () => { close(); go(ExamRun, lv); };
+}
+
+// Despre aplicație: cum o folosești, testul de plasare, cine a creat-o, sugestii
+function About() {
+  setTitle('Despre aplicație');
+  const pl = St.S().placement;
+  const info = `Versiunea ${APP_VERSION} · engleza ${VARIANT === 'US' ? 'americană' : 'britanică'} · nivelul ${currentLevel()}`;
+  view.innerHTML = `
+    <h3 class="sec">Cum folosești aplicația</h3>
+    ${HOWTO.map(([ic, t, x], i) => `<div class="card tip1"><h3>${i + 1}. ${ic} ${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}
+    <button class="step" id="tips"><span class="ic">💡</span><span class="st"><b>Cum înveți eficient</b><span class="muted">reguli de învățare, săptămâna-model, cât durează un nivel</span></span><span class="chev">›</span></button>
+    <h3 class="sec">Testul de plasare</h3>
+    <div class="card"><p>Dacă știi deja ceva engleză, testul îți arată de unde să începi. Are ${MIN_Q}–${MAX_Q} de întrebări (~25 min), care devin mai grele sau mai ușoare după cum răspunzi. La final vezi nivelul, punctele forte și ce ai de lucrat.</p>
+      <p class="muted small">Dacă nu știi un răspuns, alege „Nu știu”: ghicitul strică rezultatul.</p>
+      ${pl ? `<p>Ultimul tău rezultat: <b>${pl.level === '< A1' ? 'sub A1' : esc(pl.level)}</b> (${new Date(pl.date).toLocaleDateString('ro-RO')})</p>` : ''}
+      <button id="plc" class="primary wide">${pl ? 'Refă testul' : 'Fă testul de plasare'}</button></div>
+    <h3 class="sec">Sugestii și contact</h3>
+    <div class="card"><p>Ai găsit o greșeală, ai o idee sau îți trebuie un modul anume? Scrie-mi.</p>
+      <div class="modes">${[['💡', 'sugestie', 'Trimite o sugestie'], ['🐞', 'greșeală', 'Semnalează o greșeală'], ['🧩', 'modul nou', 'Cere un modul nou']].map(([ic, k, t]) => `<a class="mode" href="${esc(feedbackLink(CONTACT, k, info))}" target="_blank" rel="noopener"><b>${ic} ${t}</b></a>`).join('')}</div>
+      ${CONTACT.email ? `<div class="row-sb mailrow"><b>${esc(CONTACT.email)}</b><button id="cpm" class="ghost small">Copiază adresa</button></div>
+      <p class="muted small">Se deschide aplicația ta de email. Versiunea și nivelul sunt completate deja, ca să înțeleg mai ușor problema.</p>` : '<p class="muted small">Se deschide GitHub; ai nevoie de un cont gratuit.</p>'}</div>
+    <h3 class="sec">Cine a creat-o</h3>
+    <div class="card">${WELCOME.text.slice(0, 1).map((p) => `<p>${p}</p>`).join('')}<p>— Victor</p>
+      <p class="muted small">VV English ${APP_VERSION} · ${WORDS.length} cuvinte · ${LESSONS.length} lecții. Progresul tău rămâne doar pe telefon; fă din când în când un backup din ⚙ Setări.</p></div>`;
+  $('#tips').onclick = () => go(LearnTips);
+  $('#plc').onclick = () => go(Placement);
+  const cp = $('#cpm'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(CONTACT.email); toast('✅ Adresa a fost copiată'); } catch (e) { toast('Ține apăsat pe adresă ca s-o copiezi'); } };
+}
+About.tab = 'home';
+
 // Prima pornire: engleza britanică sau americană?
 function VariantChoice() {
   setTitle('VV English');
-  view.innerHTML = `<div class="card center"><div class="big-emoji">👋</div><h2>Bine ai venit!</h2>
-      <p>Ce engleză vrei să înveți?</p>
+  view.innerHTML = `<div class="card center"><h2>Ce engleză vrei să înveți?</h2>
       <div class="modes">
         <button class="mode" data-v="GB"><b>🇬🇧 Britanică (UK)</b><span>colour, flat, holiday · voce en-GB · ca la examenele Cambridge</span></button>
         <button class="mode" data-v="US"><b>🇺🇸 Americană (US)</b><span>color, apartment, vacation · voce en-US</span></button>
@@ -1493,9 +1606,21 @@ async function ChapterTest(id) {
   const all = St.S().chapters || (St.S().chapters = {});
   const prev = all[id] || {};
   all[id] = { best: Math.max(prev.best || 0, score), last: score, t: Date.now() };
-  if (score >= 0.8) St.bonusOnce('ch:' + id, 30, 'test de capitol trecut');
+  const passed = score >= 0.8;
+  if (passed) St.bonusOnce('ch:' + id, 30, 'test de capitol trecut');
   St.save();
-  await finishWithEnd(tok, sum, { title: `Test: ${ch.title}`, note: score >= 0.8 ? 'Capitol stăpânit! 🎉' : 'Repetă vocabularul și lecțiile capitolului, apoi refă testul.' });
+  const cs = chStats(ch); const lp = levelProgress().find((l) => l.lv === ch.level); const nx = CHAPTERS[CHAPTERS.indexOf(ch) + 1];
+  const weak = [...new Set(sum.mist.map((m) => m.it.rule).filter((x) => LESSON[x]))].slice(0, 3);
+  await finishWithEnd(tok, sum, {
+    title: passed ? 'Capitol trecut!' : `Test: ${ch.title}`, party: passed && (prev.best || 0) < 0.8,
+    cmp: compareScore(score, prev.last, prev.best),
+    note: passed ? `${ch.icon || ''} ${esc(ch.title)}` : 'Capitolul e trecut de la 80%. Greșelile de mai jos îți arată ce să repeți.',
+    extra: passed ? `<div class="card"><h3>Acum poți:</h3><ul class="goals">${ch.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>
+      ${tilesHTML([[`${cs.learned}/${cs.words}`, 'cuvinte din capitol'], [`${cs.lesDone}/${cs.les}`, 'lecții din capitol'], [Gen.learnedWords().length, 'cuvinte învățate în total'], [`${Math.round(lp.tot * 100)}%`, `din nivelul ${ch.level}`]])}`
+      : weak.length ? `<div class="card"><h3>De repetat</h3><ul class="goals">${weak.map((x) => `<li>${esc(ruleTitle(x))}</li>`).join('')}</ul></div>` : '',
+    next: passed ? (nx ? { label: `Capitolul următor: ${nx.title} ›`, run: () => { back(); go(Chapter, nx.id); } } : null)
+      : weak.length ? { label: `📘 Repetă lecția: ${ruleTitle(weak[0])}`, run: () => go(Lesson, weak[0]) } : { label: '🃏 Repetă cuvintele capitolului', run: () => go(DeckRun, shuffle(words).slice(0, 30).map((w) => w.id)) },
+  });
 }
 ChapterTest.tab = 'lessons';
 
@@ -1853,17 +1978,23 @@ async function ExamRun(level) {
   stopExamClock();
   const vals = Object.values(sec); const total = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
   const pass = vals.every((v) => v >= 60);
+  const before = (St.S().exams || []).filter((e) => e.level === level); const last = before[before.length - 1];
+  const bw = bestAndWorst(sec);
+  const fix = { reading: () => go(TextList, level), listening: () => go(TextList, level), use: () => go(Targeted, null), writing: () => go(WritingList) };
   (St.S().exams || (St.S().exams = [])).push({ level, date: Date.now(), sec, total, pass, mins });
   St.bonusOnce('exam:' + level, pass ? 70 : 40, pass ? 'examen promovat' : 'examen terminat');
   St.today().steps.text = 1; St.save();
-  await screen(tok, `<div class="card center"><div class="big-emoji">${pass ? '🏆' : '💪'}</div>
+  const ans = await screen(tok, `${pass && !before.some((e) => e.pass) ? confettiHTML() : ''}<div class="card center"><div class="big-emoji">${pass ? '🏆' : '💪'}</div>
       <h2>${pass ? 'Promovat!' : 'Încă nu — dar ești pe drum'}</h2><div class="score">${total}%</div>
-      <div class="muted">${mins} min (recomandat ${X.mins})</div></div>
+      <div class="muted">${mins} min (recomandat ${X.mins})</div>
+      ${last ? `<p class="cmp">${esc(compareScore(total / 100, last.total / 100, Math.max(...before.map((e) => e.total)) / 100))}</p>` : ''}
+      <p>Cel mai bine: <b>${EX_SECT[bw.best]}</b> (${sec[bw.best]}%).${sec[bw.worst] < sec[bw.best] ? ` De lucrat: <b>${EX_SECT[bw.worst]}</b> (${sec[bw.worst]}%).` : ''}</p></div>
     <div class="card">${Object.entries(sec).map(([k, v]) => `<div class="row-line"><span>${EX_SECT[k]}</span><b class="${v >= 60 ? 'okc' : 'badc'}">${v}% ${v >= 60 ? '✅' : '❌'}</b></div><div class="bar thin"><i style="width:${v}%"></i></div>`).join('')}
       <p class="muted small">În simulare: promovat cu minimum 60% pe fiecare parte.</p></div>
     ${all.mist.length ? `<div class="card"><h3>Greșeli (${all.mist.length})</h3>${all.mist.slice(0, 25).map((m) => `<div class="mist"><div class="muted">${esc(strip(m.it.q))}</div><div><s>${esc(m.given || '—')}</s> → <b>${esc(m.it.a[0])}</b></div></div>`).join('')}</div>` : ''}
-    <button id="fin" class="primary wide">Gata</button>`, (done) => { $('#fin').onclick = () => done(); });
-  back();
+    <button id="fix" class="primary wide">Exersează: ${EX_SECT[bw.worst]}</button>
+    <button id="fin" class="ghost wide">Gata</button>`, (done) => { $('#fin').onclick = () => done(); $('#fix').onclick = () => done('fix'); });
+  back(); if (ans === 'fix') fix[bw.worst]();
 }
 ExamRun.tab = 'lessons';
 
@@ -2096,11 +2227,13 @@ async function Placement() {
   const R = P.result();
   const lvLabel = R.level === '< A1' ? 'începător (sub A1)' : R.level;
   const weakTxt = R.weak.map((k) => PL_SKILLS[k]).join(', ');
+  const old = St.S().placement; const lvName = (l) => (l === '< A1' ? 'sub A1' : l); const ix = (l) => LEVEL_ORDER.indexOf(l);
   St.S().placement = { date: Date.now(), level: R.level, close: R.close, theta: R.theta, n: R.n, weak: R.weak, nextUp: R.nextUp, strong: R.strong, res: Object.fromEntries(Object.entries(R.per).map(([l, p]) => [l, Math.round(100 * p.ok / p.n)])), start: R.start };
   St.save();
   const lv = ['A1', 'A2', 'B1', 'B2', 'C1'].filter((l) => R.per[l]);
-  await screen(tok, `<div class="card center"><div class="big-emoji">🧭</div>
+  await screen(tok, `${old && ix(R.level) > ix(old.level) ? confettiHTML() : ''}<div class="card center"><div class="big-emoji">🧭</div>
       <h2>Nivelul tău: ${lvLabel}</h2>
+      ${old ? `<p class="cmp">${ix(R.level) > ix(old.level) ? `📈 Data trecută (${new Date(old.date).toLocaleDateString('ro-RO')}) aveai ${lvName(old.level)}. Ai urcat!` : `Data trecută (${new Date(old.date).toLocaleDateString('ro-RO')}): ${lvName(old.level)}.`}</p>` : ''}
       ${R.close ? `<p><b>Aproape de ${R.close}</b> — încă puțin și treci la nivelul următor.</p>` : ''}
       ${weakTxt ? `<p class="muted">${R.level !== '< A1' ? R.level : 'Începător'}, slab la ${esc(weakTxt)}</p>` : ''}
       <p class="muted small">${R.n} întrebări</p></div>
@@ -2613,8 +2746,14 @@ async function LessonEx(id) {
   if (score >= 0.7) St.bonusOnce('les:' + id, score >= 0.9 ? 25 : 15, 'lecție terminată');
   St.today().steps.lesson = id;
   St.save();
+  const ch = CHAPTERS.find((c) => c.lessons.includes(id));
+  const nl = ch?.lessons.find((x) => LESSON[x] && !St.S().lessons[x]?.done);
   await finishWithEnd(tok, sum, {
     title: l.title,
+    cmp: compareScore(score, prev.last, prev.best),
+    next: score < 0.7 ? { label: '📘 Recitește teoria', run: () => {} }
+      : nl ? { label: `Lecția următoare: ${LESSON[nl].title} ›`, run: () => { back(); go(Lesson, nl); } }
+        : ch ? { label: '🏁 Testul de capitol ›', run: () => { back(); go(ChapterTest, ch.id); } } : null,
     note: score >= 0.7 ? 'Lecție trecută! Exercițiile vor reveni la „Repetă gramatica”, ca regula să se fixeze.' : 'Sub 70% — recitește teoria și refă exercițiile. Greșelile revin la antrenamentul țintit.',
   });
 }
@@ -3111,6 +3250,7 @@ function Settings() {
   setTitle('Setări');
   const st = St.settings();
   view.innerHTML = `
+    <button class="step" id="about"><span class="ic">ℹ️</span><span class="st"><b>Despre aplicație</b><span class="muted">cum o folosești, testul de plasare, sugestii și contact</span></span><span class="chev">›</span></button>
     <div class="card form">
       <h3>Învățare</h3>
       <label>Cuvinte noi pe zi <input id="npd" type="number" min="5" max="80" value="${st.newPerDay}"></label>
@@ -3150,10 +3290,11 @@ function Settings() {
       <p class="muted small">Cheia rămâne doar pe telefon (în datele aplicației).</p>
     </div>
     <div class="card form">
-      <h3>Reamintire zilnică</h3>
+      <h3>Planul și reamintirea zilnică</h3>
+      <label>Unde sau după ce înveți <input id="pwh" type="text" maxlength="60" value="${esc(st.planWhere || '')}" placeholder="ex.: în autobuz, după cină"></label>
+      <label>Ora <select id="remh">${HOURS_DAY.map((h) => `<option value="${h}" ${h === (st.remindHour ?? 19) ? 'selected' : ''}>${h}:00</option>`).join('')}</select></label>
       ${isNative ? `<label class="chk"><input id="rem" type="checkbox" ${st.remind ? 'checked' : ''}> Trimite-mi o notificare dacă n-am învățat azi</label>
-      <label>Ora <select id="remh">${[7, 8, 9, 12, 13, 17, 18, 19, 20, 21, 22].map((h) => `<option value="${h}" ${h === (st.remindHour ?? 19) ? 'selected' : ''}>${h}:00</option>`).join('')}</select></label>
-      <p class="muted small" id="remres"></p>` : '<p class="muted small">Disponibil în aplicația Android.</p>'}
+      <p class="muted small" id="remres"></p>` : '<p class="muted small">Reamintirile sunt disponibile în aplicația Android.</p>'}
     </div>
     <div class="card form">
       <h3>Backup progres</h3>
@@ -3206,8 +3347,10 @@ function Settings() {
       if (st.remind) { rescheduleReminders(); $('#remres').textContent = `✅ Reamintire zilnică la ${st.remindHour ?? 19}:00 (doar în zilele în care n-ai învățat încă).`; }
       else { scheduleReminders({ off: true }); $('#remres').textContent = 'Reamintirile sunt oprite.'; }
     };
-    $('#remh').onchange = (e) => { st.remindHour = +e.target.value; St.save(); rescheduleReminders(); };
   }
+  $('#remh').onchange = (e) => { st.remindHour = +e.target.value; st.planOn = true; St.save(); rescheduleReminders(); };
+  $('#pwh').oninput = (e) => { st.planWhere = e.target.value.trim(); st.planOn = true; St.save(); };
+  $('#about').onclick = () => go(About);
   $('#reset').onclick = () => { if (confirm('Sigur ștergi TOT progresul? Nu se poate anula.') && confirm('Ultima confirmare: ștergi tot?')) { St.resetAll(); root(Home); } };
 }
 
@@ -3504,7 +3647,7 @@ function badgeDefs() {
 }
 function checkBadges(silent) {
   const g = St.S().game; const fresh = [];
-  for (const b of badgeDefs()) if (b.ok && !g.badges[b.id]) { g.badges[b.id] = Date.now(); fresh.push(b); }
+  for (const b of badgeDefs()) if (b.ok && !g.badges[b.id]) { g.badges[b.id] = Date.now(); fresh.push(b); if (!silent && b.id.startsWith('lv')) g.party = b.id.slice(2); }
   if (fresh.length) { St.save(); if (!silent) setTimeout(() => toast(`🏅 Insignă nouă: ${fresh.map((b) => b.ic + ' ' + b.name).join(', ')}`), 1600); }
 }
 function updateHud() {
@@ -3567,7 +3710,7 @@ Rewards.tab = 'stats';
 function rescheduleReminders() {
   const st = St.settings(); if (!st.remind) return;
   clearTimeout(rescheduleReminders.t);
-  rescheduleReminders.t = setTimeout(() => scheduleReminders({ hour: st.remindHour ?? 19, streak: St.streak(), doneToday: St.isActive(St.today()) }), 1500);
+  rescheduleReminders.t = setTimeout(() => scheduleReminders({ hour: st.remindHour ?? 19, streak: St.streak(), doneToday: St.isActive(St.today()), where: st.planWhere }), 1500);
 }
 
 // ---------------------------------------------------------------- pornire
