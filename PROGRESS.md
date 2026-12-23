@@ -127,6 +127,11 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 ## 1.0.19 — sugestii pe email
 - `CONTACT.email` = vv.apps.2027@gmail.com (adresa publică aleasă de Victor); butoanele din „Despre aplicație” deschid emailul.
 
+## 1.0.20 — backup și restaurare prin fișier
+- Setări → „Backup progres”: „Salvează în fișier” (Android: fereastra de salvare a sistemului, prin pluginul local `plugins/backup-file`; browser: descărcare) și „Restaurează din fișier” (`<input type="file">`). Confirmarea arată ce e în backup și ce e acum în aplicație.
+- Fișierul: `{app, version, savedAt, state}`, fără cheia AI. `St.readBackup` acceptă și textul vechi (starea direct); lipirea textului a rămas într-o secțiune pliată.
+- Pluginul are două apeluri (`createFile`, apoi `write`): datele mari nu au voie în apelul care deschide o activitate.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.

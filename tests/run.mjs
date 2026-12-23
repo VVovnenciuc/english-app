@@ -395,5 +395,27 @@ console.log(`Generate OK: ${gens.length}`);
   eq(M.feedbackLink({ email: 'a@b.c' }, 'greșeală', 'v1 & A1'), 'mailto:a@b.c?subject=VV%20English%20%E2%80%93%20gre%C8%99eal%C4%83&body=%0A%0A%0A%E2%80%94%0Av1%20%26%20A1', 'mailto');
   if (HOWTO.length !== 5 || !WELCOME.title || !(CONTACT.email || CONTACT.issues)) err('about: conținut lipsă');
 }
+// backup: fișier nou, text vechi, fișiere greșite
+{
+  const throws = (t) => { try { St.readBackup(t); return false; } catch (e) { return true; } };
+  St.resetAll(); St.setCard('x:1', { reps: 3 }); St.S().game.xp = 77; St.settings().aiKey = 'cheie-secreta'; St.settings().variant = 'US';
+  const legacy = JSON.stringify(St.S()); const file = St.exportData('1.0.20');
+  if (file.includes('cheie-secreta')) err('backup: cheia AI a ajuns în fișier');
+  if (St.settings().aiKey !== 'cheie-secreta') err('backup: exportul a șters cheia din aplicație');
+  const info = St.readBackup('\uFEFF' + file); if (info.words !== 1 || info.xp !== 77 || !info.savedAt) err('backup: rezumat greșit');
+  St.importData(file); if (St.settings().aiKey !== 'cheie-secreta') err('backup: restaurarea a șters cheia din aplicație');
+  for (const [n, t] of [['fișier', file], ['text vechi', legacy]]) {
+    St.resetAll(); St.importData(t);
+    if (St.S().cards['x:1']?.reps !== 3 || St.S().game.xp !== 77 || St.settings().variant !== 'US' || St.S().app || St.S().state) err(`backup: restaurare din ${n}`);
+  }
+  const before = JSON.stringify(St.S());
+  for (const t of ['', 'abc', 'null', '[]', '{}', '{"cards":[]}', '{"cards":{},"days":5}', file.slice(0, -20), JSON.stringify({ app: 'alta', state: { cards: {} } })]) {
+    if (!throws(t)) err(`backup: acceptat greșit: ${t.slice(0, 30)}`);
+    try { St.importData(t); } catch (e) { /* așteptat */ }
+  }
+  if (JSON.stringify(St.S()) !== before) err('backup: un fișier greșit a schimbat progresul');
+  if (St.backupName(new Date(2026, 0, 5).getTime()) !== 'VV-English-backup-2026-01-05.json') err('backup: numele fișierului');
+  St.resetAll();
+}
 console.log(fail ? `\n${fail} ERORI` : '\n✅ Toate testele au trecut', warn ? `(${warn} avertismente, V=1 pentru detalii)` : '');
 process.exit(fail ? 1 : 0);

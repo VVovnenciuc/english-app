@@ -148,11 +148,30 @@ export function levelOf(xp) {
   return { n, cur: xp - base, need: 100 * n };
 }
 
-export function exportData() { return JSON.stringify(state); }
+// ---------------------------------------------------------------- backup
+const APP_ID = 'com.vvlearn.english';
+const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+export const backupName = (t = Date.now()) => `VV-English-backup-${dayKey(t)}.json`;
+// conținutul fișierului de backup; cheia AI nu se scrie în fișier (poate ajunge pe Drive, e-mail…)
+export function exportData(version = '') {
+  const { aiKey, ...rest } = state.settings;
+  return JSON.stringify({ app: APP_ID, version, savedAt: Date.now(), state: { ...state, settings: rest } });
+}
+// citește un backup fără să schimbe nimic: fișierul nou ({app, savedAt, state}) sau textul vechi (starea direct)
+export function readBackup(txt) {
+  let data;
+  try { data = JSON.parse(String(txt).replace(/^\uFEFF/, '').trim()); } catch (e) { throw new Error('Acesta nu e un backup VV English sau fișierul e incomplet.'); }
+  if (isObj(data) && data.app && data.app !== APP_ID) throw new Error('Backupul e din altă aplicație.');
+  const st = isObj(data) && data.app ? data.state : data;
+  const ok = isObj(st) && isObj(st.cards) && ['rules', 'lessons', 'chapters', 'days', 'game', 'settings'].every((k) => st[k] === undefined || isObj(st[k])) && (st.mistakes === undefined || Array.isArray(st.mistakes));
+  if (!ok) throw new Error('Acesta nu e un backup VV English.');
+  return { state: st, savedAt: (data.app && data.savedAt) || 0, words: Object.keys(st.cards).length, xp: st.game?.xp || 0, days: Object.values(st.days || {}).filter(isActive).length };
+}
 export function importData(txt) {
-  const data = JSON.parse(txt);
-  if (!data || typeof data !== 'object' || !data.cards) throw new Error('Fișier invalid');
+  const { state: data } = readBackup(txt);
+  const key = state.settings.aiKey;
   state = merge(structuredClone(DEFAULTS), data);
+  if (!state.settings.aiKey) state.settings.aiKey = key;
   save(true);
 }
 export function resetAll() { state = structuredClone(DEFAULTS); save(true); }
