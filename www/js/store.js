@@ -159,8 +159,9 @@ export function exportData(version = '') {
 }
 // citește un backup fără să schimbe nimic: fișierul nou ({app, savedAt, state}) sau textul vechi (starea direct)
 export function readBackup(txt) {
-  let data;
-  try { data = JSON.parse(String(txt).replace(/^\uFEFF/, '').trim()); } catch (e) { throw new Error('Acesta nu e un backup VV English sau fișierul e incomplet.'); }
+  let data; const t = String(txt).replace(/^\uFEFF/, '').trim();
+  if (!t) throw new Error('Telefonul a dat aplicației un fișier gol. Dacă e în Drive, descarcă-l întâi pe telefon.');
+  try { data = JSON.parse(t); } catch (e) { throw new Error(`Acesta nu e un backup VV English sau fișierul e incomplet (am citit ${t.length} de caractere${t[0] === '{' ? '' : ', alt tip de fișier'}).`); }
   if (isObj(data) && data.app && data.app !== APP_ID) throw new Error('Backupul e din altă aplicație.');
   const st = isObj(data) && data.app ? data.state : data;
   const ok = isObj(st) && isObj(st.cards) && ['rules', 'lessons', 'chapters', 'days', 'game', 'settings'].every((k) => st[k] === undefined || isObj(st[k])) && (st.mistakes === undefined || Array.isArray(st.mistakes));

@@ -138,6 +138,11 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - **Azi**: sfatul se schimbă la fiecare deschidere a paginii (`state.tipN`, pe rând).
 - **Backup**: conține toată starea, deci tot istoricul (verificat prin test); confirmarea arată și zilele de învățare.
 
+## 1.0.22 — restaurarea din fișier, prin selectorul Android
+- Victor a raportat că restaurarea din fișier nu merge pe telefon; aplicația spunea „nu e un backup… sau fișierul e incomplet”, deși fișierul era bun, deci WebView-ul i-a dat un conținut gol sau trunchiat (deducție, nereprodusă fără telefon). Eroarea spune acum câte caractere s-au citit. Alegerea și citirea fișierului trec acum prin plugin (`openFile`, ACTION_OPEN_DOCUMENT), nu prin `<input type="file">` din WebView; acesta rămâne pentru browser.
+- Confirmarea e în pagină, nu în `confirm()`; orice eroare sau renunțare se vede sub butoane.
+- Dacă Android închide aplicația în timpul alegerii, rezultatul e reluat la pornire (`appRestoredResult`).
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.

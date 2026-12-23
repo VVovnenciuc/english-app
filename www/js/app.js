@@ -4,7 +4,7 @@ import { check, grade, dictCheck } from './check.js';
 import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, lessonItems, COLLOCATIONS, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL, PHRASAL, MINI, POS, irregularPlural, answersOf, ROLEPLAYS, SPEAKING, PLACEMENT, PL_SKILLS, DOM_WORDS } from './data.js';
 import { createPlacement, MIN_Q, MAX_Q } from './placement.js';
 import { VARIANT } from './variant.js';
-import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission, canListen, listen, stopListening, saveFile } from './native.js';
+import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission, canListen, listen, stopListening, saveFile, openFile, onRestoredFile } from './native.js';
 import { compareSpeech } from './speech.js';
 import { TIPS, WEEK, HOURS } from '../data/tips.js';
 import { CONTACT, WELCOME, HOWTO } from '../data/about.js';
@@ -3248,7 +3248,7 @@ function Stats() {
 Stats.tab = 'stats';
 
 // ---------------------------------------------------------------- SETĂRI
-function Settings() {
+function Settings(restoredText = null) {
   setTitle('Setări');
   const st = St.settings();
   view.innerHTML = `
@@ -3302,8 +3302,7 @@ function Settings() {
       <h3>Backup progres</h3>
       <p class="muted small">Backup-ul include tot istoricul învățării: cuvintele și repetările lor, lecțiile, testele, greșelile, statisticile pe zile, ⭐ ${St.S().game.xp} puncte, seria, protecțiile 🧊 și insignele.</p>
       <div class="row"><button id="exp" class="primary">💾 Salvează în fișier</button><button id="imp" class="ghost">📂 Restaurează din fișier</button></div>
-      <input id="bkf" type="file" hidden>
-      <div id="bkres" class="muted small"></div>
+      <div id="bkres"></div>
       <p class="muted small">Alegi unde se salvează: pe telefon sau în Google Drive. Pe un telefon nou, instalezi aplicația și alegi același fișier. Cheia Profesorului AI nu se pune în fișier.</p>
       <details><summary class="muted small">Am un backup vechi, copiat ca text</summary>
         <textarea id="bk" rows="4" placeholder="Lipește aici textul"></textarea>
@@ -3341,21 +3340,28 @@ function Settings() {
     catch (err) { bkMsg('❌ ' + err.message); }
     b.disabled = false;
   };
+  // Confirmarea apare în pagină, sub butoane: ce e în fișier, ce e acum, apoi înlocuirea.
   const restore = (txt) => {
-    try {
-      const b = St.readBackup(txt); const cur = St.S();
-      const line = (w, xp, d) => `${count(w, 'cuvânt', 'cuvinte')}, ${count(xp, 'punct', 'puncte')}, ${count(d, 'zi', 'zile')} de învățare`;
-      if (!confirm(`Backup${b.savedAt ? ' din ' + new Date(b.savedAt).toLocaleString('ro-RO', { dateStyle: 'long', timeStyle: 'short' }) : ''}: ${line(b.words, b.xp, b.days)}.\nAcum în aplicație: ${line(Object.keys(cur.cards).length, cur.game.xp, Object.values(cur.days).filter(St.isActive).length)}.\n\nÎnlocuiești progresul actual cu cel din backup?`)) return;
-      St.importData(txt);
+    let b; try { b = St.readBackup(txt); } catch (err) { bkMsg('❌ ' + err.message); return; }
+    const cur = St.S(); const line = (w, xp, d) => `${count(w, 'cuvânt', 'cuvinte')}, ${count(xp, 'punct', 'puncte')}, ${count(d, 'zi', 'zile')} de învățare`;
+    $('#bkres').innerHTML = `<div class="tip"><p><b>Backup${b.savedAt ? ' din ' + new Date(b.savedAt).toLocaleString('ro-RO', { dateStyle: 'long', timeStyle: 'short' }) : ''}</b><br>${line(b.words, b.xp, b.days)}</p>
+      <p><b>Acum în aplicație</b><br>${line(Object.keys(cur.cards).length, cur.game.xp, Object.values(cur.days).filter(St.isActive).length)}</p>
+      <p>Progresul de acum va fi înlocuit cu cel din backup.</p>
+      <button id="bkyes" class="primary wide">Restaurează backupul</button><button id="bkno" class="ghost wide">Renunță</button></div>`;
+    $('#bkres').scrollIntoView({ block: 'center' });
+    $('#bkno').onclick = () => bkMsg('Nu s-a schimbat nimic.');
+    $('#bkyes').onclick = () => {
+      try { St.importData(txt); } catch (err) { bkMsg('❌ ' + err.message); return; }
       sessionStorage.setItem('restored', '1'); location.reload(); // repornire: varianta UK/US și reamintirile vin din backup
-    } catch (err) { bkMsg('❌ ' + err.message); }
+    };
   };
-  $('#imp').onclick = () => $('#bkf').click();
-  $('#bkf').onchange = async (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    let txt; try { txt = await f.text(); } catch (err) { bkMsg('❌ Fișierul nu a putut fi citit.'); return; } finally { e.target.value = ''; }
-    restore(txt);
+  $('#imp').onclick = async (e) => {
+    const b = e.currentTarget; b.disabled = true; bkMsg('Alege fișierul VV-English-backup-….json');
+    try { const t = await openFile(); if (t === null) bkMsg('Nu ai ales niciun fișier.'); else restore(t); }
+    catch (err) { bkMsg('❌ ' + err.message); }
+    b.disabled = false;
   };
+  if (restoredText) restore(restoredText);
   $('#impt').onclick = () => { const t = $('#bk').value.trim(); if (t) restore(t); else bkMsg('Lipește întâi textul backupului.'); };
   const rem = $('#rem');
   if (rem) {
@@ -3767,3 +3773,4 @@ onBackButton(() => {
 });
 root(Home);
 if (sessionStorage.getItem('restored')) { sessionStorage.removeItem('restored'); toast(`✅ Progres restaurat: ⭐ ${St.S().game.xp} puncte, 🔥 serie ${St.streak()}`); }
+onRestoredFile({ opened: (t) => go(Settings, t), failed: (m) => toast('❌ ' + m), created: () => { toast('✅ Backup salvat'); return St.exportData(APP_VERSION); } });

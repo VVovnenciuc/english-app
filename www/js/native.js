@@ -73,7 +73,7 @@ export async function scheduleReminders({ hour = 19, streak = 0, doneToday = fal
 }
 
 // ---- backup: salvează textul într-un fișier. Android: fereastra „Salvează ca” (Descărcări, Drive…); browser: descărcare.
-// Întoarce false dacă utilizatorul a renunțat. Restaurarea folosește <input type="file">.
+// Întoarce false dacă utilizatorul a renunțat.
 const BF = isNative ? registerPlugin('BackupFile') : null;
 export async function saveFile(name, data) {
   if (BF) {
@@ -85,6 +85,33 @@ export async function saveFile(name, data) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name;
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   return true;
+}
+
+// Alege un fișier și întoarce textul lui; null = utilizatorul a renunțat. Android: selectorul de documente (nu cel al WebView-ului).
+export async function openFile() {
+  if (BF) {
+    try { const r = await BF.openFile(); return typeof r.text === 'string' ? r.text : null; }
+    catch (e) { if (e.code !== 'NO_PICKER') throw e; }
+  }
+  return new Promise((resolve, reject) => {
+    const i = document.createElement('input'); i.type = 'file'; i.hidden = true; document.body.appendChild(i);
+    const end = (fn, v) => { i.remove(); fn(v); };
+    i.oncancel = () => end(resolve, null);
+    i.onchange = () => { const f = i.files[0]; if (!f) end(resolve, null); else f.text().then((t) => end(resolve, t), () => end(reject, new Error('Fișierul nu a putut fi citit.'))); };
+    i.click();
+  });
+}
+// Android poate închide aplicația cât timp alegi fișierul; rezultatul vine atunci la repornire.
+export function onRestoredFile({ opened, failed, created }) {
+  if (!App || !BF) return;
+  App.addListener('appRestoredResult', async (r) => {
+    if (r.pluginId !== 'BackupFile') return;
+    if (r.success === false) { failed((r.error && r.error.message) || 'Fișierul nu a putut fi folosit.'); return; }
+    if (r.methodName === 'openFile' && r.data && typeof r.data.text === 'string') opened(r.data.text);
+    if (r.methodName === 'createFile' && r.data && r.data.uri) {
+      try { await BF.write({ uri: r.data.uri, data: created() }); } catch (e) { failed(e.message); }
+    }
+  });
 }
 
 // ---- recunoaștere vocală (microfon): plugin nativ pe Android, Web Speech API în browser
