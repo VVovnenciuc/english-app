@@ -1,16 +1,19 @@
 // Încărcarea și indexarea conținutului (vocabular, lecții, verbe). Engleză GB/US: vezi variant.js.
-import { VOCAB_SOURCES, LESSON_SOURCES, EXTRA_SOURCES, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS } from '../data/index.js';
-import { V, alts, localize } from './variant.js';
+import { VOCAB_SOURCES, LESSON_SOURCES, EXTRA_SOURCES, LEVELS, CHAPTERS, TEXTS, EXAMS as EXAM_TESTS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS } from '../data/index.js';
+import { V, VARIANT, alts, localize } from './variant.js';
 import { parseExtra } from './extra.js';
 import { ROLEPLAYS, SPEAKING } from '../data/speaking.js';
 import { anOf } from './check.js';
 import { DOMAINS } from '../data/domains.js';
 import { PLACEMENT, SKILLS as PL_SKILLS } from '../data/placement.js';
+import IPA_TEXT from '../data/ipa.js';
 
-localize(LESSON_SOURCES); localize(CHAPTERS); localize(TEXTS); localize(EXAMS); localize(WRITING);
+localize(LESSON_SOURCES); localize(CHAPTERS); localize(TEXTS); localize(EXAM_TESTS); localize(WRITING);
 localize(FRIENDS); localize(TRAP_LESSONS); localize(CULTURE); localize(PRON); localize(PHRASAL); localize(MINI); localize(COLLOCATIONS); localize(ROLEPLAYS); localize(SPEAKING); localize(PLACEMENT);
 export { PLACEMENT, PL_SKILLS };
-export { LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS, ROLEPLAYS, SPEAKING };
+// EXAM_TESTS[nivel] = simulările; EXAMS[nivel] = prima (numele și durata sunt aceleași la toate)
+export const EXAMS = Object.fromEntries(Object.entries(EXAM_TESTS).map(([lv, l]) => [lv, l[0]]));
+export { LEVELS, CHAPTERS, TEXTS, EXAM_TESTS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS, ROLEPLAYS, SPEAKING };
 
 export const WORDS = [];
 export const WORD = {};
@@ -63,6 +66,15 @@ for (const src of VOCAB_SOURCES) {
     if (!ws.length) DOM_MISSING.push(`${dom}: ${x}`);
     ws.forEach((w) => { if (!w.doms.includes(dom)) w.doms.push(dom); });
   }
+}
+// Transcrierea fonetică (data/ipa.js, generat de tools/ipa.py), în varianta aleasă: w.ipa
+{
+  const ipa = new Map();
+  for (const line of IPA_TEXT.split('\n')) {
+    const [gb, us, pos, pgb, pus] = line.split('|');
+    ipa.set(`${VARIANT === 'US' ? us || gb : gb}|${pos}`, VARIANT === 'US' ? pus || pgb : pgb);
+  }
+  WORDS.forEach((w) => { w.ipa = ipa.get(`${w.en}|${w.pos}`) || ipa.get(`${w.en}|`) || ''; });
 }
 export const DOM_WORDS = Object.fromEntries(DOMAINS.map((d) => [d.id, WORDS.filter((w) => w.doms.includes(d.id))]));
 

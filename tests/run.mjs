@@ -1,7 +1,7 @@
 // Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
 globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
 globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
-const { WORDS, LESSONS, GITEM, POS, pluralOf, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS, ROLEPLAYS, SPEAKING, DOM_WORDS, DOM_MISSING } = await import('../www/js/data.js');
+const { WORDS, LESSONS, GITEM, POS, pluralOf, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, EXAM_TESTS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS, ROLEPLAYS, SPEAKING, DOM_WORDS, DOM_MISSING } = await import('../www/js/data.js');
 const D = await import('../www/js/domains.js');
 const { schedule, retrievability } = await import('../www/js/fsrs.js');
 const { check, dictCheck, norm } = await import('../www/js/check.js');
@@ -23,6 +23,8 @@ for (const w of WORDS) {
 }
 const dupEn = {}; WORDS.forEach((w) => { const k = w.en.toLowerCase() + '|' + w.pos; (dupEn[k] ||= []).push(w.dom || 'general'); });
 Object.entries(dupEn).filter(([, v]) => v.length > 1).forEach(([k, v]) => wrn(`cuvânt repetat: ${k} (${v})`));
+const noIpa = WORDS.filter((w) => !w.ipa); if (noIpa.length) err(`cuvinte fără transcriere (rulează tools/ipa.py): ${noIpa.slice(0, 10).map((w) => w.en).join(', ')}`);
+const badIpa = WORDS.filter((w) => /[^a-zæɑɒɔəɜɪʊʌθðʃʒŋɡːˈˌ\u0303 ]/.test(w.ipa) || /[ˈˌ]($|[ ˈˌ])/.test(w.ipa)); if (badIpa.length) err(`transcriere cu semne greșite: ${badIpa.slice(0, 10).map((w) => `${w.en} /${w.ipa}/`).join(', ')}`);
 const cz = WORDS.filter((w) => clozeOf(w)).length;
 const noEx2 = WORDS.filter((w) => !w.ex2 || !w.ex2Ro);
 if (noEx2.length) err(`${noEx2.length} cuvinte fără a doua propoziție: ` + noEx2.slice(0, 15).map((w) => w.id).join(', '));
@@ -109,7 +111,7 @@ if (chNoText.length) wrn('capitole fără text: ' + chNoText.map((c) => c.id).jo
 const dc = [['i live in london', 'I live in London.', 'almost'], ['I live', 'I live in London.', 'wrong'], ['I do not know where he lives', 'I don\'t know where he lives.', 'ok'], ['My favorite color is blue', 'My favourite colour is blue.', 'ok'], ['She is a nurse', 'She\'s a nurse.', 'ok']];
 for (const [i, a, exp] of dc) { const r = dictCheck(i, a).res; if (r !== exp) err(`dictCheck("${i}") = ${r}, așteptat ${exp}`); }
 // examene (Cambridge)
-for (const [lv, X] of Object.entries(EXAMS)) {
+for (const [lv, X] of Object.entries(EXAM_TESTS).flatMap(([l, xs]) => xs.map((x, i) => [`${l}/${i + 1}`, x]))) {
   if (!X.name || !X.mins || !X.plays || !X.reading?.length || !X.listening?.length || !X.writing?.model) err('examen incomplet ' + lv);
   for (const t of [...X.reading, ...X.listening]) {
     if (TEXTS.some((x) => x.id === t.id)) err('id examen duplicat cu text ' + t.id);
@@ -117,7 +119,7 @@ for (const [lv, X] of Object.entries(EXAMS)) {
     for (const q of t.q) if ((q[0] === 'tf' && typeof q[3] !== 'boolean') || (q[0] === 'mc' && (q[3].length < 3 || new Set(q[3]).size !== q[3].length)) || !q[2]) err('întrebare examen greșită ' + t.id + ': ' + q[1]);
   }
 }
-for (const [lv, X] of Object.entries(EXAMS)) {
+for (const [lv, X] of Object.entries(EXAM_TESTS).flatMap(([l, xs]) => xs.map((x, i) => [`${l}/${i + 1}`, x]))) {
   if (!X.use || X.use.length < 12) err('prea puține exerciții Use of English în examen ' + lv);
   if (!X.writing.en || !X.writing.ro || !X.writing.points?.length || X.writing.words?.length !== 2) err('sarcină de scriere examen incompletă ' + lv);
   const mw = X.writing.model.split(/\s+/).length;
@@ -129,6 +131,15 @@ for (const [lv, X] of Object.entries(EXAMS)) {
     if (u.t === 'type' && /<b>[A-Z]+<\/b>/.test(u.q) && !u.a.every((x) => x.toLowerCase().includes(u.q.match(/<b>([A-Z]+)<\/b>/)[1].toLowerCase()))) err('key word transformation fără cuvântul-cheie ' + lv + ': ' + u.q);
   }
   const ids = [...X.reading, ...X.listening].map((t) => t.id); if (new Set(ids).size !== ids.length) err('id-uri de text duplicate în examen ' + lv);
+}
+{
+  const ids = Object.values(EXAM_TESTS).flat().flatMap((X) => [...X.reading, ...X.listening].map((t) => t.id)); if (new Set(ids).size !== ids.length) err('același text în două simulări');
+  for (const [lv, xs] of Object.entries(EXAM_TESTS)) {
+    if (xs.length !== 2) err('trebuie două simulări la ' + lv);
+    const qs = xs.flatMap((X) => X.use.map((u) => u.q)); if (new Set(qs).size !== qs.length) err('exercițiu repetat între simulări la ' + lv);
+    if (/\{[^{}"]*\|[^{}"]*\}/.test(JSON.stringify(xs))) err('marcaj {GB|US} rămas în simulările ' + lv);
+    for (const X of xs) for (const t of [...X.reading, ...X.listening]) if (t.en.split('\n').length !== t.ro.split('\n').length) err('traducere cu alt număr de paragrafe ' + t.id);
+  }
 }
 if (Object.keys(EXAMS).join() !== 'A2,B1,B2,C1') err('examenele Cambridge lipsesc: ' + Object.keys(EXAMS));
 for (const lv of new Set(LESSONS.map((l) => l.level))) {
@@ -388,6 +399,11 @@ console.log(`Generate OK: ${gens.length}`);
   const eq = (a, b, m) => { if (a !== b) err(`milestone: ${m}: „${a}” în loc de „${b}”`); };
   eq([1, 0, 12, 20, 101, 119, 120, 340].map((n) => M.count(n, 'cuvânt', 'cuvinte')).join('; '), '1 cuvânt; 0 cuvinte; 12 cuvinte; 20 de cuvinte; 101 cuvinte; 119 cuvinte; 120 de cuvinte; 340 de cuvinte', 'count');
   eq(M.compareScore(0.85, undefined), '', 'prima încercare');
+  const ex = (test, r, l, u, w) => ({ level: 'B1', test, sec: { reading: r, listening: l, use: u, writing: w } });
+  const rd = (...h) => M.readiness(h, 'B1').v;
+  eq(rd(), 'none', 'fără simulări'); eq(rd(ex(0, 50, 55, 40, 60)), 'not', 'sub prag'); eq(rd(ex(0, 70, 70, 62, 70)), 'close', 'fără rezervă');
+  eq(rd(ex(undefined, 85, 80, 80, 75)), 'confirm', 'o singură simulare'); eq(rd(ex(0, 85, 80, 80, 75), ex(1, 80, 80, 80, 80)), 'ready', 'pregătit');
+  eq(rd(ex(0, 95, 95, 95, 40), ex(1, 95, 95, 95, 50)), 'close', 'o parte slabă'); eq(rd(ex(0, 40, 40, 40, 40), ex(0, 85, 85, 85, 85), ex(1, 85, 85, 85, 85)), 'ready', 'contează ultimul rezultat');
   if (!/62% data trecută la 85%.*cel mai bun/.test(M.compareScore(0.85, 0.62, 0.7))) err('milestone: creștere');
   if (/cel mai bun/.test(M.compareScore(0.85, 0.62, 0.9))) err('milestone: record fals');
   if (!/ai avut 80%.*rămâne 90%/.test(M.compareScore(0.5, 0.8, 0.9))) err('milestone: scădere');
