@@ -348,3 +348,11 @@ button.big .sub { display: block; font-size: 14px; font-weight: 400; opacity: .9
 .pltext { background: var(--card2, rgba(127,127,127,.08)); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; line-height: 1.5; font-size: .95em; }
 .plq { font-weight: 600; margin-top: 6px; }
 .plsay { margin-bottom: 8px; }
+
+/* regula pe scurt, sfatul zilei, reguli de învățare */
+.lesson .gold { border-left: 4px solid var(--primary); }
+.lesson .gold p { font-weight: 600; margin: 4px 0 8px; } .gold .gx { margin-top: 4px; } .gold s { color: var(--muted); }
+.fb .goldfb { margin-top: 8px; font-size: 14px; font-weight: 600; }
+.tipday { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; font: inherit; color: inherit; border: 0; cursor: pointer; }
+.tip1 h3 { margin: 0 0 6px; } .tip1 p { margin: 4px 0; } .tip1 .how { color: var(--muted); } .tip1 button { margin-top: 6px; }
+.lesson #more { margin-top: 10px; }

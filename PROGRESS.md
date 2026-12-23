@@ -97,6 +97,15 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Motor: `www/js/placement.js` (fără UI, testat în node): θ pe scara A1=1…C1=5, model logistic cu ghicire, pas descrescător; tipurile după proporții 40/25/20/15; nivelul întrebării ≈ θ; start ~A2/B1; 35–50 întrebări, oprire când θ e stabil. Rezultat: nivel (floor θ), „aproape de” (fracție ≥ 0,6), puncte slabe la nivelul tău, ce lipsește pentru nivelul următor, puncte forte, % pe nivel; salvat în `state.placement`.
 - UI: `Placement()` în app.js (variante + „Nu știu”, fără feedback, ascultare cu o singură reascultare). Simulare în teste: elev B1/C1/începător → nivelul corect în ≥60% din rulări.
 
+## 1.0.15 — exerciții și exemple în plus, reguli de învățare, plan zilnic echilibrat
+- **Conținut suplimentar pe lecții**: `www/data/extra_<nivel>.js` (format text, descris și citit în `js/extra.js`) — pentru fiecare dintre cele 100 de lecții: regula pe scurt + greșeala tipică (`l.gold`), 6 exemple (`l.examples`), 8 exerciții (`l.extra`, id `gx:<lecție>:<i>`, în `GITEM`). `lessonItems(l)` = de bază + suplimentare (folosit la test de capitol, antrenament țintit, examen, recapitulare). Marcaj {GB|US} permis.
+- **Exersare suplimentară** (`LessonExtra`): 8 exerciții + 3 propoziții de construit + 2 dictări din exemple. La răspuns greșit apare regula pe scurt.
+- **Recapitulare mixtă** (`MixedReview`): 14 exerciții din lecții diferite, fără numele regulii, + 6 cuvinte; propusă pe Azi o dată pe săptămână (`state.mixed`).
+- **Plan zilnic**: pas nou „Vorbește” (shadowing); la 30 min se rotesc pe zile text / vorbire / scriere, la 60+ toate. Repetările vin în tranșe de 50; peste 60 restante cuvintele noi se înjumătățesc, peste 120 se opresc (`newWordsPlan`, setarea `smartNew`); după 100 de repetări pasul e considerat făcut.
+- „Repetă gramatica” dă în ~50% din cazuri alt exercițiu pe aceeași regulă; exercițiile în context folosesc și a doua propoziție a cuvântului; repetarea cu tastare include propoziții.
+- **Cum înveți eficient** (`data/tips.js`, `LearnTips`): 14 reguli de învățare, săptămâna-model, estimare de timp pe nivel; sfatul zilei pe Azi.
+- Teste noi: regulă/6 exemple/8 exerciții la fiecare lecție, fără exerciții repetate, propoziția greșită din „Corectează” nu e acceptată ca răspuns.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.
