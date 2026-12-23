@@ -53,7 +53,7 @@ export async function reminderPermission() {
     return p.display === 'granted';
   } catch (e) { console.error('notif', e); return false; }
 }
-export async function scheduleReminders({ hour = 19, streak = 0, doneToday = false, off = false } = {}) {
+export async function scheduleReminders({ hour = 19, streak = 0, doneToday = false, off = false, where = '' } = {}) {
   if (!LN) return;
   try {
     const ids = [1, 2, 3, 4, 5, 6, 7].map((id) => ({ id }));
@@ -65,7 +65,7 @@ export async function scheduleReminders({ hour = 19, streak = 0, doneToday = fal
       if (at <= now || (i === 0 && doneToday)) continue;
       const s = i === 0 ? streak : 0;
       list.push({ id: i + 1, title: s ? `🔥 Seria ta de ${s} ${s === 1 ? 'zi' : 'zile'} te așteaptă` : `${VARIANT === 'US' ? '🇺🇸' : '🇬🇧'} E timpul pentru engleză`,
-        body: s ? 'Câteva minute azi și seria continuă. Hai!' : 'O sesiune scurtă azi — 10 minute ajung ca să nu pierzi ritmul.',
+        body: where ? `Planul tău: ${hour}:00 · ${where}. 10 minute ajung.` : s ? 'Câteva minute azi și seria continuă. Hai!' : 'O sesiune scurtă azi — 10 minute ajung ca să nu pierzi ritmul.',
         schedule: { at, allowWhileIdle: true } });
     }
     if (list.length) await LN.schedule({ notifications: list });

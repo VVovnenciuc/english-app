@@ -380,5 +380,20 @@ console.log(`Generate OK: ${gens.length}`);
   St.resetAll();
   console.log(`Verificare vocabular OK (${a1.length} cuvinte A1)`);
 }
+// încurajări și „Despre aplicație”
+{
+  const M = await import('../www/js/milestone.js'); const { HOWTO, WELCOME, CONTACT } = await import('../www/data/about.js');
+  const eq = (a, b, m) => { if (a !== b) err(`milestone: ${m}: „${a}” în loc de „${b}”`); };
+  eq([1, 0, 12, 20, 101, 119, 120, 340].map((n) => M.count(n, 'cuvânt', 'cuvinte')).join('; '), '1 cuvânt; 0 cuvinte; 12 cuvinte; 20 de cuvinte; 101 cuvinte; 119 cuvinte; 120 de cuvinte; 340 de cuvinte', 'count');
+  eq(M.compareScore(0.85, undefined), '', 'prima încercare');
+  if (!/62% data trecută la 85%.*cel mai bun/.test(M.compareScore(0.85, 0.62, 0.7))) err('milestone: creștere');
+  if (/cel mai bun/.test(M.compareScore(0.85, 0.62, 0.9))) err('milestone: record fals');
+  if (!/ai avut 80%.*rămâne 90%/.test(M.compareScore(0.5, 0.8, 0.9))) err('milestone: scădere');
+  const bw = M.bestAndWorst({ reading: 72, listening: 40, use: 60 }); eq(bw.best + bw.worst, 'readinglistening', 'examen');
+  const now = new Date(2026, 5, 10, 9).getTime(); const act = (d) => !!d;
+  eq(M.daysAway({ '2026-06-09': 1 }, act, St.dayKey, now), 0, 'ieri'); eq(M.daysAway({ '2026-06-05': 1 }, act, St.dayKey, now), 4, 'pauză'); eq(M.daysAway({}, act, St.dayKey, now), 0, 'fără istoric');
+  eq(M.feedbackLink({ email: 'a@b.c' }, 'greșeală', 'v1 & A1'), 'mailto:a@b.c?subject=VV%20English%20%E2%80%93%20gre%C8%99eal%C4%83&body=%0A%0A%0A%E2%80%94%0Av1%20%26%20A1', 'mailto');
+  if (HOWTO.length !== 5 || !WELCOME.title || !(CONTACT.email || CONTACT.issues)) err('about: conținut lipsă');
+}
 console.log(fail ? `\n${fail} ERORI` : '\n✅ Toate testele au trecut', warn ? `(${warn} avertismente, V=1 pentru detalii)` : '');
 process.exit(fail ? 1 : 0);
