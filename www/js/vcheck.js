@@ -4,6 +4,7 @@ import * as St from './store.js';
 import { schedule } from './fsrs.js';
 import { check } from './check.js';
 import { WORDS, WORD_CH, answersOf } from './data.js';
+import { inPack } from './domains.js';
 
 const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
@@ -11,7 +12,7 @@ const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1'];
 export function vc() { const s = St.S(); return s.vcheck || (s.vcheck = {}); }
 
 export function vcPool(level = 'all', pack = 'all') {
-  return WORDS.filter((w) => (level === 'all' || w.level === level) && (pack === 'all' || w.pack === pack))
+  return WORDS.filter((w) => (level === 'all' || w.level === level) && inPack(w, pack))
     .sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level) || (WORD_CH[a.id] ?? 999) - (WORD_CH[b.id] ?? 999) || a.order - b.order);
 }
 const isKnown = (id) => !!St.S().cards[id]?.known;

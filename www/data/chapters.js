@@ -1,5 +1,5 @@
 // Capitole tematice (ca în manualele de engleză: temă + obiective + vocabular + gramatică + fraze utile).
-// topics: numele temelor din fișierele de vocabular (zi cu zi și IT) ale aceluiași nivel.
+// topics: numele temelor din fișierele de vocabular general ale aceluiași nivel.
 const P = (text) => text.trim().split('\n').map((l) => { const [en, ro] = l.split(/\|(?![^{}]*\})/); return { en: en.trim(), ro: (ro || '').trim() }; });
 
 export default [
@@ -95,7 +95,7 @@ Can I try this on?|Pot să probez asta?
 Do you have it in a smaller size?|Îl aveți într-o mărime mai mică?`) },
 { id: 'k-a1-9', level: 'A1', title: 'La muncă', icon: '💼',
   goals: ['să spui ce meserie ai', 'să vorbești despre calculator și e-mail', 'să spui unde ai fost'],
-  topics: ['Meserii și muncă', 'IT: calculatorul', 'IT: internet și e-mail', 'IT: la birou'], lessons: ['a1-18'],
+  topics: ['Meserii și muncă', 'Calculatorul', 'Internet și e-mail', 'La birou'], lessons: ['a1-18'],
   phrases: P(`
 What do you do? — I'm a software developer.|Cu ce te ocupi? — Sunt programator.
 I work for a big company in Dublin.|Lucrez pentru o firmă mare din Dublin.
@@ -205,7 +205,7 @@ She's the teacher who helped me most.|Ea e profesoara care m-a ajutat cel mai mu
 I work full-time, from nine to five.|Lucrez cu normă întreagă, de la nouă la cinci.`) },
 { id: 'k-a2-9', level: 'A2', title: 'Technology — Tehnologie', icon: '📱',
   goals: ['să explici o problemă tehnică', 'să vorbești despre rețele sociale', 'să dai instrucțiuni pas cu pas'],
-  topics: ['IT: software și aplicații', 'IT: online și rețele sociale', 'IT: probleme și asistență'], lessons: ['a2-13', 'a2-15'],
+  topics: ['Software și aplicații', 'Online și rețele sociale', 'Probleme tehnice și asistență', 'Cuvinte din mai multe domenii (A2)'], lessons: ['a2-13', 'a2-15'],
   phrases: P(`
 My laptop keeps crashing.|Laptopul meu tot se blochează.
 Have you tried restarting it?|Ai încercat să-l repornești?
@@ -314,9 +314,9 @@ You must be exhausted after such a long journey.|Trebuie să fii epuizat după u
 I should have gone to the doctor earlier.|Ar fi trebuit să merg mai devreme la doctor.
 I felt really homesick at first.|La început mi-a fost tare dor de casă.
 I'm so relieved it's nothing serious.|Sunt atât de ușurat că nu e nimic grav.`) },
-{ id: 'k-b1-9', level: 'B1', title: 'Tech life — Tehnologie și IT', icon: '💻',
+{ id: 'k-b1-9', level: 'B1', title: 'Tech life — Tehnologia', icon: '💻',
   goals: ['să vorbești despre gadgeturi și securitate online', 'să lucrezi în echipă (sarcini, termene, feedback)', 'să spui ce ai pus pe alții să facă (have something done)'],
-  topics: ['Tehnologie și gadgeturi', 'IT: dezvoltare software', 'IT: date și securitate', 'IT: lucru în echipă'], lessons: ['b1-14', 'b1-18'],
+  topics: ['Tehnologie și gadgeturi', 'Cuvinte din mai multe domenii (B1)'], lessons: ['b1-14', 'b1-18'],
   phrases: P(`
 I had my screen replaced last week.|Mi-am schimbat ecranul săptămâna trecută (la service).
 Have you tried turning it off and on again?|Ai încercat să-l oprești și să-l pornești din nou?
@@ -350,7 +350,7 @@ This time next year, I'll be living in Canada.|Anul viitor pe vremea asta, o să
 It was a real turning point in my life.|A fost un adevărat moment decisiv în viața mea.`) },
 { id: 'k-b2-2', level: 'B2', title: 'Ambition — Carieră și afaceri', icon: '💼',
   goals: ['să vorbești despre carieră, angajare și condiții de muncă', 'să discuți despre economie și afaceri', 'să exprimi planuri și probabilități în viitor'],
-  topics: ['Muncă și carieră', 'Afaceri și economie', 'IT: management de proiect', 'Verbe utile (B2) · 1'], lessons: ['b2-03', 'b2-04'],
+  topics: ['Muncă și carieră', 'Afaceri și economie', 'Verbe utile (B2) · 1'], lessons: ['b2-03', 'b2-04'],
   phrases: P(`
 I'm snowed under at the moment, but I'm bound to finish by Friday.|Sunt îngropat în muncă acum, dar sigur termin până vineri.
 If I hadn't taken that internship, I wouldn't be working here now.|Dacă n-aș fi făcut stagiul acela, acum n-aș lucra aici.
@@ -383,7 +383,7 @@ You'd better call a lawyer.|Ar fi bine să suni un avocat.
 It might have been a coincidence.|Poate a fost o coincidență.`) },
 { id: 'k-b2-5', level: 'B2', title: 'Science and tech — Știință și tehnologie', icon: '🔬',
   goals: ['să vorbești despre descoperiri și tehnologie', 'să relatezi știri științifice impersonal (It is believed…)', 'să spui ce faci tu și ce faci să ți se facă'],
-  topics: ['Știință și cercetare', 'Tehnologia în viața noastră', 'IT: securitate cibernetică', 'IT: date și inteligență artificială', 'Substantive utile (B2) · 2'], lessons: ['b2-09', 'b2-10'],
+  topics: ['Știință și cercetare', 'Tehnologia în viața noastră', 'Substantive utile (B2) · 2', 'Cuvinte din mai multe domenii (B2)'], lessons: ['b2-09', 'b2-10'],
   phrases: P(`
 It is believed that the vaccine will be ready next year.|Se crede că vaccinul va fi gata anul viitor.
 The scientists are thought to have made a major breakthrough.|Se crede că oamenii de știință au făcut un progres major.
@@ -438,7 +438,7 @@ Many families are struggling to make ends meet.|Multe familii se chinuie să se 
 The government must tackle the housing crisis.|Guvernul trebuie să rezolve criza locuințelor.`) },
 { id: 'k-b2-10', level: 'B2', title: 'Learning for life — Educație și limbă', icon: '🎓',
   goals: ['să vorbești despre educație și învățarea limbilor', 'să legi ideile într-un eseu (whereas, nevertheless, as a result)', 'să formezi cuvinte cu prefixe și sufixe'],
-  topics: ['Educație și învățare', 'Limbă și cuvinte', 'Expresii și cuvinte de legătură', 'IT: cloud și infrastructură', 'Verbe utile (B2) · 4', 'Substantive utile (B2) · 5'], lessons: ['b2-19', 'b2-20'],
+  topics: ['Educație și învățare', 'Limbă și cuvinte', 'Expresii și cuvinte de legătură', 'Verbe utile (B2) · 4', 'Substantive utile (B2) · 5'], lessons: ['b2-19', 'b2-20'],
   phrases: P(`
 I picked up a bit of Italian while I was living in Rome.|Am deprins puțină italiană cât am locuit la Roma.
 On the whole, I think online learning works well.|În general, cred că învățarea online funcționează bine.
@@ -461,7 +461,7 @@ It took me years to come to terms with it.|Mi-au trebuit ani să mă împac cu a
 People tend to see what they expect to see.|Oamenii au tendința să vadă ce se așteaptă să vadă.`) },
 { id: 'k-c1-2', level: 'C1', title: 'Leading and negotiating — Leadership și negociere', icon: '🏢',
   goals: ['să discuți despre leadership și organizații', 'să negociezi și să convingi cu nuanță', 'să exprimi probabilitatea și obligația cu modale nuanțate'],
-  topics: ['Leadership și organizații', 'Negociere și persuasiune', 'IT: arhitectură software', 'Substantive avansate (C1) · 2', 'Verbe avansate (C1) · 2', 'Adjective și adverbe avansate (C1) · 2'], lessons: ['c1-03', 'c1-04'],
+  topics: ['Leadership și organizații', 'Negociere și persuasiune', 'Substantive avansate (C1) · 2', 'Verbe avansate (C1) · 2', 'Adjective și adverbe avansate (C1) · 2'], lessons: ['c1-03', 'c1-04'],
   phrases: P(`
 We might as well put our cards on the table.|Am putea la fel de bine să punem cărțile pe masă.
 I'm willing to meet you halfway on this.|Sunt dispus să facem un compromis aici.
@@ -472,7 +472,7 @@ To some extent, I see where you're coming from.|Într-o oarecare măsură, înț
 A good manager leads by example and doesn't micromanage.|Un manager bun dă exemplu și nu controlează fiecare detaliu.`) },
 { id: 'k-c1-3', level: 'C1', title: 'Science and ethics — Știință și etică', icon: '🧬',
   goals: ['să dezbați dileme etice din știință și medicină', 'să folosești subjunctivul și structurile formale', 'să construiești condiționale avansate cu inversiune'],
-  topics: ['Știință și etică', 'Sănătate și bioetică', 'IT: inteligență artificială avansată', 'Substantive avansate (C1) · 3', 'Verbe avansate (C1) · 3', 'Adjective și adverbe avansate (C1) · 3'], lessons: ['c1-05', 'c1-06'],
+  topics: ['Știință și etică', 'Sănătate și bioetică', 'Substantive avansate (C1) · 3', 'Verbe avansate (C1) · 3', 'Adjective și adverbe avansate (C1) · 3'], lessons: ['c1-05', 'c1-06'],
   phrases: P(`
 It is essential that patients be fully informed.|Este esențial ca pacienții să fie pe deplin informați.
 Had the trial been properly designed, the results would be conclusive.|Dacă studiul ar fi fost bine conceput, rezultatele ar fi concludente.
@@ -494,7 +494,7 @@ We need a level playing field for everyone.|Avem nevoie de condiții egale pentr
 Little did they know how unpopular the policy would be.|Nici nu bănuiau cât de nepopulară avea să fie politica.`) },
 { id: 'k-c1-5', level: 'C1', title: 'The global economy — Economia globală', icon: '🌍',
   goals: ['să discuți despre economie, consum și marketing', 'să pui accent cu do/did, the very, whatsoever', 'să eviți repetițiile prin elipsă și substituție'],
-  topics: ['Economie globală', 'Consum și marketing', 'IT: DevOps și fiabilitate', 'Substantive avansate (C1) · 5', 'Verbe avansate (C1) · 5', 'Adjective și adverbe avansate (C1) · 5'], lessons: ['c1-09', 'c1-10'],
+  topics: ['Economie globală', 'Consum și marketing', 'Substantive avansate (C1) · 5', 'Verbe avansate (C1) · 5', 'Adjective și adverbe avansate (C1) · 5'], lessons: ['c1-09', 'c1-10'],
   phrases: P(`
 We do need to tighten our belts this year.|Chiar trebuie să strângem cureaua anul acesta.
 There's no evidence whatsoever that it works.|Nu există absolut nicio dovadă că funcționează.
@@ -538,7 +538,7 @@ Electric cars are every bit as practical as {petrol|gas} ones.|Mașinile electri
 The damage may already be irreversible.|Pagubele ar putea fi deja ireversibile.`) },
 { id: 'k-c1-9', level: 'C1', title: 'Law, conflict and memory — Lege, conflict și memorie', icon: '🏛️',
   goals: ['să vorbești despre justiție, conflicte și istorie', 'să exprimi concesia și cauza în stil formal', 'să folosești colocații puternice'],
-  topics: ['Drept și conflict', 'Istorie și memorie', 'IT: etică digitală și reglementare', 'Substantive avansate (C1) · 9', 'Verbe avansate (C1) · 9', 'Adjective și adverbe avansate (C1) · 9', 'Societate, drept și știință (C1)'], lessons: ['c1-17', 'c1-18'],
+  topics: ['Drept și conflict', 'Istorie și memorie', 'Substantive avansate (C1) · 9', 'Verbe avansate (C1) · 9', 'Adjective și adverbe avansate (C1) · 9', 'Societate, drept și știință (C1)', 'Cuvinte din mai multe domenii (C1)'], lessons: ['c1-17', 'c1-18'],
   phrases: P(`
 Much as I respect the court, I think the verdict was wrong.|Oricât de mult respect instanța, cred că verdictul a fost greșit.
 Notwithstanding the ceasefire, fighting continued in the north.|În ciuda încetării focului, luptele au continuat în nord.

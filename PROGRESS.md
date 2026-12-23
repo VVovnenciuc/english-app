@@ -111,6 +111,13 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - **Texte**: `texts2_<nivel>.js` (50, id `t-<nivel>-<n>b`, citite de `parseTexts` din `js/extra.js`) → 100 de texte. Textul propus e întâi de la nivelul curent.
 - Teste noi: minimum 2 texte pe capitol, colocații complete și fără marcaj rămas.
 
+## 1.0.17 — vocabular general + domenii la alegere
+- „Pachet zi cu zi / IT” a dispărut. **Vocabularul general** e mereu activ; fiecare utilizator bifează **domenii** (`www/data/domains.js`, 11: IT, medicină, afaceri, finanțe, drept, inginerie, construcții, turism, marketing, educație, logistică).
+- Conținut: `www/data/domain_<id>.js` (formatul e descris în `domain_med.js`): `@B1` = nivel; `=a;b:n` = cuvinte din vocabularul general care țin și de domeniu; linia cu `*` = cuvânt nou, dar util tuturor (intră în general, tema „Cuvinte din mai multe domenii (nivel)”). Un domeniu are ~115–125 de cuvinte (IT 295).
+- În cod: `w.dom` (specific unui domeniu sau null = general), `w.doms` (toate domeniile lui), `DOM_WORDS`; `js/domains.js`: `wordOn`, `inPack`, `tagOf`, `mixNew` (proporția `itShare`, domeniile alternează, nu depășesc nivelul curent, minimum A2).
+- IT: A1–A2 și cuvintele uzuale de la B1+ sunt acum generale; capitolele nu mai conțin cuvinte de domeniu. Id-urile `it:…` au rămas, deci progresul și alegerea veche se păstrează (`settings.packs.it`).
+- UI: Setări → Vocabular; Antrenament → „Vocabular pe domenii” (`DomainHub`/`DomainView`); alegere la prima pornire (`DomainChoice`), card pe Azi pentru cei vechi (`domAsked`).
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.

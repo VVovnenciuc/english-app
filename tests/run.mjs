@@ -1,7 +1,8 @@
 // Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
 globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
 globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
-const { WORDS, LESSONS, GITEM, POS, pluralOf, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS, ROLEPLAYS, SPEAKING } = await import('../www/js/data.js');
+const { WORDS, LESSONS, GITEM, POS, pluralOf, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS, ROLEPLAYS, SPEAKING, DOM_WORDS, DOM_MISSING } = await import('../www/js/data.js');
+const D = await import('../www/js/domains.js');
 const { schedule, retrievability } = await import('../www/js/fsrs.js');
 const { check, dictCheck, norm } = await import('../www/js/check.js');
 const Gen = await import('../www/js/gen.js');
@@ -20,12 +21,12 @@ for (const w of WORDS) {
   if (/[{}|]/.test(w.en + w.ex + w.ex2 + w.forms.join())) err('marcaj GB/US rămas: ' + w.id);
   if (w.type === 'n' && !/\s/.test(w.en) && !pluralOf(w)) err('substantiv fără plural: ' + w.id);
 }
-const dupEn = {}; WORDS.forEach((w) => { const k = w.en.toLowerCase() + '|' + w.pos; (dupEn[k] ||= []).push(w.pack); });
+const dupEn = {}; WORDS.forEach((w) => { const k = w.en.toLowerCase() + '|' + w.pos; (dupEn[k] ||= []).push(w.dom || 'general'); });
 Object.entries(dupEn).filter(([, v]) => v.length > 1).forEach(([k, v]) => wrn(`cuvânt repetat: ${k} (${v})`));
 const cz = WORDS.filter((w) => clozeOf(w)).length;
 const noEx2 = WORDS.filter((w) => !w.ex2 || !w.ex2Ro);
 if (noEx2.length) err(`${noEx2.length} cuvinte fără a doua propoziție: ` + noEx2.slice(0, 15).map((w) => w.id).join(', '));
-console.log(`Cuvinte: ${WORDS.length} (IT: ${WORDS.filter((w) => w.pack === 'it').length}), cu exercițiu în context: ${cz}`);
+console.log(`Cuvinte: ${WORDS.length} (${WORDS.filter((w) => w.dom).length} specifice domeniilor), cu exercițiu în context: ${cz}`);
 
 // lecții
 for (const l of LESSONS) {
@@ -64,13 +65,14 @@ console.log(`Lecții: ${LESSONS.length}, exerciții gramatică: ${Object.keys(GI
 const lessonUse = {};
 for (const ch of CHAPTERS) {
   for (const id of ch.lessons) { if (!LESSONS.find((l) => l.id === id)) err(`capitol ${ch.id}: lecție inexistentă ${id}`); lessonUse[id] = (lessonUse[id] || 0) + 1; }
+  if (ch.words.some((w) => w.dom)) err('cuvinte de domeniu în capitolul ' + ch.id);
   const topicsHere = new Set(WORDS.filter((w) => w.level === ch.level).map((w) => w.topic));
   for (const tp of ch.topics) if (!topicsHere.has(tp)) wrn(`capitol ${ch.id}: temă fără cuvinte „${tp}”`);
   if (!ch.phrases.length) err('capitol fără fraze ' + ch.id);
   for (const p of ch.phrases) { if (!p.ro || !p.en) err('frază incompletă ' + ch.id); if (/[{}|]/.test(p.en)) err('marcaj rămas în frază ' + p.en); }
 }
 for (const l of LESSONS) if (!lessonUse[l.id]) err('lecție în niciun capitol: ' + l.id); else if (lessonUse[l.id] > 1) err('lecție în mai multe capitole: ' + l.id);
-const orphan = WORDS.filter((w) => WORD_CH[w.id] === undefined);
+const orphan = WORDS.filter((w) => !w.dom && WORD_CH[w.id] === undefined);
 if (orphan.length) err(`${orphan.length} cuvinte în niciun capitol, ex: ` + [...new Set(orphan.map((w) => w.level + ':' + w.topic))].slice(0, 10).join(', '));
 for (const lv of new Set(CHAPTERS.map((c) => c.level))) {
   const n = LESSONS.filter((l) => l.level === lv).length, w = WORDS.filter((x) => x.level === lv).length;
@@ -331,11 +333,37 @@ console.log(`Generate OK: ${gens.length}`);
   { const R = P.result(); const li = Math.max(1, ['A1', 'A2', 'B1', 'B2', 'C1'].indexOf(R.level) + 1); if (!R.weak.includes('perfect') && P.st.log.filter((e) => e.sk === 'perfect' && e.li <= li).length >= 2) err('plasare: „perfect” nu apare ca punct slab'); }
   console.log(`Test de plasare: ${PLACEMENT.length} întrebări, adaptiv ${PE.MIN_Q}–${PE.MAX_Q}`);
 }
+// domenii de vocabular
+{
+  if (DOM_MISSING.length) err('legături de domeniu fără cuvânt: ' + DOM_MISSING.join(', '));
+  for (const d of D.DOMAINS) {
+    const ws = DOM_WORDS[d.id]; const own = ws.filter((w) => w.dom);
+    if (own.length < 30 || ws.length < 80) err(`domeniul ${d.id}: prea puține cuvinte (${own.length}/${ws.length})`);
+    for (const lv of ['A2', 'B1', 'B2', 'C1']) if (!ws.some((w) => w.level === lv)) err(`domeniul ${d.id}: nimic la ${lv}`);
+  }
+  // progresul vechi se păstrează: id-urile „it:…” rămân, iar cuvintele IT de bază sunt acum generale
+  const { WORD } = await import('../www/js/data.js');
+  if (!WORD['it:computer'] || WORD['it:computer'].dom || WORD['it:server']?.dom !== 'it') err('domeniul IT: id-uri sau împărțire greșită');
+  St.resetAll();
+  if (D.activeDomains().length || WORDS.filter(D.wordOn).some((w) => w.dom)) err('fără domenii bifate trebuie doar vocabular general');
+  St.importData(JSON.stringify({ cards: {}, settings: { packs: { daily: true, it: true } } }));
+  if (!D.wordOn(WORD['it:server'])) err('alegerea veche „Pachet IT” nu s-a păstrat');
+  St.settings().packs.med = true;
+  const doms = D.activeDomains().map((d) => d.id); const sp = (w) => w.doms.some((x) => doms.includes(x)); const on = WORDS.filter(D.wordOn);
+  const mix = D.mixNew(on.filter((w) => !sp(w)), on.filter(sp), 25, doms);
+  const first = mix.slice(0, 80);
+  if (mix.length !== on.length || new Set(mix).size !== on.length) err('mixNew pierde sau repetă cuvinte');
+  if (first.filter(sp).length !== 20) err('mixNew: proporția domeniilor ' + first.filter(sp).length + '/80');
+  if (first.some((w) => !['A1', 'A2'].includes(w.level))) err('mixNew: domeniul o ia înaintea nivelului');
+  if (!first.some((w) => w.doms.includes('it')) || !first.some((w) => w.doms.includes('med'))) err('mixNew: domeniile nu alternează');
+  St.resetAll();
+  console.log('Domenii: ' + D.DOMAINS.map((d) => `${d.id} ${DOM_WORDS[d.id].length}`).join(', '));
+}
 // verificarea vocabularului RO → EN
 {
   const VC = await import('../www/js/vcheck.js');
   const a1 = VC.vcPool('A1', 'all'); const [w1, w2, w3] = a1;
-  if (a1.length < 500 || VC.vcPool().length !== WORDS.length) err('vcheck: lista de cuvinte greșită');
+  if (a1.length < 500 || VC.vcPool().length !== WORDS.filter((w) => !w.dom).length || VC.vcPool('all', 'med').length !== DOM_WORDS.med.length) err('vcheck: lista de cuvinte greșită');
   if (VC.vcTodo(a1).length !== a1.filter((w) => !St.S().cards[w.id]?.known).length) err('vcheck: neverificate greșit la început');
   VC.vcRecord(w1.id, 'sure'); VC.vcRecord(w2.id, 'bad'); VC.vcRecord(w3.id, 'review');
   const s = VC.vcStats(a1);

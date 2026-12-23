@@ -13,8 +13,9 @@ const DEFAULTS = {
   game: { xp: 0, freezes: 0, freezeMark: '', badges: {}, perfect: 0, init: 0 }, // puncte, protecții de serie, insigne
   settings: {
     newPerDay: 20,
-    itShare: 25,        // % din cuvintele noi din pachetul IT
-    packs: { daily: true, it: true },
+    itShare: 25,        // % din cuvintele noi din domeniile bifate
+    packs: {},          // domeniile de vocabular bifate: { it: true, med: true } (vocabularul general e mereu activ)
+    domAsked: false,
     reviewDir: 'roen',
     variant: 'GB',      // engleza: GB (britanică) sau US (americană)
     variantAsked: false,

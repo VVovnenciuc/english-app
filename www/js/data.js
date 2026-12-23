@@ -4,6 +4,7 @@ import { V, alts, localize } from './variant.js';
 import { parseExtra } from './extra.js';
 import { ROLEPLAYS, SPEAKING } from '../data/speaking.js';
 import { anOf } from './check.js';
+import { DOMAINS } from '../data/domains.js';
 import { PLACEMENT, SKILLS as PL_SKILLS } from '../data/placement.js';
 
 localize(LESSON_SOURCES); localize(CHAPTERS); localize(TEXTS); localize(EXAMS); localize(WRITING);
@@ -18,12 +19,18 @@ export const POS = { n: 'substantiv', v: 'verb', adj: 'adjectiv', adv: 'adverb',
 
 // Format: engleză|parte de vorbire, forme|română|exemplu|traducere|exemplu 2|traducere 2
 // n, pl. children · n, unc (nenumărabil) · n, pl (doar plural) · v, went, gone (neregulat) · adj, better, best
+// Surse cu `dom` (data/domains.js): cuvintele sunt specifice domeniului (w.dom), dacă linia nu începe cu „*” (nou, dar general).
+// „=a;b” = cuvinte din vocabularul general care țin și de domeniu (w.doms); „en:pos” alege partea de vorbire. Cuvintele cu notă de sens (window (computer)) nu se leagă.
+const DOM_LINKS = [];
+export const DOM_MISSING = []; // legături fără cuvânt (verificate în teste)
 for (const src of VOCAB_SOURCES) {
   let topic = 'General';
   let order = 0;
   for (const raw of src.text.split('\n')) {
-    const line = raw.trim();
+    let line = raw.trim();
     if (!line) continue;
+    if (line.startsWith('=')) { DOM_LINKS.push([src.dom, line.slice(1).split(';')]); continue; }
+    const shared = line.startsWith('*'); if (shared) line = line.slice(1);
     if (line.startsWith('#')) { topic = line.slice(1).trim(); continue; }
     const [enRaw, info = '', ro = '', ex = '', exRo = '', ex2 = '', ex2Ro = ''] = line.split(/\|(?![^{}]*\})/).map((x) => x.trim());
     if (!enRaw || !ro) continue;
@@ -35,7 +42,9 @@ for (const src of VOCAB_SOURCES) {
     const type = pos === 'n' ? 'n' : pos === 'v' ? 'v' : 'x';
     const w = {
       id: `${src.pack}:${enRaw}`,
-      level: src.level, pack: src.pack, topic, order: order++,
+      level: src.level, order: order++,
+      dom: src.dom && !src.general && !shared ? src.dom : null, doms: src.dom ? [src.dom] : [],
+      topic: shared ? `Cuvinte din mai multe domenii (${src.level})` : topic,
       en, sense, alts: alts(enRaw.replace(/\s*\([^)]*\)$/, '')).filter((x) => x !== en), pos, forms: forms.map(V), ro, ex: V(ex), exRo, ex2: V(ex2), ex2Ro,
       type, noun: null,
     };
@@ -44,6 +53,18 @@ for (const src of VOCAB_SOURCES) {
     WORDS.push(w);
   }
 }
+
+{
+  const byEn = {};
+  WORDS.forEach((w) => { for (const k of new Set([w.en, ...w.alts])) (byEn[k.toLowerCase()] ||= []).push(w); });
+  for (const [dom, list] of DOM_LINKS) for (const x of list) {
+    const [en, pos] = x.trim().split(':');
+    const ws = (byEn[en.toLowerCase()] || []).filter((w) => !w.sense && (!pos || w.pos === pos));
+    if (!ws.length) DOM_MISSING.push(`${dom}: ${x}`);
+    ws.forEach((w) => { if (!w.doms.includes(dom)) w.doms.push(dom); });
+  }
+}
+export const DOM_WORDS = Object.fromEntries(DOMAINS.map((d) => [d.id, WORDS.filter((w) => w.doms.includes(d.id))]));
 
 // Pluralul substantivelor
 export function plural(word) {

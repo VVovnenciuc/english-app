@@ -1,19 +1,16 @@
 // Registrul conținutului. Fiecare etapă adaugă fișiere noi aici.
 import vocabA1 from './vocab_a1.js';
 import vocabA1b from './vocab_a1b.js';
-import vocabItA1 from './vocab_it_a1.js';
 import vocabA2 from './vocab_a2.js';
 import vocabA2b from './vocab_a2b.js';
 import vocabA2c from './vocab_a2c.js';
 import vocabA2d from './vocab_a2d.js';
-import vocabItA2 from './vocab_it_a2.js';
 import vocabB1 from './vocab_b1.js';
 import vocabB1b from './vocab_b1b.js';
 import vocabB1c from './vocab_b1c.js';
 import vocabB1d from './vocab_b1d.js';
 import vocabB1e from './vocab_b1e.js';
 import vocabB1f from './vocab_b1f.js';
-import vocabItB1 from './vocab_it_b1.js';
 import vocabB2 from './vocab_b2.js';
 import vocabB2b from './vocab_b2b.js';
 import vocabB2c from './vocab_b2c.js';
@@ -29,7 +26,6 @@ import vocabB2l from './vocab_b2l.js';
 import vocabB2m from './vocab_b2m.js';
 import vocabB2n from './vocab_b2n.js';
 import vocabB2o from './vocab_b2o.js';
-import vocabItB2 from './vocab_it_b2.js';
 import vocabC1 from './vocab_c1.js';
 import vocabC1b from './vocab_c1b.js';
 import vocabC1c from './vocab_c1c.js';
@@ -45,7 +41,7 @@ import vocabC1l from './vocab_c1l.js';
 import vocabC1m from './vocab_c1m.js';
 import vocabC1n from './vocab_c1n.js';
 import vocabC1o from './vocab_c1o.js';
-import vocabItC1 from './vocab_it_c1.js';
+import { DOMAIN_SOURCES } from './domains.js';
 import grammarA1 from './grammar_a1.js';
 import grammarA1b from './grammar_a1b.js';
 import grammarA2 from './grammar_a2.js';
@@ -81,7 +77,7 @@ import { CULTURE, REGIONAL } from './culture.js';
 import { PRON } from './pronunciation.js';
 import { PHRASAL, MINI } from './trainers.js';
 
-export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabA2d, vocabItA2, vocabB1, vocabB1b, vocabB1c, vocabB1d, vocabB1e, vocabB1f, vocabItB1, vocabB2, vocabB2b, vocabB2c, vocabB2d, vocabB2e, vocabB2f, vocabB2g, vocabB2h, vocabB2i, vocabB2j, vocabB2k, vocabB2l, vocabB2m, vocabB2n, vocabB2o, vocabItB2, vocabC1, vocabC1b, vocabC1c, vocabC1d, vocabC1e, vocabC1f, vocabC1g, vocabC1h, vocabC1i, vocabC1j, vocabC1k, vocabC1l, vocabC1m, vocabC1n, vocabC1o, vocabItC1];
+export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabA2, vocabA2b, vocabA2c, vocabA2d, vocabB1, vocabB1b, vocabB1c, vocabB1d, vocabB1e, vocabB1f, vocabB2, vocabB2b, vocabB2c, vocabB2d, vocabB2e, vocabB2f, vocabB2g, vocabB2h, vocabB2i, vocabB2j, vocabB2k, vocabB2l, vocabB2m, vocabB2n, vocabB2o, vocabC1, vocabC1b, vocabC1c, vocabC1d, vocabC1e, vocabC1f, vocabC1g, vocabC1h, vocabC1i, vocabC1j, vocabC1k, vocabC1l, vocabC1m, vocabC1n, vocabC1o, ...DOMAIN_SOURCES];
 export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b, grammarC1, grammarC1b];
 export const EXTRA_SOURCES = [extraA1, extraA2, extraB1, extraB2, extraC1]; // regulă pe scurt + exemple + exerciții în plus
 export const CHAPTERS = chapters;
