@@ -1,6 +1,6 @@
 // Textele pentru mesajul de bun venit și pagina „Despre aplicație”.
 // CONTACT.email gol = sugestiile se trimit prin GitHub Issues.
-export const CONTACT = { email: '', issues: 'https://github.com/VVovnenciuc/english-app/issues/new' };
+export const CONTACT = { email: 'vv.apps.2027@gmail.com', issues: 'https://github.com/VVovnenciuc/english-app/issues/new' };
 
 export const WELCOME = {
   title: 'Hei, sunt Victor!',

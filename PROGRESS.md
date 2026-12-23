@@ -124,6 +124,9 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - **Felicitări concrete** (`js/milestone.js` + `endScreen`): comparație cu data trecută și cu recordul, pasul următor (`next`), confetti la prima trecere; ecran de capitol („Acum poți”, statistici), examen (cea mai bună / slabă parte), plasare, `LevelDone` (din insigna de nivel, `game.party`). După o pauză, Azi arată cuvintele rămase, nu seria pierdută.
 - Principiu: feedback concret, fără laude generale și fără puncte/insigne noi.
 
+## 1.0.19 — sugestii pe email
+- `CONTACT.email` = vv.apps.2027@gmail.com (adresa publică aleasă de Victor); butoanele din „Despre aplicație” deschid emailul.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.
