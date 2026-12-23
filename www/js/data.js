@@ -1,6 +1,7 @@
 // Încărcarea și indexarea conținutului (vocabular, lecții, verbe). Engleză GB/US: vezi variant.js.
-import { VOCAB_SOURCES, LESSON_SOURCES, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI } from '../data/index.js';
+import { VOCAB_SOURCES, LESSON_SOURCES, EXTRA_SOURCES, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI } from '../data/index.js';
 import { V, alts, localize } from './variant.js';
+import { parseExtra } from './extra.js';
 import { ROLEPLAYS, SPEAKING } from '../data/speaking.js';
 import { anOf } from './check.js';
 import { PLACEMENT, SKILLS as PL_SKILLS } from '../data/placement.js';
@@ -83,6 +84,19 @@ for (const src of LESSON_SOURCES) {
   }
 }
 
+// conținutul suplimentar al lecțiilor (data/extra_*.js): regula pe scurt, exemple, exerciții
+for (const text of EXTRA_SOURCES) {
+  for (const [id, x] of Object.entries(localize(parseExtra(text)))) {
+    const l = LESSON[id];
+    if (!l) throw new Error('extra: lecție inexistentă ' + id);
+    l.gold = { rule: x.rule, bad: x.bad, good: x.good };
+    l.examples = x.examples; l.extra = x.items;
+    l.extra.forEach((e, i) => { e.id = `gx:${id}:${i}`; e.rule = id; GITEM[e.id] = e; });
+  }
+}
+// toate exercițiile unei lecții (de bază + suplimentare)
+export const lessonItems = (l) => [...l.exercises, ...(l.extra || [])];
+
 const MINI_NAMES = { art: 'Articole a / an / the / –', prep: 'Prepoziții in / on / at', adj: 'Ordinea adjectivelor' };
 export function ruleTitle(rule) {
   if (LESSON[rule]) return `${LESSON[rule].level} · ${LESSON[rule].title}`;
@@ -114,11 +128,12 @@ export function ruleTitle(rule) {
 const TENSE_NAMES = { pres: 'Present Simple', cont: 'Present Continuous', past: 'Past Simple', imp: 'Imperative', going: 'be going to', will: 'will', pastc: 'Past Continuous', pperf: 'Present Perfect', pperfc: 'Present Perfect Continuous', pastp: 'Past Perfect', cond: 'Conditional', futc: 'Future Continuous', futp: 'Future Perfect', condp: 'Conditional Perfect', passive: 'Pasivul', mix: 'toate' };
 
 // Găsește forma cuvântului în propoziția exemplu (pentru exerciții cu spațiu liber)
-export function clozeOf(w) {
-  if (!w.ex) return null;
+export function clozeOf(w, second = false) {
+  const sentence = second ? w.ex2 : w.ex;
+  if (!sentence) return null;
   const base = w.en.replace(/^to /, '');
   if (/\s/.test(base)) return null;
-  const tokens = w.ex.split(/(\s+|[.,!?;:"()]|—)/);
+  const tokens = sentence.split(/(\s+|[.,!?;:"()]|—)/);
   const lw = base.toLowerCase();
   const forms = new Set([lw, ...w.forms.map((f) => f.replace(/^pl\. /, '').toLowerCase())]);
   if (w.type === 'n') forms.add(plural(lw));

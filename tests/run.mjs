@@ -38,6 +38,26 @@ for (const l of LESSONS) {
     if (e.t === 'type') for (const a of e.a) if (check(a, e.a).res !== 'ok') err('răspunsul propriu nu trece verificarea ' + tag);
   });
 }
+// conținut suplimentar pe lecții: regulă, exemple, exerciții
+let nEx = 0, nIt = 0;
+for (const l of LESSONS) {
+  if (!l.gold?.rule || !l.gold.bad || !l.gold.good) err('extra: fără regulă pe scurt ' + l.id);
+  if ((l.examples || []).length < 6) err('extra: sub 6 exemple ' + l.id);
+  if ((l.extra || []).length < 8) err('extra: sub 8 exerciții ' + l.id);
+  const seenQ = new Set(l.exercises.map((e) => norm(e.q).toLowerCase()));
+  for (const x of l.examples || []) { nEx++; if (!x.en || !x.ro || /[{}|]/.test(x.en)) err(`extra: exemplu greșit ${l.id}: ${x.en}`); }
+  for (const e of l.extra || []) {
+    nIt++; const tag = `extra ${l.id}: ${e.q}`;
+    if (/[{}|]/.test(e.q + e.a.join() + e.ex + (e.opts || []).join())) err('marcaj rămas ' + tag);
+    if (seenQ.has(norm(e.q).toLowerCase())) err('exercițiu repetat ' + tag); seenQ.add(norm(e.q).toLowerCase());
+    if (e.t === 'mc' && (e.opts.length !== 3 || e.opts.some((o) => !o) || new Set(e.opts).size !== 3 || !e.opts.includes(e.a[0]))) err('variante greșite ' + tag);
+    if (e.t === 'type') {
+      if (e.a.some((a) => !a || check(a, e.a).res !== 'ok')) err('răspunsul propriu nu trece ' + tag);
+      const bad = e.q.match(/^Corectează[^:]*: (.+)$/); if (bad && check(bad[1], e.a).res === 'ok') err('propoziția greșită e acceptată ' + tag);
+    }
+  }
+}
+console.log(`Suplimentar: ${nEx} exemple, ${nIt} exerciții`);
 console.log(`Lecții: ${LESSONS.length}, exerciții gramatică: ${Object.keys(GITEM).length}`);
 
 // capitole
