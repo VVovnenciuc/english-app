@@ -356,3 +356,7 @@ button.big .sub { display: block; font-size: 14px; font-weight: 400; opacity: .9
 .tipday { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; font: inherit; color: inherit; border: 0; cursor: pointer; }
 .tip1 h3 { margin: 0 0 6px; } .tip1 p { margin: 4px 0; } .tip1 .how { color: var(--muted); } .tip1 button { margin-top: 6px; }
 .lesson #more { margin-top: 10px; }
+
+/* domenii de vocabular */
+.form label.chk.dom, label.chk.dom { align-items: flex-start; line-height: 1.35; margin: 10px 0; }
+label.chk.dom input { flex: none; margin-top: 2px; }

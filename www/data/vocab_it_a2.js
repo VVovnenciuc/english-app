@@ -1,6 +1,6 @@
 // Vocabular IT — A2
 export default { level: 'A2', pack: 'it', text: `
-#IT: software și aplicații
+#Software și aplicații
 software|n, unc|software, programe|We use free software at work.|Folosim software gratuit la muncă.|The software is easy to use.|Programul e ușor de folosit.
 hardware|n, unc|hardware, componente fizice|The problem is with the hardware, not the software.|Problema e la hardware, nu la software.|We need new hardware for the office.|Avem nevoie de echipamente noi pentru birou.
 install|v|a instala|Install the app on your phone.|Instalează aplicația pe telefon.|I installed the new version yesterday.|Am instalat noua versiune ieri.
@@ -22,7 +22,7 @@ spreadsheet|n|foaie de calcul (tabel Excel)|I keep my budget in a spreadsheet.|�
 data|n, unc|date|We store all the data in the cloud.|Stocăm toate datele în cloud.|The data is safe.|Datele sunt în siguranță.
 storage|n, unc|spațiu de stocare|My phone has 128 GB of storage.|Telefonul meu are 128 GB de stocare.|I'm running out of storage.|Rămân fără spațiu de stocare.
 
-#IT: online și rețele sociale
+#Online și rețele sociale
 social media|n, unc|rețele sociale|I spend too much time on social media.|Petrec prea mult timp pe rețelele sociale.|She works in social media marketing.|Lucrează în marketing pe rețelele sociale.
 post|n|postare; a posta|I liked your post.|Mi-a plăcut postarea ta.|She posts photos every day.|Postează poze în fiecare zi.
 share|v|a distribui, a partaja|Share the link with your friends.|Distribuie linkul prietenilor.|Can you share your screen?|Poți să-ți partajezi ecranul?
@@ -44,7 +44,7 @@ screenshot|n|captură de ecran|Send me a screenshot of the error.|Trimite-mi o c
 selfie|n|selfie|Let's take a selfie!|Hai să facem un selfie!|She posted a selfie from Paris.|A postat un selfie din Paris.
 fake|adj|fals|Be careful — that's fake news.|Ai grijă — sunt știri false.|It's a fake account.|E un cont fals.
 
-#IT: probleme și asistență
+#Probleme tehnice și asistență
 crash|v|a se bloca / a cădea (programul)|My computer crashed and I lost my work.|Mi s-a blocat calculatorul și mi-am pierdut munca.|The app keeps crashing.|Aplicația tot se închide.
 freeze|v, froze, frozen|a îngheța (ecranul)|The screen froze.|Ecranul a înghețat.|My laptop freezes all the time.|Laptopul meu îngheață tot timpul.
 restart|v|a reporni|Try restarting your computer.|Încearcă să repornești calculatorul.|The phone restarted by itself.|Telefonul s-a repornit singur.

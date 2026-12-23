@@ -1,6 +1,6 @@
 // Vocabular IT — de bază (A1)
 export default { level: 'A1', pack: 'it', text: `
-#IT: calculatorul
+#Calculatorul
 computer|n|calculator|My computer is very slow.|Calculatorul meu e foarte lent.|Turn off the computer, please.|Închide calculatorul, te rog.
 laptop|n|laptop|I take my laptop to work.|Îmi iau laptopul la muncă.|Her laptop is new.|Laptopul ei e nou.
 screen|n|ecran|The screen is too dark.|Ecranul e prea întunecat.|Look at the screen.|Uită-te la ecran.
@@ -22,7 +22,7 @@ delete|v|a șterge|Delete the old files.|Șterge fișierele vechi.|Don't delete 
 print|v|a imprima, a printa|Can you print this for me?|Poți să-mi printezi asta?|I print my tickets.|Îmi printez biletele.
 turn on|v, turned on, turned on|a porni, a deschide (un aparat)|Turn on the computer.|Pornește calculatorul.|How do I turn on the printer?|Cum pornesc imprimanta?
 turn off|v, turned off, turned off|a opri, a închide (un aparat)|Turn off your phone, please.|Închideți telefonul, vă rog.|I turn off the laptop at night.|Închid laptopul noaptea.
-#IT: internet și e-mail
+#Internet și e-mail
 internet|n|internet|The internet is very slow today.|Internetul e foarte lent azi.|I read the news on the internet.|Citesc știrile pe internet.
 website|n|site web|Visit our website.|Vizitați site-ul nostru.|This website is in English.|Site-ul ăsta e în engleză.
 email|n|e-mail|I get fifty emails a day.|Primesc cincizeci de e-mailuri pe zi.|What's your email address?|Care e adresa ta de e-mail?
@@ -41,7 +41,7 @@ log out|v, logged out, logged out|a se deconecta|Always log out at the end.|Deco
 account|n|cont|Create a new account.|Creează un cont nou.|I have an account on this website.|Am un cont pe acest site.
 attachment|n|atașament|The photo is in the attachment.|Poza e în atașament.|Open the attachment.|Deschide atașamentul.
 reply|v|a răspunde (la un mesaj)|Please reply to my email.|Te rog răspunde la e-mailul meu.|She replies quickly.|Ea răspunde repede.
-#IT: la birou
+#La birou
 desk|n|birou (masă de lucru)|My desk is next to the window.|Biroul meu e lângă fereastră.|There's a laptop on the desk.|E un laptop pe birou.
 phone|n|telefon|My phone is on the desk.|Telefonul meu e pe birou.|Can I use your phone?|Pot să-ți folosesc telefonul?
 call|v|a suna|Call me tomorrow.|Sună-mă mâine.|I call my clients every morning.|Îmi sun clienții în fiecare dimineață.
