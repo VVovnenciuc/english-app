@@ -72,6 +72,21 @@ export async function scheduleReminders({ hour = 19, streak = 0, doneToday = fal
   } catch (e) { console.error('notif', e); }
 }
 
+// ---- backup: salvează textul într-un fișier. Android: fereastra „Salvează ca” (Descărcări, Drive…); browser: descărcare.
+// Întoarce false dacă utilizatorul a renunțat. Restaurarea folosește <input type="file">.
+const BF = isNative ? registerPlugin('BackupFile') : null;
+export async function saveFile(name, data) {
+  if (BF) {
+    const { uri } = await BF.createFile({ name });
+    if (!uri) return false;
+    await BF.write({ uri, data });
+    return true;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  return true;
+}
+
 // ---- recunoaștere vocală (microfon): plugin nativ pe Android, Web Speech API în browser
 const SR = isNative ? registerPlugin('SpeechRecognition') : null;
 const WebSR = !isNative ? (globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition) : null;
