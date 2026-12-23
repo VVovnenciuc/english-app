@@ -116,7 +116,7 @@ harmless|adj|inofensiv|The dog is harmless.|Câinele e inofensiv.|It was just a 
 imaginary|adj|imaginar|She has an imaginary friend.|Are un prieten imaginar.|The line is imaginary.|Linia e imaginară.
 inconsistent|adj|inconsecvent, incoerent|His story is inconsistent.|Povestea lui e incoerentă.|The team has been inconsistent.|Echipa a fost inconstantă.
 probable|adj|probabil|It's probable that he'll win.|E probabil să câștige.|What's the most probable cause?|Care e cauza cea mai probabilă?
-subjective|adj|subiectiv|Taste is subjective.|Gustul e subiectiv.|It's a subjective opinion.|E o părere subiectivă.
+subjective|adj|subiectiv, bazat pe păreri|Taste is subjective.|Gustul e subiectiv.|It's a subjective opinion.|E o părere subiectivă.
 traumatic|adj|traumatizant|It was a traumatic experience.|A fost o experiență traumatizantă.|The divorce was traumatic for the kids.|Divorțul a fost traumatizant pentru copii.
 collaborative|adj|colaborativ|It was a collaborative project.|A fost un proiect de colaborare.|We have a collaborative approach.|Avem o abordare bazată pe colaborare.
 constructive|adj|constructiv|Thanks for the constructive feedback.|Mulțumesc pentru feedbackul constructiv.|Let's have a constructive discussion.|Hai să avem o discuție constructivă.

@@ -33,7 +33,7 @@ case law|phr|jurisprudență|English courts rely heavily on case law.|Instanțel
 civil law|phr|drept civil|Divorce falls under civil law.|Divorțul ține de dreptul civil.|She teaches civil law in Lisbon.|Predă drept civil la Lisabona.
 @C1
 =solicitor;barrister;burglary;plaintiff;prosecutor;liability;bribery;libel;injunction;litigation;jurisdiction;arbitration;mediation;perjury;affidavit;subpoena;precedent;beyond reasonable doubt;extradition;statute;deposition;manslaughter;arson;misdemeanour;waive
-tort|n|delict civil|Defamation is a tort.|Defăimarea e un delict civil.|Tort law deals with harm to others.|Dreptul delictual se ocupă de prejudiciile aduse altora.
+tort|n|delict civil (faptă care dă drept la despăgubiri)|Defamation is a tort.|Defăimarea e un delict civil.|Tort law deals with harm to others.|Dreptul delictual se ocupă de prejudiciile aduse altora.
 null and void|phr|nul și neavenit|The agreement was declared null and void.|Acordul a fost declarat nul și neavenit.|Without a signature, the contract is null and void.|Fără semnătură, contractul e nul și neavenit.
 force majeure|phr|forță majoră|The supplier invoked force majeure after the flood.|Furnizorul a invocat forța majoră după inundație.|The contract includes a force majeure clause.|Contractul include o clauză de forță majoră.
 indemnity|n|garanție de despăgubire, indemnizație|The seller gave an indemnity against future claims.|Vânzătorul a oferit o garanție împotriva pretențiilor viitoare.|The indemnity covers legal costs.|Despăgubirea acoperă cheltuielile de judecată.

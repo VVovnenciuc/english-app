@@ -53,7 +53,7 @@ backpack|n|rucsac|I {travelled|traveled} around Asia with just a backpack.|Am c�
 #Mâncare și gastronomie
 snack|n|gustare|I usually have a snack at 11.|De obicei iau o gustare la 11.|Fruit is a healthy snack.|Fructele sunt o gustare sănătoasă.
 appetite|n|poftă de mâncare|Exercise gives me an appetite.|Mișcarea îmi face poftă de mâncare.|She's lost her appetite.|Și-a pierdut pofta de mâncare.
-roast|v|a frige, a prăji (la cuptor)|We roasted a chicken for dinner.|Am făcut pui la cuptor la cină.|The coffee beans are roasted locally.|Boabele de cafea sunt prăjite local.
+roast|v|a face la cuptor, a frige (carne)|We roasted a chicken for dinner.|Am făcut pui la cuptor la cină.|The coffee beans are roasted locally.|Boabele de cafea sunt prăjite local.
 peel|v|a coji, a curăța|Peel the potatoes.|Curăță cartofii de coajă.|My skin is peeling after the sunburn.|Mi se cojește pielea după arsura de soare.
 chop|v|a toca, a tăia mărunt|Chop the onions finely.|Toacă ceapa mărunt.|He was chopping wood.|Tăia lemne.
 swallow|v|a înghiți|Swallow the pill with water.|Înghite pastila cu apă.|It hurts when I swallow.|Mă doare când înghit.

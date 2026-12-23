@@ -2,12 +2,12 @@
 export default { level: 'B2', pack: 'daily', text: `
 #Știință și cercetare
 researcher|n|cercetător|Researchers at Oxford have found a new treatment.|Cercetătorii de la Oxford au găsit un nou tratament.|He works as a researcher in a lab.|Lucrează ca cercetător într-un laborator.
-hypothesis|n, pl. hypotheses|ipoteză|The results support the hypothesis.|Rezultatele susțin ipoteza.|We need to test this hypothesis.|Trebuie să testăm această ipoteză.
+hypothesis|n, pl. hypotheses|ipoteză, presupunere (de verificat)|The results support the hypothesis.|Rezultatele susțin ipoteza.|We need to test this hypothesis.|Trebuie să testăm această ipoteză.
 findings|n, pl|rezultate (ale unui studiu)|The findings were published in a medical journal.|Rezultatele au fost publicate într-o revistă medicală.|Her findings surprised everyone.|Concluziile ei i-au surprins pe toți.
 evidence-based|adj|bazat pe dovezi|We need evidence-based policies.|Avem nevoie de politici bazate pe dovezi.|The treatment is evidence-based.|Tratamentul se bazează pe dovezi.
 conclusion|n|concluzie|What conclusion did they reach?|La ce concluzie au ajuns?|Don't jump to conclusions!|Nu trage concluzii pripite!
 {analyse|analyze}|v|a analiza|The team {analysed|analyzed} thousands of samples.|Echipa a analizat mii de mostre.|We need to {analyse|analyze} the results carefully.|Trebuie să analizăm rezultatele cu atenție.
-sample|n|mostră, eșantion|They took a blood sample.|Au luat o probă de sânge.|The survey used a sample of 2,000 people.|Sondajul a folosit un eșantion de 2.000 de persoane.
+sample|n|mostră, probă, eșantion|They took a blood sample.|Au luat o probă de sânge.|The survey used a sample of 2,000 people.|Sondajul a folosit un eșantion de 2.000 de persoane.
 genetic|adj|genetic|Some diseases are genetic.|Unele boli sunt genetice.|Genetic research is developing fast.|Cercetarea genetică se dezvoltă rapid.
 theory of evolution|phr|teoria evoluției|Darwin developed the theory of evolution.|Darwin a dezvoltat teoria evoluției.|We studied the theory of evolution at school.|Am studiat teoria evoluției la școală.
 space exploration|phr|explorarea spațiului|Space exploration is very expensive.|Explorarea spațiului e foarte scumpă.|Private companies are now involved in space exploration.|Companiile private sunt acum implicate în explorarea spațiului.
@@ -47,8 +47,8 @@ battery life|phr|autonomie a bateriei|The new phone has a great battery life.|Te
 #Mass-media și jurnalism
 coverage|n, unc|reflectare (în presă)|The election got a lot of media coverage.|Alegerile au avut o largă reflectare în presă.|TV coverage of the match was excellent.|Transmisia TV a meciului a fost excelentă.
 tabloid|n|tabloid|Tabloids love celebrity scandals.|Tabloidele adoră scandalurile cu vedete.|I never believe what I read in the tabloids.|Nu cred niciodată ce citesc în tabloide.
-bias|n|părtinire|The report showed a clear political bias.|Reportajul arăta o părtinire politică clară.|Try to read news without bias.|Încearcă să citești știrile fără prejudecăți.
-biased|adj|părtinitor|That newspaper is very biased.|Ziarul acela e foarte părtinitor.|The referee was accused of being biased.|Arbitrul a fost acuzat că e părtinitor.
+bias|n|părtinire, lipsă de obiectivitate|The report showed a clear political bias.|Reportajul arăta o părtinire politică clară.|Try to read news without bias.|Încearcă să citești știrile fără prejudecăți.
+biased|adj|părtinitor, subiectiv|That newspaper is very biased.|Ziarul acela e foarte părtinitor.|The referee was accused of being biased.|Arbitrul a fost acuzat că e părtinitor.
 misleading|adj|înșelător|The advert was misleading.|Reclama era înșelătoare.|The headline is completely misleading.|Titlul e complet înșelător.
 go viral|phr|a deveni viral|Her video went viral overnight.|Videoclipul ei a devenit viral peste noapte.|The photo went viral on social media.|Poza a devenit virală pe rețelele sociale.
 censorship|n, unc|cenzură|There's strict censorship of the internet in some countries.|În unele țări există o cenzură strictă a internetului.|Artists protested against censorship.|Artiștii au protestat împotriva cenzurii.
@@ -116,7 +116,7 @@ ice cap|phr|calotă glaciară|The polar ice caps are melting.|Calotele glaciare 
 habitat|n|habitat|Many animals are losing their natural habitat.|Multe animale își pierd habitatul natural.|The forest is the bear's habitat.|Pădurea e habitatul ursului.
 predator|n|prădător|Lions are predators.|Leii sunt prădători.|The rabbit escaped from the predator.|Iepurele a scăpat de prădător.
 prey|n, unc|pradă|The eagle caught its prey.|Vulturul și-a prins prada.|Mice are prey for owls.|Șoarecii sunt prada bufnițelor.
-herd|n|turmă, cireadă|A herd of elephants crossed the river.|O turmă de elefanți a traversat râul.|The farmer has a herd of cows.|Fermierul are o cireadă de vaci.
+herd|n|turmă, cireadă (de vaci)|A herd of elephants crossed the river.|O turmă de elefanți a traversat râul.|The farmer has a herd of cows.|Fermierul are o cireadă de vaci.
 flock|n|stol, turmă (de oi)|A flock of birds flew over the lake.|Un stol de păsări a zburat deasupra lacului.|The shepherd looks after a flock of sheep.|Ciobanul are grijă de o turmă de oi.
 nest|n|cuib|The birds built a nest in our garden.|Păsările și-au făcut un cuib în grădina noastră.|There are three eggs in the nest.|Sunt trei ouă în cuib.
 hibernate|v|a hiberna|Bears hibernate in winter.|Urșii hibernează iarna.|Some animals hibernate for months.|Unele animale hibernează luni de zile.
@@ -126,7 +126,7 @@ coral reef|phr|recif de corali|The Great Barrier Reef is the largest coral reef 
 rainforest|n|pădure tropicală|The rainforest is home to millions of species.|Pădurea tropicală găzduiește milioane de specii.|Rainforests produce a lot of oxygen.|Pădurile tropicale produc mult oxigen.
 national park|phr|parc național|Yellowstone was the first national park.|Yellowstone a fost primul parc național.|We went camping in a national park.|Am mers cu cortul într-un parc național.
 tame|adj|îmblânzit, domestic|The deer in the park are quite tame.|Căprioarele din parc sunt destul de blânde.|You can't make a fox completely tame.|Nu poți îmblânzi complet o vulpe.
-poaching|n, unc|braconaj|Poaching is a threat to rhinos.|Braconajul e o amenințare pentru rinoceri.|The government is fighting poaching.|Guvernul luptă împotriva braconajului.
+poaching|n, unc|braconaj, vânătoare ilegală|Poaching is a threat to rhinos.|Braconajul e o amenințare pentru rinoceri.|The government is fighting poaching.|Guvernul luptă împotriva braconajului.
 breed|v, bred, bred|a se înmulți; a crește (animale)|Pandas rarely breed in zoos.|Panda se înmulțesc rar în grădinile zoologice.|They breed horses on their farm.|Cresc cai la ferma lor.
 bark|v|a lătra|The dog barks at everyone.|Câinele latră la toată lumea.|Our {neighbour|neighbor}'s dog barked all night.|Câinele vecinului a lătrat toată noaptea.
 camouflage|n, unc|camuflaj|The insect uses camouflage to hide.|Insecta folosește camuflajul ca să se ascundă.|Soldiers wear camouflage.|Soldații poartă haine de camuflaj.

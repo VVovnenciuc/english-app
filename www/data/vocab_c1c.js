@@ -2,19 +2,19 @@
 export default { level: 'C1', pack: 'daily', text: `
 #Drept și conflict
 litigation|n, unc|litigiu, proces (civil)|The dispute ended in years of litigation.|Disputa s-a încheiat cu ani de procese.|Litigation is expensive and slow.|Procesele sunt scumpe și lente.
-plaintiff|n|reclamant|The plaintiff is asking for compensation.|Reclamantul cere despăgubiri.|The court ruled in {favour|favor} of the plaintiff.|Instanța a decis în favoarea reclamantului.
-testimony|n, pl. testimonies|mărturie, depoziție|Her testimony was crucial to the case.|Mărturia ei a fost crucială pentru caz.|The witness gave testimony for three hours.|Martorul a depus mărturie timp de trei ore.
-jurisdiction|n, unc|jurisdicție, competență|The case is outside the court's jurisdiction.|Cazul nu ține de competența instanței.|Each state has its own jurisdiction.|Fiecare stat are propria jurisdicție.
-precedent|n|precedent|The ruling set an important precedent.|Hotărârea a creat un precedent important.|There's no precedent for this situation.|Nu există niciun precedent pentru această situație.
+plaintiff|n|reclamant (cel care dă în judecată)|The plaintiff is asking for compensation.|Reclamantul cere despăgubiri.|The court ruled in {favour|favor} of the plaintiff.|Instanța a decis în favoarea reclamantului.
+testimony|n, pl. testimonies|mărturie, declarație la proces, depoziție|Her testimony was crucial to the case.|Mărturia ei a fost crucială pentru caz.|The witness gave testimony for three hours.|Martorul a depus mărturie timp de trei ore.
+jurisdiction|n, unc|jurisdicție, autoritate legală|The case is outside the court's jurisdiction.|Cazul nu ține de competența instanței.|Each state has its own jurisdiction.|Fiecare stat are propria jurisdicție.
+precedent|n|precedent, caz anterior asemănător|The ruling set an important precedent.|Hotărârea a creat un precedent important.|There's no precedent for this situation.|Nu există niciun precedent pentru această situație.
 statute|n|lege (scrisă), statut|The statute was passed in 1998.|Legea a fost adoptată în 1998.|The punishment is set by statute.|Pedeapsa e stabilită prin lege.
 loophole|n|portiță de scăpare (în lege)|Rich people use loopholes to avoid tax.|Bogații folosesc portițe legale ca să evite taxele.|The new law closes several loopholes.|Noua lege închide mai multe portițe de scăpare.
 liable|adj|răspunzător (legal); predispus|The company was held liable for the accident.|Compania a fost considerată răspunzătoare pentru accident.|The bridge is liable to flood in winter.|Podul e predispus la inundații iarna.
-injunction|n|ordonanță (judecătorească) de interdicție|The court issued an injunction against the strike.|Instanța a emis o ordonanță care interzicea greva.|They got an injunction to stop the building work.|Au obținut o ordonanță de oprire a lucrărilor.
+injunction|n|ordin judecătoresc (care interzice ceva)|The court issued an injunction against the strike.|Instanța a emis o ordonanță care interzicea greva.|They got an injunction to stop the building work.|Au obținut o ordonanță de oprire a lucrărilor.
 acquittal|n|achitare|The trial ended in acquittal.|Procesul s-a încheiat cu achitarea.|The acquittal shocked the victim's family.|Achitarea a șocat familia victimei.
 ceasefire|n|încetare a focului|Both sides agreed to a ceasefire.|Ambele părți au acceptat încetarea focului.|The ceasefire was broken within hours.|Încetarea focului a fost încălcată în câteva ore.
-truce|n|armistițiu, răgaz (temporar)|The two rivals called a truce.|Cei doi rivali au declarat armistițiu.|The truce lasted only a week.|Armistițiul a durat doar o săptămână.
-insurgency|n, pl. insurgencies|insurgență, rebeliune armată|The army struggled to defeat the insurgency.|Armata s-a chinuit să înfrângă rebeliunea.|The insurgency spread to the south.|Insurgența s-a extins în sud.
-atrocity|n, pl. atrocities|atrocitate|Atrocities were committed on both sides.|S-au comis atrocități de ambele părți.|The world must not forget these atrocities.|Lumea nu trebuie să uite aceste atrocități.
+truce|n|armistițiu, încetarea luptelor (temporară)|The two rivals called a truce.|Cei doi rivali au declarat armistițiu.|The truce lasted only a week.|Armistițiul a durat doar o săptămână.
+insurgency|n, pl. insurgencies|rebeliune armată, insurgență|The army struggled to defeat the insurgency.|Armata s-a chinuit să înfrângă rebeliunea.|The insurgency spread to the south.|Insurgența s-a extins în sud.
+atrocity|n, pl. atrocities|atrocitate, faptă de o cruzime extremă|Atrocities were committed on both sides.|S-au comis atrocități de ambele părți.|The world must not forget these atrocities.|Lumea nu trebuie să uite aceste atrocități.
 sanctions|n, pl|sancțiuni (internaționale)|The UN imposed sanctions on the regime.|ONU a impus sancțiuni regimului.|The sanctions hit ordinary people hardest.|Sancțiunile i-au lovit cel mai tare pe oamenii obișnuiți.
 humanitarian|adj|umanitar|The region is facing a humanitarian crisis.|Regiunea se confruntă cu o criză umanitară.|Humanitarian aid arrived by plane.|Ajutorul umanitar a sosit cu avionul.
 reconciliation|n, unc|reconciliere|The commission promoted national reconciliation.|Comisia a promovat reconcilierea națională.|There's no sign of reconciliation between the brothers.|Nu există niciun semn de împăcare între frați.
@@ -36,40 +36,40 @@ commemorate|v|a comemora|A statue commemorates the soldiers who died.|O statuie 
 archaeologist|n|arheolog|{Archaeologists|Archeologists} found a Roman coin.|Arheologii au găsit o monedă romană.|She worked as an {archaeologist|archeologist} in Peru.|A lucrat ca arheolog în Peru.
 medieval|adj|medieval|The town has a beautiful medieval castle.|Orașul are un castel medieval frumos.|Medieval medicine was often dangerous.|Medicina medievală era adesea periculoasă.
 era|n|eră, epocă|The fall of the Berlin Wall marked the end of an era.|Căderea Zidului Berlinului a marcat sfârșitul unei ere.|We live in the digital era.|Trăim în era digitală.
-upheaval|n|bulversare, răsturnare (socială)|The revolution caused enormous social upheaval.|Revoluția a provocat o bulversare socială enormă.|Moving house is always an upheaval.|Mutarea e mereu o mare schimbare.
+upheaval|n|schimbare violentă, bulversare, răsturnare|The revolution caused enormous social upheaval.|Revoluția a provocat o bulversare socială enormă.|Moving house is always an upheaval.|Mutarea e mereu o mare schimbare.
 nostalgia|n, unc|nostalgie|She looks back on her childhood with nostalgia.|Privește înapoi la copilărie cu nostalgie.|The film is full of nostalgia for the 1980s.|Filmul e plin de nostalgie pentru anii '80.
 in retrospect|phr|retrospectiv, privind în urmă|In retrospect, it was a mistake.|Privind în urmă, a fost o greșeală.|In retrospect, I should have listened to her.|Retrospectiv, ar fi trebuit s-o ascult.
 rewrite history|phr|a rescrie istoria|Dictators often try to rewrite history.|Dictatorii încearcă adesea să rescrie istoria.|You can't rewrite history to suit yourself.|Nu poți rescrie istoria după cum îți convine.
 collective memory|phr|memorie colectivă|The war still shapes the nation's collective memory.|Războiul încă modelează memoria colectivă a națiunii.|Songs are part of our collective memory.|Cântecele fac parte din memoria noastră colectivă.
 the dawn of|phr|zorii (începutul) a ceva|The dawn of the internet changed everything.|Zorii internetului au schimbat totul.|Since the dawn of time, people have told stories.|De la începuturile timpului, oamenii au spus povești.
-bygone|adj|de odinioară, apus|The photos show a bygone era.|Fotografiile arată o epocă apusă.|The hotel has the charm of a bygone age.|Hotelul are farmecul unei epoci de odinioară.
+bygone|adj|de odinioară, din trecut, apus|The photos show a bygone era.|Fotografiile arată o epocă apusă.|The hotel has the charm of a bygone age.|Hotelul are farmecul unei epoci de odinioară.
 
 #Adjective nuanțate (C1)
 ambiguous|adj|ambiguu|The wording of the contract is ambiguous.|Formularea contractului e ambiguă.|Her answer was deliberately ambiguous.|Răspunsul ei a fost intenționat ambiguu.
 ambivalent|adj|ambivalent, cu sentimente amestecate|I feel ambivalent about moving abroad.|Am sentimente amestecate în privința mutării în străinătate.|Voters are ambivalent about the reform.|Alegătorii sunt nehotărâți în privința reformei.
-arbitrary|adj|arbitrar|The decision seemed completely arbitrary.|Decizia părea complet arbitrară.|The rules are arbitrary and unfair.|Regulile sunt arbitrare și nedrepte.
-blatant|adj|flagrant, evident (în mod deranjant)|It was a blatant lie.|A fost o minciună sfruntată.|The referee ignored a blatant foul.|Arbitrul a ignorat un fault flagrant.
+arbitrary|adj|arbitrar, ales la întâmplare|The decision seemed completely arbitrary.|Decizia părea complet arbitrară.|The rules are arbitrary and unfair.|Regulile sunt arbitrare și nedrepte.
+blatant|adj|evident, fățiș, flagrant|It was a blatant lie.|A fost o minciună sfruntată.|The referee ignored a blatant foul.|Arbitrul a ignorat un fault flagrant.
 candid|adj|sincer, deschis|She gave a candid interview about her illness.|A dat un interviu sincer despre boala ei.|To be candid, I don't think it will work.|Sincer vorbind, nu cred că va funcționa.
 conspicuous|adj|vizibil, care sare în ochi|He felt conspicuous in his bright suit.|Se simțea prea vizibil în costumul lui strident.|There was a conspicuous lack of women on the panel.|Lipsa femeilor din juriu era evidentă.
 contentious|adj|controversat, disputat|Immigration is a contentious issue.|Imigrația e un subiect controversat.|The contentious law was finally passed.|Legea controversată a fost în cele din urmă adoptată.
 elusive|adj|greu de prins, evaziv|Success remained elusive.|Succesul a rămas greu de atins.|The perfect solution is elusive.|Soluția perfectă e greu de găsit.
 feasible|adj|realizabil, fezabil|Is it feasible to finish by Friday?|E realizabil să terminăm până vineri?|The plan is technically feasible.|Planul e realizabil din punct de vedere tehnic.
-inherent|adj|inerent|There are risks inherent in any investment.|Orice investiție are riscuri inerente.|Violence is not inherent in human nature.|Violența nu e inerentă naturii umane.
-meticulous|adj|meticulos|She keeps meticulous records.|Ține evidențe meticuloase.|The plan was prepared with meticulous care.|Planul a fost pregătit cu o grijă meticuloasă.
+inherent|adj|inerent, care ține de natura lucrului|There are risks inherent in any investment.|Orice investiție are riscuri inerente.|Violence is not inherent in human nature.|Violența nu e inerentă naturii umane.
+meticulous|adj|meticulos, foarte atent la detalii|She keeps meticulous records.|Ține evidențe meticuloase.|The plan was prepared with meticulous care.|Planul a fost pregătit cu o grijă meticuloasă.
 negligible|adj|neglijabil|The difference in price is negligible.|Diferența de preț e neglijabilă.|The risk is negligible.|Riscul e neglijabil.
 pervasive|adj|omniprezent, răspândit peste tot|Corruption is pervasive in the system.|Corupția e răspândită peste tot în sistem.|The smell of smoke was pervasive.|Mirosul de fum era peste tot.
-pragmatic|adj|pragmatic|We need a pragmatic approach to the problem.|Avem nevoie de o abordare pragmatică a problemei.|She's a pragmatic leader.|E un lider pragmatic.
+pragmatic|adj|pragmatic, practic|We need a pragmatic approach to the problem.|Avem nevoie de o abordare pragmatică a problemei.|She's a pragmatic leader.|E un lider pragmatic.
 prevalent|adj|răspândit, frecvent|The disease is more prevalent in hot countries.|Boala e mai răspândită în țările calde.|These attitudes are still prevalent.|Aceste atitudini încă sunt frecvente.
 profound|adj|profund|The book had a profound effect on me.|Cartea a avut un efect profund asupra mea.|There have been profound changes in society.|Au avut loc schimbări profunde în societate.
 robust|adj|robust, solid|We need a more robust system.|Avem nevoie de un sistem mai solid.|The economy is surprisingly robust.|Economia e surprinzător de robustă.
 tangible|adj|tangibil, concret|We need tangible results, not promises.|Avem nevoie de rezultate concrete, nu de promisiuni.|There was a tangible sense of excitement.|Se simțea o emoție aproape palpabilă.
 unprecedented|adj|fără precedent|The pandemic was an unprecedented crisis.|Pandemia a fost o criză fără precedent.|Prices have risen at an unprecedented rate.|Prețurile au crescut într-un ritm fără precedent.
-viable|adj|viabil|Solar power is now a viable alternative.|Energia solară e acum o alternativă viabilă.|The business is no longer viable.|Afacerea nu mai e viabilă.
-ubiquitous|adj|omniprezent|Smartphones have become ubiquitous.|Smartphone-urile au devenit omniprezente.|Coffee shops are ubiquitous in the city.|Cafenelele sunt peste tot în oraș.
+viable|adj|viabil, care poate funcționa|Solar power is now a viable alternative.|Energia solară e acum o alternativă viabilă.|The business is no longer viable.|Afacerea nu mai e viabilă.
+ubiquitous|adj|omniprezent, care se găsește peste tot|Smartphones have become ubiquitous.|Smartphone-urile au devenit omniprezente.|Coffee shops are ubiquitous in the city.|Cafenelele sunt peste tot în oraș.
 adverse|adj|nefavorabil, advers|The project had an adverse effect on wildlife.|Proiectul a avut un efect negativ asupra faunei.|Flights were {cancelled|canceled} due to adverse weather.|Zborurile au fost anulate din cauza vremii nefavorabile.
 
 #Verbe formale (C1)
-alleviate|v|a atenua, a alina|The medicine alleviates pain.|Medicamentul alină durerea.|The new road will alleviate traffic problems.|Noul drum va atenua problemele de trafic.
+alleviate|v|a alina, a ușura, a atenua|The medicine alleviates pain.|Medicamentul alină durerea.|The new road will alleviate traffic problems.|Noul drum va atenua problemele de trafic.
 ascertain|v|a stabili, a afla cu certitudine|Police are trying to ascertain the cause of the fire.|Poliția încearcă să stabilească cauza incendiului.|We need to ascertain whether the data is correct.|Trebuie să aflăm cu certitudine dacă datele sunt corecte.
 bolster|v|a consolida, a întări|The win bolstered the team's confidence.|Victoria a întărit încrederea echipei.|The government wants to bolster the economy.|Guvernul vrea să consolideze economia.
 circumvent|v|a ocoli, a eluda (o regulă)|They found a way to circumvent the rules.|Au găsit o cale de a ocoli regulile.|Users circumvent the filters with VPNs.|Utilizatorii ocolesc filtrele cu VPN-uri.
@@ -81,16 +81,16 @@ entail|v|a presupune, a implica|What does the job entail?|Ce presupune postul?|T
 exacerbate|v|a agrava, a înrăutăți|The drought exacerbated the food crisis.|Seceta a agravat criza alimentară.|Stress can exacerbate the symptoms.|Stresul poate agrava simptomele.
 facilitate|v|a facilita, a înlesni|The new software facilitates communication.|Noul program facilitează comunicarea.|Her role is to facilitate the discussion.|Rolul ei e să faciliteze discuția.
 foster|v|a încuraja, a cultiva; a crește (un copil adoptiv)|Teachers should foster creativity.|Profesorii ar trebui să încurajeze creativitatea.|They have fostered more than twenty children.|Au avut în plasament peste douăzeci de copii.
-hamper|v|a stânjeni, a îngreuna|Bad weather hampered the rescue.|Vremea rea a îngreunat salvarea.|Lack of money hampered the research.|Lipsa banilor a stânjenit cercetarea.
+hamper|v|a îngreuna, a încurca, a stânjeni|Bad weather hampered the rescue.|Vremea rea a îngreunat salvarea.|Lack of money hampered the research.|Lipsa banilor a stânjenit cercetarea.
 impede|v|a împiedica, a frâna|Corruption impedes economic growth.|Corupția frânează creșterea economică.|Nothing should impede the investigation.|Nimic nu trebuie să împiedice ancheta.
 implement|v|a implementa, a pune în aplicare|The changes will be implemented next year.|Schimbările vor fi puse în aplicare anul viitor.|It's easy to plan but hard to implement.|E ușor să planifici, dar greu să pui în practică.
-incur|v|a suporta (costuri), a-și atrage|You may incur extra charges.|Puteți suporta costuri suplimentare.|He incurred the anger of his boss.|Și-a atras furia șefului.
+incur|v|a suporta (costuri), a-și atrage (ceva neplăcut)|You may incur extra charges.|Puteți suporta costuri suplimentare.|He incurred the anger of his boss.|Și-a atras furia șefului.
 {jeopardise|jeopardize}|v|a pune în pericol|Don't {jeopardise|jeopardize} your career for a joke.|Nu-ți pune cariera în pericol pentru o glumă.|The scandal could {jeopardise|jeopardize} the deal.|Scandalul ar putea pune în pericol înțelegerea.
 necessitate|v|a impune, a face necesar|The changes will necessitate new training.|Schimbările vor face necesară o nouă instruire.|His injury necessitated surgery.|Accidentarea lui a impus o operație.
 reconcile|v|a împăca, a concilia|It's hard to reconcile work and family life.|E greu să împaci munca și viața de familie.|The two friends were finally reconciled.|Cei doi prieteni s-au împăcat în sfârșit.
-reiterate|v|a reitera, a repeta|I'd like to reiterate that safety comes first.|Aș vrea să repet că siguranța e pe primul loc.|The minister reiterated his support for the plan.|Ministrul și-a reiterat sprijinul pentru plan.
+reiterate|v|a repeta, a reitera|I'd like to reiterate that safety comes first.|Aș vrea să repet că siguranța e pe primul loc.|The minister reiterated his support for the plan.|Ministrul și-a reiterat sprijinul pentru plan.
 {scrutinise|scrutinize}|v|a examina minuțios|Every detail of the contract was {scrutinised|scrutinized}.|Fiecare detaliu al contractului a fost examinat minuțios.|Journalists {scrutinise|scrutinize} politicians' expenses.|Jurnaliștii examinează minuțios cheltuielile politicienilor.
-undertake|v, undertook, undertaken|a întreprinde, a se angaja să|The company undertook a major review.|Compania a întreprins o analiză amplă.|He undertook to finish the work by May.|S-a angajat să termine lucrarea până în mai.
+undertake|v, undertook, undertaken|a se angaja să facă, a întreprinde|The company undertook a major review.|Compania a întreprins o analiză amplă.|He undertook to finish the work by May.|S-a angajat să termine lucrarea până în mai.
 
 #Idiomuri și expresii (C1)
 the elephant in the room|phr|problema evidentă pe care toți o evită|Nobody mentioned the elephant in the room — the budget.|Nimeni n-a pomenit problema pe care toți o evitau — bugetul.|Let's address the elephant in the room.|Hai să vorbim despre problema evidentă.
@@ -116,11 +116,11 @@ sit on the fence|phr|a nu lua partea nimănui, a rămâne neutru|You can't sit o
 a steep learning curve|phr|mult de învățat într-un timp scurt|The new job involves a steep learning curve.|Noul post presupune mult de învățat repede.|It was a steep learning curve, but I enjoyed it.|Am avut mult de învățat, dar mi-a plăcut.
 in the pipeline|phr|în pregătire, pe drum|More changes are in the pipeline.|Mai multe schimbări sunt în pregătire.|She has two new books in the pipeline.|Are două cărți noi în lucru.
 up in the air|phr|nehotărât, incert|Our holiday plans are still up in the air.|Planurile noastre de vacanță sunt încă incerte.|The future of the project is up in the air.|Viitorul proiectului e nesigur.
-let the cat out of the bag|phr|a da în vileag un secret|Who let the cat out of the bag about the party?|Cine a dat în vileag secretul petrecerii?|I accidentally let the cat out of the bag.|Am scăpat secretul fără să vreau.
+let the cat out of the bag|phr|a scăpa un secret, a-l da în vileag|Who let the cat out of the bag about the party?|Cine a dat în vileag secretul petrecerii?|I accidentally let the cat out of the bag.|Am scăpat secretul fără să vreau.
 
 #Cuvinte de legătură formale (C1)
 notwithstanding|prep|în ciuda, cu toate|Notwithstanding the bad weather, the event was a success.|În ciuda vremii rele, evenimentul a fost un succes.|The plan, notwithstanding its flaws, is a good start.|Planul, cu toate defectele lui, e un început bun.
-whereby|conj|prin care|They set up a system whereby users can report problems.|Au creat un sistem prin care utilizatorii pot raporta probleme.|It's an agreement whereby both sides benefit.|E un acord prin care ambele părți au de câștigat.
+whereby|conj|prin care, conform căruia|They set up a system whereby users can report problems.|Au creat un sistem prin care utilizatorii pot raporta probleme.|It's an agreement whereby both sides benefit.|E un acord prin care ambele părți au de câștigat.
 thereby|adv|prin aceasta, astfel|He signed the contract, thereby accepting the conditions.|A semnat contractul, acceptând astfel condițiile.|Prices fell, thereby increasing demand.|Prețurile au scăzut, crescând astfel cererea.
 insofar as|phr|în măsura în care|I'll help insofar as I can.|Te voi ajuta în măsura în care pot.|The report is useful insofar as it shows the trends.|Raportul e util în măsura în care arată tendințele.
 be that as it may|phr|oricum ar fi, chiar și așa|Be that as it may, we still need a decision.|Oricum ar fi, tot avem nevoie de o decizie.|It's expensive. Be that as it may, it's worth it.|E scump. Chiar și așa, merită.
@@ -146,7 +146,7 @@ admittedly|adv|ce-i drept, trebuie recunoscut|Admittedly, the hotel was cheap, b
 invariably|adv|invariabil, întotdeauna|He invariably arrives late.|Întârzie invariabil.|Such projects invariably cost more than planned.|Asemenea proiecte costă întotdeauna mai mult decât s-a planificat.
 inevitably|adv|inevitabil|Inevitably, there were a few problems.|Inevitabil, au existat câteva probleme.|Prices will inevitably rise.|Prețurile vor crește inevitabil.
 seemingly|adv|aparent|The problem seemed simple, but it was seemingly impossible to fix.|Problema părea simplă, dar era aparent imposibil de rezolvat.|She was seemingly unaware of the danger.|Părea să nu fie conștientă de pericol.
-ostensibly|adv|chipurile, în aparență|He went abroad, ostensibly for work.|A plecat în străinătate, chipurile pentru muncă.|The law was ostensibly designed to protect consumers.|Legea a fost concepută, în aparență, ca să protejeze consumatorii.
+ostensibly|adv|chipurile, în aparență, cică|He went abroad, ostensibly for work.|A plecat în străinătate, chipurile pentru muncă.|The law was ostensibly designed to protect consumers.|Legea a fost concepută, în aparență, ca să protejeze consumatorii.
 predominantly|adv|predominant, în principal|The audience was predominantly young.|Publicul era predominant tânăr.|It's a predominantly rural area.|E o zonă predominant rurală.
 markedly|adv|vizibil, semnificativ|Her health has improved markedly.|Sănătatea ei s-a îmbunătățit vizibil.|The two cities are markedly different.|Cele două orașe sunt semnificativ diferite.
 fundamentally|adv|fundamental, în esență|The system is fundamentally flawed.|Sistemul are defecte fundamentale.|Fundamentally, it's a question of trust.|În esență, e o chestiune de încredere.
@@ -156,7 +156,7 @@ virtually|adv|practic, aproape complet|The town was virtually destroyed.|Orașul
 allegedly|adv|presupus, se pare (fără dovadă)|He allegedly stole the money.|Se presupune că a furat banii.|The minister allegedly accepted bribes.|Ministrul ar fi acceptat mită.
 presumably|adv|probabil, presupun|Presumably, they'll call us when they arrive.|Probabil ne vor suna când ajung.|You're presumably aware of the risks.|Presupun că ești conștient de riscuri.
 notably|adv|în special, mai ales|Several countries, notably Sweden, have banned it.|Mai multe țări, în special Suedia, au interzis-o.|The film was notably successful in Asia.|Filmul a avut un succes deosebit în Asia.
-inadvertently|adv|din neatenție, fără să vrea|I inadvertently deleted the file.|Am șters fișierul din neatenție.|She inadvertently revealed the secret.|A dezvăluit secretul fără să vrea.
+inadvertently|adv|din neatenție, fără să vrea, involuntar|I inadvertently deleted the file.|Am șters fișierul din neatenție.|She inadvertently revealed the secret.|A dezvăluit secretul fără să vrea.
 categorically|adv|categoric|The company categorically denied the claims.|Compania a negat categoric acuzațiile.|I can categorically say that it's not true.|Pot să spun categoric că nu e adevărat.
 wholeheartedly|adv|din toată inima, pe deplin|I agree wholeheartedly.|Sunt pe deplin de acord.|She threw herself wholeheartedly into the project.|S-a implicat din toată inima în proiect.
 reluctantly|adv|fără tragere de inimă|He reluctantly agreed to help.|A acceptat fără tragere de inimă să ajute.|She reluctantly admitted she was wrong.|A recunoscut cu greu că a greșit.
@@ -185,7 +185,7 @@ heated debate|phr|dezbatere aprinsă|The proposal sparked a heated debate.|Propu
 sheer luck|phr|noroc curat|We won by sheer luck.|Am câștigat din noroc curat.|It was sheer luck that nobody was hurt.|A fost noroc curat că nimeni n-a fost rănit.
 a sense of urgency|phr|un sentiment de urgență|There's no sense of urgency in the government.|Guvernul nu dă niciun semn că s-ar grăbi.|The report gave the issue a new sense of urgency.|Raportul a dat problemei un nou sentiment de urgență.
 take precedence over|phr|a avea prioritate față de|Safety takes precedence over speed.|Siguranța are prioritate față de viteză.|Family should take precedence over work.|Familia ar trebui să aibă prioritate față de muncă.
-hold sway|phr|a domina, a avea influență|Old ideas still hold sway in the party.|Ideile vechi încă domină în partid.|For centuries, the Church held sway over Europe.|Timp de secole, Biserica a avut o mare influență asupra Europei.
+hold sway|phr|a domina, a avea influență, a avea putere|Old ideas still hold sway in the party.|Ideile vechi încă domină în partid.|For centuries, the Church held sway over Europe.|Timp de secole, Biserica a avut o mare influență asupra Europei.
 run counter to|phr|a contrazice, a merge împotriva|The results run counter to what we expected.|Rezultatele contrazic ce ne așteptam.|The policy runs counter to our values.|Politica merge împotriva valorilor noastre.
 stand to reason|phr|a fi logic, de la sine înțeles|It stands to reason that tired drivers make mistakes.|E logic că șoferii obosiți greșesc.|If prices rise, it stands to reason that sales will fall.|Dacă prețurile cresc, e de la sine înțeles că vânzările vor scădea.
 vested interest|phr|interes personal (direct)|Oil companies have a vested interest in the old system.|Companiile petroliere au un interes direct în vechiul sistem.|He has a vested interest in the result.|Are un interes personal în rezultat.

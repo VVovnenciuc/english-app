@@ -224,7 +224,7 @@ hair|n, unc|păr|She has long dark hair.|Are părul lung și închis la culoare.
 hand|n|mână (palmă)|Wash your hands before dinner.|Spălați-vă pe mâini înainte de cină.|Raise your hand.|Ridică mâna.
 arm|n|braț|My arm hurts.|Mă doare brațul.|He has strong arms.|Are brațe puternice.
 leg|n|picior (întreg)|I have long legs.|Am picioare lungi.|My legs are tired.|Mă dor picioarele de oboseală.
-foot|n, pl. feet|labă a piciorului|My feet are cold.|Mi-e frig la picioare.|I go to work on foot.|Merg la muncă pe jos.
+foot|n, pl. feet|picior (de la gleznă în jos), laba piciorului|My feet are cold.|Mi-e frig la picioare.|I go to work on foot.|Merg la muncă pe jos.
 back|n|spate|My back hurts.|Mă doare spatele.|Lie on your back.|Întinde-te pe spate.
 ill|adj|bolnav (GB; US: sick)|I'm ill today.|Sunt bolnav azi.|She's ill in bed.|E bolnavă la pat.
 sick|adj|bolnav|My son is sick.|Fiul meu e bolnav.|I feel sick.|Mi-e rău.

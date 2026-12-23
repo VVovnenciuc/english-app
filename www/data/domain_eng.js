@@ -36,11 +36,11 @@ toolbox|n|cutie de scule|Put the hammer back in the toolbox.|Pune ciocanul la lo
 @B2
 =hammer;screw;nail;pipe;pump;valve;assemble;prototype;automation;downtime
 weld|v|a suda|The two parts are welded together.|Cele două piese sunt sudate.|He learned to weld at eighteen.|A învățat să sudeze la optsprezece ani.
-lathe|n|strung|She operates a lathe in a small workshop.|Lucrează la strung într-un atelier mic.|Never leave the lathe running.|Nu lăsa niciodată strungul pornit.
+lathe|n|strung (mașină care prelucrează metal, lemn)|She operates a lathe in a small workshop.|Lucrează la strung într-un atelier mic.|Never leave the lathe running.|Nu lăsa niciodată strungul pornit.
 circuit breaker|phr|întrerupător automat, disjunctor|The circuit breaker cut the power.|Disjunctorul a întrerupt curentul.|Reset the circuit breaker in the basement.|Resetează disjunctorul din subsol.
 tolerance|n|toleranță (abatere admisă)|The tolerance is only 0.1 {millimetres|millimeters}.|Toleranța e de numai 0,1 milimetri.|This part is outside the tolerance.|Piesa asta e în afara toleranței.
 quality control|phr|controlul calității|Quality control rejected the whole batch.|Controlul calității a respins tot lotul.|He's responsible for quality control.|Răspunde de controlul calității.
-torque|n, unc|cuplu (de forțe)|This engine produces a lot of torque.|Motorul ăsta produce un cuplu mare.|Tighten the bolts to the correct torque.|Strângeți șuruburile la cuplul corect.
+torque|n, unc|cuplu, moment de torsiune|This engine produces a lot of torque.|Motorul ăsta produce un cuplu mare.|Tighten the bolts to the correct torque.|Strângeți șuruburile la cuplul corect.
 friction|n, unc|frecare|Oil reduces friction between the parts.|Uleiul reduce frecarea dintre piese.|Friction produces heat.|Frecarea produce căldură.
 hydraulic|adj|hidraulic|The digger has a hydraulic arm.|Excavatorul are un braț hidraulic.|There's a leak in the hydraulic system.|E o scurgere în sistemul hidraulic.
 pneumatic|adj|pneumatic|They used a pneumatic drill on the road.|Au folosit un ciocan pneumatic pe stradă.|The doors have a pneumatic system.|Ușile au un sistem pneumatic.
@@ -79,7 +79,7 @@ commissioning|n, unc|punere în funcțiune|Commissioning of the plant is planned
 schematic|n|schemă (electrică, tehnică)|According to the schematic, this valve should be closed.|Conform schemei, valva asta ar trebui să fie închisă.|The schematic is out of date.|Schema e depășită.
 feasibility study|phr|studiu de fezabilitate|The feasibility study took six months.|Studiul de fezabilitate a durat șase luni.|A feasibility study will show if it's worth it.|Un studiu de fezabilitate va arăta dacă merită.
 finite element analysis|phr|analiză cu elemente finite|Finite element analysis showed where the part would break.|Analiza cu elemente finite a arătat unde s-ar rupe piesa.|We ran a finite element analysis on the bridge.|Am făcut o analiză cu elemente finite a podului.
-ductile|adj|ductil|Copper is ductile enough to make thin wire.|Cuprul e destul de ductil pentru sârmă subțire.|Ductile metals bend before they break.|Metalele ductile se îndoaie înainte să se rupă.
+ductile|adj|ductil, care se poate întinde fără să se rupă|Copper is ductile enough to make thin wire.|Cuprul e destul de ductil pentru sârmă subțire.|Ductile metals bend before they break.|Metalele ductile se îndoaie înainte să se rupă.
 viscosity|n, unc|vâscozitate|The viscosity of oil changes with temperature.|Vâscozitatea uleiului se schimbă cu temperatura.|Honey has a high viscosity.|Mierea are o vâscozitate mare.
 alternating current|phr|curent alternativ|Homes are supplied with alternating current.|Locuințele sunt alimentate cu curent alternativ.|Alternating current travels well over long distances.|Curentul alternativ se transportă bine la distanțe mari.
 direct current|phr|curent continuu|Batteries supply direct current.|Bateriile furnizează curent continuu.|The charger converts it into direct current.|Încărcătorul îl transformă în curent continuu.

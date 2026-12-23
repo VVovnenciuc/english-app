@@ -410,7 +410,7 @@ function sessionBlocks() {
   return blocks.filter((b) => (!b.min || goal >= b.min) && (!b.turn || goal >= 60 || b.k === turn));
 }
 const st0 = () => St.settings();
-function Home() {
+function Home(keepTip = false) {
   setTitle('VV English');
   const fresh = !Object.keys(St.S().cards).length;
   if (!st0().welcomed) { Welcome(); return; }
@@ -430,7 +430,9 @@ function Home() {
   const sk = skillProfile().filter((x) => x.v !== null).sort((a, b) => a.v - b.v)[0];
   const nWords = Gen.learnedWords().length; const lost = !St.streak() && !St.isActive(t) && nWords && daysAway(St.S().days, St.isActive, St.dayKey) >= 1;
   const plan = planText();
-  const tip = TIPS[Math.floor(Date.now() / 864e5) % TIPS.length];
+  // alt sfat la fiecare deschidere a paginii Azi (pe rând, ca să apară toate); schimbarea obiectivului nu îl schimbă
+  if (!keepTip) { St.S().tipN = ((St.S().tipN ?? -1) + 1) % TIPS.length; St.save(); }
+  const tip = TIPS[(St.S().tipN || 0) % TIPS.length];
   view.innerHTML = `
     <div class="card hero">
       <div class="hero-row">
@@ -457,7 +459,7 @@ function Home() {
   $$('[data-b]').forEach((el) => el.onclick = () => blocks[+el.dataset.b].run());
   if (next) $('#go').onclick = () => next.run();
   else $('#more').onclick = () => { const l = nextLesson(); if (l) go(Lesson, l.id); else go(NewWords, 10); };
-  $$('[data-g]').forEach((b) => b.onclick = () => { st.dailyGoal = +b.dataset.g; St.save(); Home(); });
+  $$('[data-g]').forEach((b) => b.onclick = () => { st.dailyGoal = +b.dataset.g; St.save(); Home(true); });
   const w = $('#weak'); if (w) w.onclick = () => sk.go();
   const mx = $('#mix'); if (mx) mx.onclick = () => go(MixedReview);
   $('#tips').onclick = () => go(LearnTips);
@@ -3298,7 +3300,7 @@ function Settings() {
     </div>
     <div class="card form">
       <h3>Backup progres</h3>
-      <p class="muted small">Backup-ul include tot: cuvintele, lecțiile, statisticile, ⭐ ${St.S().game.xp} puncte, seria, protecțiile 🧊 și insignele.</p>
+      <p class="muted small">Backup-ul include tot istoricul învățării: cuvintele și repetările lor, lecțiile, testele, greșelile, statisticile pe zile, ⭐ ${St.S().game.xp} puncte, seria, protecțiile 🧊 și insignele.</p>
       <div class="row"><button id="exp" class="primary">💾 Salvează în fișier</button><button id="imp" class="ghost">📂 Restaurează din fișier</button></div>
       <input id="bkf" type="file" hidden>
       <div id="bkres" class="muted small"></div>
@@ -3342,8 +3344,8 @@ function Settings() {
   const restore = (txt) => {
     try {
       const b = St.readBackup(txt); const cur = St.S();
-      const line = (w, xp) => `${w} cuvinte, ${xp} puncte`;
-      if (!confirm(`Backup${b.savedAt ? ' din ' + new Date(b.savedAt).toLocaleString('ro-RO', { dateStyle: 'long', timeStyle: 'short' }) : ''}: ${line(b.words, b.xp)}.\nAcum în aplicație: ${line(Object.keys(cur.cards).length, cur.game.xp)}.\n\nÎnlocuiești progresul actual cu cel din backup?`)) return;
+      const line = (w, xp, d) => `${count(w, 'cuvânt', 'cuvinte')}, ${count(xp, 'punct', 'puncte')}, ${count(d, 'zi', 'zile')} de învățare`;
+      if (!confirm(`Backup${b.savedAt ? ' din ' + new Date(b.savedAt).toLocaleString('ro-RO', { dateStyle: 'long', timeStyle: 'short' }) : ''}: ${line(b.words, b.xp, b.days)}.\nAcum în aplicație: ${line(Object.keys(cur.cards).length, cur.game.xp, Object.values(cur.days).filter(St.isActive).length)}.\n\nÎnlocuiești progresul actual cu cel din backup?`)) return;
       St.importData(txt);
       sessionStorage.setItem('restored', '1'); location.reload(); // repornire: varianta UK/US și reamintirile vin din backup
     } catch (err) { bkMsg('❌ ' + err.message); }

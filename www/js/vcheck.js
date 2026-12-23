@@ -32,13 +32,15 @@ export function vcStats(list) {
 }
 
 // Verifică răspunsul; un sinonim (alt cuvânt cu aceeași traducere) e „aproape corect”.
-const normRo = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+// Traducerile pot avea mai multe sinonime („a fi falit, a nu avea niciun ban”): e destul unul comun.
+const senses = (s) => String(s || '').toLowerCase().replace(/\([^)]*\)/g, ' ').split(/[,;]/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
 export function vcCheck(w, given) {
   const r = check(given, answersOf(w));
   if (r.res !== 'wrong') return r;
-  const syn = WORDS.filter((x) => x.id !== w.id && normRo(x.ro) === normRo(w.ro));
+  const mine = new Set(senses(w.ro));
+  const syn = WORDS.filter((x) => x.id !== w.id && senses(x.ro).some((s) => mine.has(s)));
   for (const x of syn) {
-    if (check(given, answersOf(x)).res === 'ok') return { res: 'almost', expected: w.en, why: `Și „${x.en}” înseamnă „${w.ro}”, dar aici se căuta „${w.en}”.`, syn: true };
+    if (check(given, answersOf(x)).res === 'ok') return { res: 'almost', expected: w.en, why: `Și „${x.en}” înseamnă „${senses(x.ro).find((s) => mine.has(s))}”, dar aici se căuta „${w.en}”.`, syn: true };
   }
   return r;
 }

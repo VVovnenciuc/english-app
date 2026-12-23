@@ -52,7 +52,7 @@ optional|adj|opțional|Music is optional in the last year.|Muzica e opțională 
 tuition fees|phr|taxe de școlarizare|Tuition fees in the UK are very high.|Taxele de școlarizare în Marea Britanie sunt foarte mari.|She works part-time to pay her tuition fees.|Lucrează cu jumătate de normă ca să-și plătească taxele de școlarizare.
 scholarship|n|bursă (de studii)|He got a scholarship to study at Harvard.|A primit o bursă ca să studieze la Harvard.|The scholarship covers all the costs.|Bursa acoperă toate costurile.
 assignment|n|temă, lucrare|I have to hand in an assignment tomorrow.|Trebuie să predau o lucrare mâine.|The teacher gave us a difficult assignment.|Profesorul ne-a dat o temă grea.
-plagiarism|n, unc|plagiat|Plagiarism is a serious offence at university.|Plagiatul e o abatere gravă la universitate.|The software checks essays for plagiarism.|Programul verifică eseurile pentru plagiat.
+plagiarism|n, unc|plagiat (copierea muncii altcuiva)|Plagiarism is a serious offence at university.|Plagiatul e o abatere gravă la universitate.|The software checks essays for plagiarism.|Programul verifică eseurile pentru plagiat.
 cheat|v|a copia, a trișa|He was caught cheating in the exam.|A fost prins copiind la examen.|Don't cheat — it's not worth it.|Nu copia — nu merită.
 {memorise|memorize}|v|a memora|I can't {memorise|memorize} all these dates.|Nu pot memora toate datele astea.|Actors have to {memorise|memorize} their lines.|Actorii trebuie să-și memoreze replicile.
 distance learning|phr|învățământ la distanță|Distance learning became common during the pandemic.|Învățământul la distanță a devenit obișnuit în timpul pandemiei.|She did her degree through distance learning.|Și-a luat diploma prin învățământ la distanță.
@@ -61,7 +61,7 @@ mature student|phr|student la vârsta adultă|She went back to university as a m
 fall behind|phr|a rămâne în urmă|If you miss classes, you'll fall behind.|Dacă lipsești de la ore, o să rămâi în urmă.|He fell behind with his homework.|A rămas în urmă cu temele.
 pass with flying {colours|colors}|phr|a trece cu brio|She passed her driving test with flying {colours|colors}.|A trecut examenul de conducere cu brio.|Don't worry, you'll pass with flying {colours|colors}.|Nu-ți face griji, o să treci cu brio.
 academic|adj|academic|The academic year starts in September.|Anul universitar începe în septembrie.|He's not very academic, but he's great with his hands.|Nu e prea înclinat spre studiu, dar se pricepe la lucru manual.
-lecturer|n|lector (universitar)|She's a lecturer in history at Cambridge.|E lector de istorie la Cambridge.|The lecturer spoke for two hours.|Lectorul a vorbit două ore.
+lecturer|n|lector, profesor (universitar)|She's a lecturer in history at Cambridge.|E lector de istorie la Cambridge.|The lecturer spoke for two hours.|Lectorul a vorbit două ore.
 seminar|n|seminar|We have a seminar every Tuesday.|Avem seminar în fiecare marți.|Students must take part in the seminars.|Studenții trebuie să participe la seminarii.
 dissertation|n|lucrare de licență / disertație|I'm writing my dissertation on climate policy.|Îmi scriu lucrarea de licență despre politica climatică.|The dissertation is due in May.|Lucrarea trebuie predată în mai.
 tutor|n|meditator; îndrumător|My parents paid for a {maths|math} tutor.|Părinții mi-au plătit un meditator la matematică.|Each student has a personal tutor.|Fiecare student are un îndrumător personal.
@@ -92,7 +92,7 @@ tongue-twister|n|frământare de limbă|“She sells seashells” is a famous to
 
 #Bani și consum
 consumer|n|consumator|Consumers are spending less this year.|Consumatorii cheltuie mai puțin anul acesta.|The law protects consumers.|Legea protejează consumatorii.
-consumerism|n, unc|consumerism|Some people {criticise|criticize} consumerism at Christmas.|Unii critică consumerismul de Crăciun.|Consumerism is bad for the planet.|Consumerismul e rău pentru planetă.
+consumerism|n, unc|consumerism, cumpărat în exces|Some people {criticise|criticize} consumerism at Christmas.|Unii critică consumerismul de Crăciun.|Consumerism is bad for the planet.|Consumerismul e rău pentru planetă.
 overpriced|adj|prea scump|The food at the airport is overpriced.|Mâncarea de la aeroport e prea scumpă.|I think these shoes are overpriced.|Cred că pantofii ăștia sunt prea scumpi.
 interest|n, unc|dobândă|The bank charges eight percent interest.|Banca percepe o dobândă de opt la sută.|My savings account pays very little interest.|Contul meu de economii are o dobândă foarte mică.
 impulse buy|phr|cumpărătură din impuls|The hat was an impulse buy.|Pălăria a fost o cumpărătură din impuls.|Supermarkets put sweets near the till to encourage impulse buys.|Supermarketurile pun dulciuri lângă casă ca să încurajeze cumpărăturile din impuls.
@@ -101,13 +101,13 @@ rip-off|n|țeapă, preț exagerat|Ten pounds for a coffee? What a rip-off!|Zece 
 cost a fortune|phr|a costa o avere|Their wedding cost a fortune.|Nunta lor a costat o avere.|Repairing the roof will cost a fortune.|Repararea acoperișului va costa o avere.
 save up|phr|a strânge bani (pentru)|I'm saving up for a new laptop.|Strâng bani pentru un laptop nou.|They saved up for years to buy a house.|Au strâns bani ani de zile ca să-și cumpere o casă.
 splash out|phr|a cheltui mult (pe ceva plăcut)|We splashed out on a five-star hotel.|Am cheltuit o grămadă pe un hotel de cinci stele.|Let's splash out for your birthday.|Hai să ne răsfățăm de ziua ta.
-be broke|phr|a fi lefter|I can't come out — I'm broke.|Nu pot ieși — sunt lefter.|Students are often broke at the end of the month.|Studenții sunt adesea lefteri la sfârșitul lunii.
+be broke|phr|a fi falit, a nu avea niciun ban|I can't come out — I'm broke.|Nu pot ieși — sunt falit, nu am niciun ban.|Students are often broke at the end of the month.|Studenții rămân adesea fără bani la sfârșitul lunii.
 cash-only|adj|doar cu numerar|It's a cash-only restaurant.|E un restaurant unde se plătește doar cu numerar.|The market is cash-only.|La piață se plătește doar cash.
-hard-up|adj|strâmtorat (financiar)|We're a bit hard-up this month.|Suntem cam strâmtorați luna asta.|Students are often hard-up.|Studenții sunt adesea strâmtorați.
+hard-up|adj|strâmtorat, cu foarte puțini bani|We're a bit hard-up this month.|Suntem cam strâmtorați luna asta.|Students are often hard-up.|Studenții sunt adesea strâmtorați.
 income tax|phr|impozit pe venit|Income tax is deducted from your salary.|Impozitul pe venit se reține din salariu.|The government lowered income tax.|Guvernul a redus impozitul pe venit.
 wealth|n, unc|bogăție, avere|He made his wealth in property.|Și-a făcut averea din imobiliare.|Wealth doesn't always bring happiness.|Bogăția nu aduce întotdeauna fericire.
 pay off|phr|a achita (o datorie); a da roade|It took ten years to pay off the loan.|Au trebuit zece ani ca să achit împrumutul.|All that hard work paid off.|Toată munca aceea a dat roade.
-overdraft|n|descoperit de cont|I have an overdraft of five hundred pounds.|Am un descoperit de cont de cinci sute de lire.|Overdrafts can be expensive.|Descoperitul de cont poate fi scump.
+overdraft|n|descoperit de cont (cont pe minus, permis de bancă)|I have an overdraft of five hundred pounds.|Am un descoperit de cont de cinci sute de lire.|Overdrafts can be expensive.|Descoperitul de cont poate fi scump.
 cashback|n, unc|cashback (bani returnați)|This card gives you two percent cashback.|Cardul ăsta îți dă doi la sută cashback.|Can I get cashback at the till?|Pot scoate numerar la casă?
 in the red|phr|pe minus (în cont)|My account is in the red again.|Contul meu e iar pe minus.|The company has been in the red for two years.|Compania e pe pierdere de doi ani.
 value for money|phr|raport bun calitate-preț|The meal was good value for money.|Masa a avut un raport bun calitate-preț.|Is this phone good value for money?|Telefonul ăsta merită banii?
@@ -122,7 +122,7 @@ traffic jam|phr|ambuteiaj|We were stuck in a traffic jam for an hour.|Am stat bl
 pedestrian|n|pieton|This street is for pedestrians only.|Strada asta e doar pentru pietoni.|A pedestrian was hit by a car.|Un pieton a fost lovit de o mașină.
 urban|adj|urban|Urban areas are growing fast.|Zonele urbane cresc rapid.|Urban life can be stressful.|Viața la oraș poate fi stresantă.
 rural|adj|rural|They moved to a rural area.|S-au mutat într-o zonă rurală.|Rural schools are often small.|Școlile rurale sunt adesea mici.
-gentrification|n, unc|gentrificare|Gentrification has pushed up rents in the area.|Gentrificarea a crescut chiriile în zonă.|Locals are worried about gentrification.|Localnicii sunt îngrijorați de gentrificare.
+gentrification|n, unc|gentrificare (un cartier sărac devine scump)|Gentrification has pushed up rents in the area.|Gentrificarea a crescut chiriile în zonă.|Locals are worried about gentrification.|Localnicii sunt îngrijorați de gentrificare.
 housing|n, unc|locuințe|There's a shortage of affordable housing.|Există o lipsă de locuințe accesibile.|Housing is very expensive in London.|Locuințele sunt foarte scumpe în Londra.
 move in|phr|a se muta (într-o locuință)|We moved in last week.|Ne-am mutat săptămâna trecută.|When are the new {neighbours|neighbors} moving in?|Când se mută noii vecini?
 feel at home|phr|a se simți ca acasă|Make yourself at home!|Simte-te ca acasă!|I felt at home in Lisbon immediately.|M-am simțit imediat ca acasă în Lisabona.
@@ -137,10 +137,10 @@ utility bills|phr|facturi la utilități|The rent doesn't include utility bills.
 #Mâncare și gastronomie
 cuisine|n|bucătărie (stil culinar)|I love Thai cuisine.|Ador bucătăria thailandeză.|The restaurant serves traditional Greek cuisine.|Restaurantul servește bucătărie grecească tradițională.
 {flavour|flavor}|n|aromă, gust|This ice cream comes in ten {flavours|flavors}.|Înghețata asta are zece arome.|Add some lemon for extra {flavour|flavor}.|Adaugă puțină lămâie pentru mai mult gust.
-bland|adj|fad, fără gust|The soup was a bit bland.|Supa era cam fadă.|Hospital food is often bland.|Mâncarea de la spital e adesea fadă.
+bland|adj|fără gust, fad|The soup was a bit bland.|Supa era cam fadă.|Hospital food is often bland.|Mâncarea de la spital e adesea fadă.
 savoury|adj|sărat, nedulce (gustos)|Do you prefer sweet or {savoury|savory} snacks?|Preferi gustări dulci sau sărate?|We had a {savoury|savory} pancake with cheese.|Am mâncat o clătită sărată cu brânză.
 mouth-watering|adj|apetisant|The smell from the bakery was mouth-watering.|Mirosul de la brutărie îți lăsa gura apă.|They served mouth-watering desserts.|Au servit deserturi apetisante.
-starving|adj|lihnit, mort de foame|I'm starving — let's eat!|Mor de foame — hai să mâncăm!|The kids were starving after the walk.|Copiii erau lihniți după plimbare.
+starving|adj|mort de foame, lihnit|I'm starving — let's eat!|Mor de foame — hai să mâncăm!|The kids were starving after the walk.|Copiii erau lihniți după plimbare.
 vegan|adj|vegan|The café has lots of vegan options.|Cafeneaua are multe opțiuni vegane.|She's been vegan for five years.|E vegană de cinci ani.
 dairy|n, unc|lactate|I can't eat dairy.|Nu pot mânca lactate.|Cheese and yogurt are dairy products.|Brânza și iaurtul sunt produse lactate.
 processed food|phr|alimente procesate|Processed food often contains a lot of salt.|Alimentele procesate conțin adesea multă sare.|Try to avoid processed food.|Încearcă să eviți alimentele procesate.
@@ -173,7 +173,7 @@ let alone|phr|darămite, cu atât mai puțin|I can't afford a bike, let alone a 
 all in all|phr|una peste alta|All in all, it was a great year.|Una peste alta, a fost un an grozav.|All in all, I'm happy with the result.|Una peste alta, sunt mulțumit de rezultat.
 hence|adv|de aici, prin urmare|The road was closed, hence the delay.|Drumul era închis, de aici și întârzierea.|It's handmade and hence expensive.|E făcut de mână și, prin urmare, scump.
 thus|adv|astfel, prin urmare|Prices rose; thus, sales fell.|Prețurile au crescut; astfel, vânzările au scăzut.|The plan was cheaper and thus more popular.|Planul era mai ieftin și deci mai popular.
-albeit|conj|deși, chiar dacă|It was a success, albeit a small one.|A fost un succes, deși unul mic.|She agreed, albeit reluctantly.|A fost de acord, deși fără tragere de inimă.
+albeit|conj|deși, chiar dacă (formal)|It was a success, albeit a small one.|A fost un succes, deși unul mic.|She agreed, albeit reluctantly.|A fost de acord, deși fără tragere de inimă.
 on the contrary|phr|dimpotrivă|“Are you bored?” “On the contrary, I'm having a great time!”|„Te plictisești?” „Dimpotrivă, mă distrez grozav!”|It isn't cheap. On the contrary, it's very expensive.|Nu e ieftin. Dimpotrivă, e foarte scump.
 in the long run|phr|pe termen lung|Exercise will save you money in the long run.|Sportul o să te scutească de bani pe termen lung.|In the long run, it's a good investment.|Pe termen lung, e o investiție bună.
 after all|phr|până la urmă; doar (că)|Don't be angry with him — he's only a child, after all.|Nu te supăra pe el — doar e un copil.|It didn't rain after all.|Până la urmă n-a plouat.

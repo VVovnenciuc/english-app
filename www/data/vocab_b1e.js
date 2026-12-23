@@ -9,7 +9,7 @@ poetry|n, unc|poezie|She writes poetry.|Scrie poezie.|We read some English poetr
 religious|adj|religios|Are you religious?|Ești religios?|It's a religious holiday.|E o sărbătoare religioasă.
 temple|n|templu|We visited an old temple in Kyoto.|Am vizitat un templu vechi în Kyoto.|The temple is 2,000 years old.|Templul are 2.000 de ani.
 saint|n|sfânt|The church is named after a saint.|Biserica poartă numele unui sfânt.|She's a saint — she helps everyone.|E o sfântă — îi ajută pe toți.
-heaven|n|rai|They believe in heaven.|Ei cred în rai.|This cake is heaven!|Prăjitura asta e divină!
+heaven|n|rai, cer|They believe in heaven.|Ei cred în rai.|This cake is heaven!|Prăjitura asta e divină!
 ghost|n|fantomă|Do you believe in ghosts?|Crezi în fantome?|People say the castle has a ghost.|Se spune că în castel e o fantomă.
 royal|adj|regal|We saw the royal palace.|Am văzut palatul regal.|The royal family lives in London.|Familia regală locuiește la Londra.
 nation|n|națiune|The whole nation watched the match.|Toată națiunea s-a uitat la meci.|The United Nations has 193 members.|Organizația Națiunilor Unite are 193 de membri.

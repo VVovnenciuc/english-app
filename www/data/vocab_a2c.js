@@ -195,5 +195,5 @@ soon|adv|curând|See you soon!|Pe curând!|The film starts soon.|Filmul începe 
 recently|adv|recent, în ultima vreme|I've been very busy recently.|Am fost foarte ocupat în ultima vreme.|Have you seen any good films recently?|Ai văzut vreun film bun recent?
 eventually|adv|în cele din urmă (NU „eventual”!)|We eventually found the hotel.|În cele din urmă am găsit hotelul.|He eventually agreed.|Până la urmă a fost de acord.
 actually|adv|de fapt, în realitate (NU „actual”!)|Actually, I'm from Ireland, not England.|De fapt, sunt din Irlanda, nu din Anglia.|I didn't actually see him.|De fapt nu l-am văzut.
-unless|conj|dacă nu, doar dacă|We'll go unless it rains.|Mergem, dacă nu plouă.|Don't call me unless it's important.|Nu mă suna decât dacă e important.
+unless|conj|dacă nu, decât dacă|We'll go unless it rains.|Mergem, dacă nu plouă.|Don't call me unless it's important.|Nu mă suna decât dacă e important.
 `};

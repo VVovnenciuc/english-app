@@ -376,6 +376,8 @@ console.log(`Generate OK: ${gens.length}`);
   if (VC.vcCheck(w1, w1.en).res !== 'ok' || VC.vcCheck(w1, 'zzzz').res !== 'wrong') err('vcheck: verificarea răspunsului');
   const syn = WORDS.find((w) => WORDS.some((x) => x.id !== w.id && x.ro === w.ro && x.en.toLowerCase() !== w.en.toLowerCase() && !w.alts.includes(x.en)));
   if (syn) { const x = WORDS.find((y) => y.id !== syn.id && y.ro === syn.ro && y.en.toLowerCase() !== syn.en.toLowerCase()); const r = VC.vcCheck(syn, x.en); if (r.res === 'wrong') err(`vcheck: sinonimul ${x.en} pentru ${syn.en} respins`); }
+  const broke = WORDS.find((w) => w.en === 'be broke'); if (!/a fi falit, a nu avea niciun ban/.test(broke.ro)) err('traducere: be broke');
+  { const g = (en) => WORDS.find((w) => w.en === en); const r = VC.vcCheck(g('thorough'), 'meticulous'); if (r.res !== 'wrong') err('vcheck: cuvinte fără traducere comună'); const q = VC.vcCheck(g('hermit'), 'recluse'); if (q.res !== 'wrong') err('vcheck: cuvânt inexistent'); const z = VC.vcCheck(g('rebuke'), 'reprimand'); if (z.res === 'wrong') err('vcheck: un sinonim comun trebuie să fie „aproape corect”'); }
   VC.vcReset(a1); if (VC.vcStats(a1).bad || Object.keys(VC.vc()).length) err('vcheck: resetarea');
   St.resetAll();
   console.log(`Verificare vocabular OK (${a1.length} cuvinte A1)`);
@@ -407,6 +409,17 @@ console.log(`Generate OK: ${gens.length}`);
   for (const [n, t] of [['fișier', file], ['text vechi', legacy]]) {
     St.resetAll(); St.importData(t);
     if (St.S().cards['x:1']?.reps !== 3 || St.S().game.xp !== 77 || St.settings().variant !== 'US' || St.S().app || St.S().state) err(`backup: restaurare din ${n}`);
+  }
+  // tot istoricul învățării trece prin fișier: orice secțiune a stării, neschimbată
+  {
+    St.resetAll(); const s = St.S();
+    for (let i = 0; i < 400; i++) s.days[St.dayKey(Date.now() - i * 864e5)] = { time: 600, rev: i, newc: 1, ok: 2, bad: 1, steps: {}, xp: 20 };
+    Object.assign(s, { exams: [{ level: 'A2', total: 80 }], placement: { level: 'B1' }, texts: { a: 1 }, writing: { w: 'text' }, vcheck: { x: { r: 'ok' } }, irv: { go: 1 } });
+    s.cards['x:1'] = { reps: 5, lapses: 1, due: 1, last: 2 }; St.recordAttempt('r1', false, { q: 'q', given: 'a', exp: 'b' });
+    const full = JSON.stringify(s); const f = St.exportData(); St.resetAll(); St.importData(f);
+    const sorted = (x) => JSON.stringify(x, (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort()) : v));
+    if (sorted(St.S()) !== sorted(JSON.parse(full))) err('backup: istoricul învățării nu se restaurează complet');
+    if (St.readBackup(f).days !== 400) err('backup: numărul de zile');
   }
   const before = JSON.stringify(St.S());
   for (const t of ['', 'abc', 'null', '[]', '{}', '{"cards":[]}', '{"cards":{},"days":5}', file.slice(0, -20), JSON.stringify({ app: 'alta', state: { cards: {} } })]) {

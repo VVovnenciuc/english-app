@@ -21,7 +21,7 @@ slave|n|sclav|They were treated like slaves.|Au fost tratați ca niște sclavi.|
 devil|n|diavol|Speak of the devil!|Vorbești de lup...|He's a little devil.|E un mic drăcușor.
 shield|n|scut|The soldier carried a shield.|Soldatul purta un scut.|Sun cream is a shield against UV.|Crema de soare e un scut împotriva UV.
 alien|n|extraterestru; străin|The film is about aliens.|Filmul e despre extratereștri.|The idea was alien to him.|Ideea îi era străină.
-execution|n|execuție|The execution took place at dawn.|Execuția a avut loc în zori.|The plan was good but the execution was poor.|Planul a fost bun, dar punerea în practică slabă.
+execution|n|execuție; punere în aplicare|The execution took place at dawn.|Execuția a avut loc în zori.|The plan was good but the execution was poor.|Planul a fost bun, dar punerea în practică slabă.
 fool|n|prost, nătâng|Don't be a fool!|Nu fi prost!|I felt like a fool.|M-am simțit ca un idiot.
 loop|n|buclă|The road makes a loop around the lake.|Drumul face o buclă în jurul lacului.|The song plays on a loop.|Cântecul se repetă în buclă.
 characteristic|n|caracteristică|Patience is her best characteristic.|Răbdarea e cea mai bună calitate a ei.|What are the characteristics of a good leader?|Care sunt caracteristicile unui lider bun?
@@ -55,7 +55,7 @@ transaction|n|tranzacție|The transaction was completed online.|Tranzacția a fo
 transformation|n|transformare|The city has undergone a transformation.|Orașul a trecut printr-o transformare.|Her transformation was amazing.|Transformarea ei a fost uimitoare.
 blade|n|lamă|The blade is very sharp.|Lama e foarte ascuțită.|A blade of grass.|Un fir de iarbă.
 bulk|n, unc|cea mai mare parte; vrac|The bulk of the work is done.|Cea mai mare parte a muncii e gata.|We buy rice in bulk.|Cumpărăm orez în cantități mari.
-census|n|recensământ|The census is every ten years.|Recensământul are loc la fiecare zece ani.|According to the census, the city has grown.|Conform recensământului, orașul a crescut.
+census|n|recensământ (numărarea populației)|The census is every ten years.|Recensământul are loc la fiecare zece ani.|According to the census, the city has grown.|Conform recensământului, orașul a crescut.
 corn|n, unc|porumb; grâne (UK)|We grow corn on the farm.|Cultivăm porumb la fermă.|Corn on the cob is delicious.|Porumbul fiert e delicios.
 pie|n|plăcintă|My grandmother makes apple pie.|Bunica face plăcintă cu mere.|Would you like a slice of pie?|Vrei o felie de plăcintă?
 raid|n|raid, descindere|Police carried out a raid on the house.|Poliția a făcut o descindere în casă.|The city was hit by air raids.|Orașul a fost lovit de raiduri aeriene.
@@ -67,7 +67,7 @@ grid|n|grilă, rețea|The streets are laid out in a grid.|Străzile sunt dispuse
 identification|n, unc|identificare; act de identitate|Do you have any identification?|Aveți vreun act de identitate?|The identification of the victim took days.|Identificarea victimei a durat zile.
 lap|n|poală; tur (de pistă)|The cat sat on my lap.|Pisica mi s-a așezat în poală.|He ran ten laps.|A alergat zece ture.
 mixture|n|amestec|Pour the mixture into a bowl.|Toarnă amestecul într-un bol.|I felt a mixture of fear and excitement.|Am simțit un amestec de frică și entuziasm.
-patent|n|brevet|She has a patent for her invention.|Are un brevet pentru invenția ei.|The patent expires next year.|Brevetul expiră anul viitor.
+patent|n|brevet (drept asupra unei invenții)|She has a patent for her invention.|Are un brevet pentru invenția ei.|The patent expires next year.|Brevetul expiră anul viitor.
 soap|n|săpun|Wash your hands with soap.|Spală-te pe mâini cu săpun.|She watches soap operas.|Se uită la telenovele.
 spray|n|spray; a pulveriza|Use a hair spray.|Folosește fixativ.|Spray the plants with water.|Pulverizează apă pe plante.
 suite|n|apartament (de hotel)|They stayed in the honeymoon suite.|Au stat în apartamentul pentru proaspăt căsătoriți.|The hotel has ten suites.|Hotelul are zece apartamente.
@@ -110,7 +110,7 @@ courtesy|n, unc|curtoazie, politețe|It's common courtesy to say thank you.|E o 
 goodness|n, unc|bunătate|My goodness!|Dumnezeule!|There's goodness in everyone.|E bunătate în fiecare.
 lip|n|buză|She bit her lip.|Și-a mușcat buza.|My lips are dry.|Am buzele uscate.
 valve|n|supapă, valvă|The valve was broken.|Supapa era stricată.|He had heart valve surgery.|A fost operat la o valvă a inimii.
-abundance|n, unc|abundență|There's an abundance of fruit.|E fruct din belșug.|Fish are found in abundance here.|Peștii sunt din abundență aici.
+abundance|n, unc|abundență, belșug|There's an abundance of fruit.|E fruct din belșug.|Fish are found in abundance here.|Peștii sunt din abundență aici.
 autonomy|n, unc|autonomie|The region wants more autonomy.|Regiunea vrea mai multă autonomie.|Teachers need some autonomy.|Profesorii au nevoie de o anumită autonomie.
 coral|n, unc|coral|The coral reef is dying.|Recifurile de corali mor.|We saw beautiful coral while diving.|Am văzut corali frumoși la scufundări.
 correlation|n|corelație|There's a correlation between diet and health.|Există o corelație între dietă și sănătate.|The study found no correlation.|Studiul n-a găsit nicio corelație.
@@ -132,7 +132,7 @@ renewal|n|reînnoire|The renewal of my passport took weeks.|Reînnoirea pașapor
 slaughter|n, unc|măcel|The slaughter of animals for meat.|Sacrificarea animalelor pentru carne.|It was a slaughter, not a battle.|A fost un măcel, nu o bătălie.
 swamp|n|mlaștină|Alligators live in the swamp.|Aligatorii trăiesc în mlaștină.|I'm swamped with work.|Sunt copleșit de muncă.
 synthesis|n|sinteză|The book is a synthesis of many ideas.|Cartea e o sinteză a multor idei.|Photosynthesis needs light.|Fotosinteza are nevoie de lumină.
-treason|n, unc|trădare (de țară)|He was accused of treason.|A fost acuzat de trădare.|Treason was punished by death.|Trădarea era pedepsită cu moartea.
+treason|n, unc|trădare de țară|He was accused of treason.|A fost acuzat de trădare.|Treason was punished by death.|Trădarea era pedepsită cu moartea.
 decay|n, unc|degradare; carie|The building fell into decay.|Clădirea s-a degradat.|Sugar causes tooth decay.|Zahărul provoacă carii.
 gateway|n|poartă (de intrare)|The city is the gateway to the north.|Orașul e poarta spre nord.|Education is a gateway to success.|Educația e poarta spre succes.
 imagery|n, unc|imagini, imagistică|The poem is full of rich imagery.|Poezia e plină de imagini bogate.|Satellite imagery showed the damage.|Imaginile din satelit au arătat pagubele.
@@ -148,8 +148,8 @@ cube|n|cub|Add two ice cubes.|Adaugă două cuburi de gheață.|Cut the cheese i
 fragment|n|fragment|Fragments of glass were everywhere.|Erau cioburi peste tot.|I only heard fragments of the conversation.|Am auzit doar frânturi din conversație.
 hormone|n|hormon|Stress affects your hormones.|Stresul îți afectează hormonii.|It's a growth hormone.|E un hormon de creștere.
 infinity|n, unc|infinit|The universe stretches to infinity.|Universul se întinde la infinit.|The sign for infinity is ∞.|Semnul pentru infinit e ∞.
-pier|n|debarcader, chei|We walked along the pier.|Ne-am plimbat pe debarcader.|Brighton has a famous pier.|Brighton are un debarcader celebru.
-predecessor|n|predecesor|She's more popular than her predecessor.|E mai populară decât predecesorul ei.|The new phone is faster than its predecessor.|Noul telefon e mai rapid decât modelul anterior.
+pier|n|ponton, debarcader, chei|We walked along the pier.|Ne-am plimbat pe debarcader.|Brighton has a famous pier.|Brighton are un debarcader celebru.
+predecessor|n|predecesor, cel dinainte|She's more popular than her predecessor.|E mai populară decât predecesorul ei.|The new phone is faster than its predecessor.|Noul telefon e mai rapid decât modelul anterior.
 scent|n|parfum, miros|The scent of roses filled the room.|Parfumul trandafirilor a umplut camera.|The dog followed the scent.|Câinele a urmat mirosul.
 surge|n|val, creștere bruscă|There was a surge in demand.|A avut loc o creștere bruscă a cererii.|She felt a surge of anger.|A simțit un val de furie.
 token|n|jeton; semn|Use a token for the machine.|Folosește un jeton pentru aparat.|Please accept this as a token of our thanks.|Vă rugăm să acceptați asta ca semn al recunoștinței noastre.

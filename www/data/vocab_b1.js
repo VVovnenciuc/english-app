@@ -10,7 +10,7 @@ couple|n|cuplu; câțiva|They're a lovely couple.|Sunt un cuplu minunat.|I'll be
 engaged|adj|logodit|Amira and Tom got engaged last summer.|Amira și Tom s-au logodit vara trecută.|Are they engaged or married?|Sunt logodiți sau căsătoriți?
 widow|n|văduvă|She became a widow at fifty.|A rămas văduvă la cincizeci de ani.|The widow lives alone now.|Văduva locuiește singură acum.
 stepmother|n|mamă vitregă|Her stepmother is very kind to her.|Mama ei vitregă e foarte bună cu ea.|He gets on well with his stepmother.|Se înțelege bine cu mama lui vitregă.
-only child|phr|copil unic|I'm an only child.|Sunt copil unic.|Being an only child can be lonely.|Să fii copil unic poate fi singuratic.
+only child|phr|copil unic, singur la părinți|I'm an only child.|Sunt copil unic.|Being an only child can be lonely.|Să fii copil unic poate fi singuratic.
 twin|n|geamăn, geamănă|Sara has a twin brother.|Sara are un frate geamăn.|The twins look exactly the same.|Gemenii arată exact la fel.
 generation|n|generație|Three generations live in that house.|Trei generații locuiesc în casa aceea.|The younger generation uses social media a lot.|Generația tânără folosește mult rețelele sociale.
 bring up|phr|a crește (un copil)|She was brought up by her grandparents.|A fost crescută de bunici.|It isn't easy to bring up three children.|Nu e ușor să crești trei copii.
@@ -35,8 +35,8 @@ reliable|adj|de încredere, serios|Kofi is very reliable — he never forgets an
 impatient|adj|nerăbdător|Don't be impatient — the bus will come.|Nu fi nerăbdător — o să vină autobuzul.|He gets impatient when he's hungry.|Devine nerăbdător când îi e foame.
 ambitious|adj|ambițios|He's ambitious and wants to be a manager.|E ambițios și vrea să devină manager.|That's a very ambitious plan.|E un plan foarte ambițios.
 stubborn|adj|încăpățânat|My dad is so stubborn!|Tata e atât de încăpățânat!|Don't be stubborn — just say sorry.|Nu fi încăpățânat — cere-ți scuze și gata.
-moody|adj|schimbător, toanelor|Teenagers are often moody.|Adolescenții sunt adesea toanelor.|Why are you so moody today?|De ce ești așa morocănos azi?
-easy-going|adj|relaxat, ușor de înțeles cu el|My new flatmate is very easy-going.|Noul meu coleg de apartament e foarte relaxat.|Our teacher is easy-going but fair.|Profesoara noastră e relaxată, dar corectă.
+moody|adj|cu toane, schimbător|Teenagers are often moody.|Adolescenții sunt adesea toanelor.|Why are you so moody today?|De ce ești așa morocănos azi?
+easy-going|adj|relaxat, cu care te înțelegi ușor|My new flatmate is very easy-going.|Noul meu coleg de apartament e foarte relaxat.|Our teacher is easy-going but fair.|Profesoara noastră e relaxată, dar corectă.
 bossy|adj|autoritar, care dă ordine|My older sister is really bossy.|Sora mea mai mare e foarte autoritară.|Stop being so bossy!|Nu mai da atâtea ordine!
 mean|adj|zgârcit (GB); răutăcios|He's too mean to buy anyone a drink.|E prea zgârcit ca să facă cuiva cinste.|That was a mean thing to say.|A fost o răutate ce ai spus.
 curious|adj|curios|Children are naturally curious.|Copiii sunt curioși de la natură.|I'm curious — what did he say?|Sunt curios — ce a spus?

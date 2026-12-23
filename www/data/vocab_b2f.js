@@ -4,7 +4,7 @@ export default { level: 'B2', pack: 'daily', text: `
 theft|n|furt|Car theft is common here.|Furturile de mașini sunt frecvente aici.|He was arrested for theft.|A fost arestat pentru furt.
 terrorism|n, unc|terorism|The country is fighting terrorism.|Țara luptă împotriva terorismului.|It was an act of terrorism.|A fost un act de terorism.
 terror|n, unc|groază, teroare|She screamed in terror.|A țipat îngrozită.|The city lived in terror.|Orașul trăia în teroare.
-custody|n, unc|custodie; arest|The mother got custody of the children.|Mama a primit custodia copiilor.|He's in police custody.|E în arestul poliției.
+custody|n, unc|custodie; arest, detenție|The mother got custody of the children.|Mama a primit custodia copiilor.|He's in police custody.|E în arestul poliției.
 detective|n|detectiv|The detective solved the case.|Detectivul a rezolvat cazul.|I love detective stories.|Îmi plac poveștile polițiste.
 investigator|n|anchetator|Investigators are looking into the crash.|Anchetatorii cercetează accidentul.|She's a private investigator.|E detectiv particular.
 inquiry|n|anchetă; cerere de informații|There will be an inquiry into the accident.|Va avea loc o anchetă privind accidentul.|Thank you for your inquiry.|Vă mulțumim pentru solicitare.
@@ -16,7 +16,7 @@ permit|n|permis, autorizație|You need a permit to park here.|Ai nevoie de un pe
 conviction|n|condamnare; convingere|He has two previous convictions.|Are două condamnări anterioare.|She spoke with conviction.|A vorbit cu convingere.
 judgment|n|judecată; hotărâre|I trust your judgment.|Am încredere în judecata ta.|The judge will give his judgment tomorrow.|Judecătorul își va da hotărârea mâine.
 corrupt|adj|corupt|The police officer was corrupt.|Polițistul era corupt.|They want to get rid of corrupt politicians.|Vor să scape de politicienii corupți.
-legitimate|adj|legitim|Is this a legitimate business?|E o afacere legitimă?|They have a legitimate reason to complain.|Au un motiv întemeiat să se plângă.
+legitimate|adj|legitim, legal, justificat|Is this a legitimate business?|E o afacere legitimă?|They have a legitimate reason to complain.|Au un motiv întemeiat să se plângă.
 mandatory|adj|obligatoriu|Wearing a seatbelt is mandatory.|Purtarea centurii e obligatorie.|The training is mandatory for all staff.|Instruirea e obligatorie pentru tot personalul.
 restricted|adj|restricționat|This is a restricted area.|E o zonă cu acces restricționat.|Access to the data is restricted.|Accesul la date e restricționat.
 confidential|adj|confidențial|This information is confidential.|Informația asta e confidențială.|Please keep it confidential.|Te rog, păstrează confidențialitatea.
@@ -84,7 +84,7 @@ complaint|n|reclamație, plângere|We received many complaints.|Am primit multe 
 suggestion|n|sugestie|Can I make a suggestion?|Pot să fac o sugestie?|Thanks for your suggestion.|Mulțumesc pentru sugestie.
 remark|n|remarcă|He made a rude remark.|A făcut o remarcă nepoliticoasă.|Her remarks upset many people.|Remarcile ei au supărat mulți oameni.
 dialogue|n|dialog|The film has very little {dialogue|dialog}.|Filmul are foarte puțin dialog.|The two countries started a {dialogue|dialog}.|Cele două țări au început un dialog.
-phrase|n|frază, expresie|Learn some useful phrases.|Învață câteva expresii utile.|What does this phrase mean?|Ce înseamnă expresia asta?
+phrase|n|expresie, grup de cuvinte (NU „frază”)|Learn some useful phrases.|Învață câteva expresii utile.|What does this phrase mean?|Ce înseamnă expresia asta?
 verbal|adj|verbal|They had a verbal agreement.|Aveau o înțelegere verbală.|He was a victim of verbal abuse.|A fost victima abuzului verbal.
 oral|adj|oral|The oral exam is next week.|Examenul oral e săptămâna viitoare.|Oral hygiene is important.|Igiena orală e importantă.
 commentary|n|comentariu (sportiv)|We listened to the match commentary.|Am ascultat comentariul meciului.|The book has a commentary on each poem.|Cartea are un comentariu la fiecare poezie.
@@ -93,7 +93,7 @@ objection|n|obiecție|Does anyone have any objections?|Are cineva vreo obiecție
 clarity|n, unc|claritate|The report lacks clarity.|Raportului îi lipsește claritatea.|She explained it with great clarity.|A explicat-o foarte clar.
 credibility|n, unc|credibilitate|The scandal damaged his credibility.|Scandalul i-a afectat credibilitatea.|The witness lacked credibility.|Martorul nu era credibil.
 consideration|n|considerație; luare în calcul|After careful consideration, we said yes.|După o analiză atentă, am spus da.|Show some consideration for others.|Arată puțină considerație față de ceilalți.
-convey|v|a transmite|Words can't convey how I feel.|Cuvintele nu pot exprima ce simt.|The message was clearly conveyed.|Mesajul a fost transmis clar.
+convey|v|a transmite, a comunica (o idee)|Words can't convey how I feel.|Cuvintele nu pot exprima ce simt.|The message was clearly conveyed.|Mesajul a fost transmis clar.
 interpret|v|a interpreta|How do you interpret this poem?|Cum interpretezi poezia asta?|She interpreted for the president.|A fost interpretă pentru președinte.
 interpretation|n|interpretare|There are many interpretations of the dream.|Există multe interpretări ale visului.|Her interpretation of the role was brilliant.|Interpretarea ei a rolului a fost strălucită.
 conclude|v|a încheia; a concluziona|The report concludes that the plan failed.|Raportul concluzionează că planul a eșuat.|Let me conclude with a story.|Permiteți-mi să închei cu o poveste.

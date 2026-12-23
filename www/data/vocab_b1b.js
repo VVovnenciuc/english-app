@@ -37,7 +37,7 @@ qualification|n|calificare, diplomă|What qualifications do you have?|Ce calific
 overtime|n, unc|ore suplimentare|I worked overtime every day last week.|Am făcut ore suplimentare în fiecare zi săptămâna trecută.|Do you get paid for overtime?|Ești plătit pentru orele suplimentare?
 resign|v|a demisiona|He resigned after ten years.|A demisionat după zece ani.|She's thinking of resigning.|Se gândește să demisioneze.
 fire|v|a concedia; foc|He was fired for being late.|A fost concediat pentru că întârzia.|The house was on fire.|Casa era în flăcări.
-in charge of|phr|răspunzător de, la conducerea|Who's in charge of the project?|Cine conduce proiectul?|She's in charge of twenty people.|Are în subordine douăzeci de oameni.
+in charge of|phr|responsabil de, la conducerea|Who's in charge of the project?|Cine conduce proiectul?|She's in charge of twenty people.|Are în subordine douăzeci de oameni.
 contract|n|contract|I signed a two-year contract.|Am semnat un contract pe doi ani.|Read the contract carefully.|Citește contractul cu atenție.
 internship|n|stagiu de practică|She's doing an internship at a bank.|Face un stagiu de practică la o bancă.|The internship lasts six months.|Stagiul durează șase luni.
 shift|n|tură (de lucru)|Nurses often work night shifts.|Asistentele lucrează adesea în tura de noapte.|My shift starts at six.|Tura mea începe la șase.
@@ -135,7 +135,7 @@ hostel|n|hostel, cămin|We stayed in a youth hostel.|Am stat la un hostel pentru
 breathtaking|adj|care îți taie respirația|The view from the top was breathtaking.|Priveliștea de sus îți tăia respirația.|It's a breathtaking landscape.|E un peisaj uluitor.
 off the beaten track|phr|departe de traseele turistice|We found a village off the beaten track.|Am găsit un sat departe de traseele turistice.|I prefer places off the beaten track.|Prefer locurile ferite de turiști.
 jet lag|phr|decalaj orar (oboseala după zbor)|I had terrible jet lag after flying to Tokyo.|Am avut un decalaj orar groaznic după zborul spre Tokyo.|How do you deal with jet lag?|Cum faci față decalajului orar?
-package holiday|phr|vacanță all-inclusive (pachet)|We booked a package holiday to Crete.|Am rezervat un pachet de vacanță în Creta.|Package holidays include flights and hotel.|Pachetele de vacanță includ zborul și hotelul.
+package holiday|phr|vacanță la pachet (transport și cazare incluse)|We booked a package holiday to Crete.|Am rezervat un pachet de vacanță în Creta.|Package holidays include flights and hotel.|Pachetele de vacanță includ zborul și hotelul.
 itinerary|n|itinerar|Here's the itinerary for our trip.|Iată itinerarul excursiei.|We changed our itinerary because of the weather.|Ne-am schimbat itinerarul din cauza vremii.
 travel insurance|phr|asigurare de călătorie|Don't forget to buy travel insurance.|Nu uita să-ți faci asigurare de călătorie.|Does your travel insurance cover skiing?|Asigurarea de călătorie acoperă și schiul?
 resort|n|stațiune|It's a popular ski resort.|E o stațiune de schi populară.|We stayed at a beach resort in Mexico.|Am stat într-o stațiune la plajă în Mexic.

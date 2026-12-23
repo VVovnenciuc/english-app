@@ -1,7 +1,7 @@
 // Vocabular B2 — zi cu zi (partea 7, completare până la ținta CEFR).
 export default { level: 'B2', pack: 'daily', text: `
 #Mass-media și jurnalism
-controversy|n|controversă|The film caused a lot of controversy.|Filmul a stârnit multă controversă.|There's controversy over the new law.|Există o controversă legată de noua lege.
+controversy|n|controversă, dispută|The film caused a lot of controversy.|Filmul a stârnit multă controversă.|There's controversy over the new law.|Există o controversă legată de noua lege.
 scandal|n|scandal|The scandal forced him to resign.|Scandalul l-a forțat să demisioneze.|It was the biggest scandal of the year.|A fost cel mai mare scandal al anului.
 spotlight|n|centrul atenției; reflector|She's always in the spotlight.|E mereu în centrul atenției.|The spotlight was on the singer.|Reflectorul era pe cântăreț.
 mainstream|adj|curent principal, larg răspândit|Her music became mainstream.|Muzica ei a devenit populară.|The mainstream media ignored the story.|Presa majoritară a ignorat povestea.
@@ -47,7 +47,7 @@ penguin|n|pinguin|Penguins can't fly.|Pinguinii nu pot zbura.|We saw penguins in
 crab|n|crab|We caught crabs on the beach.|Am prins crabi pe plajă.|Crab is my {favourite|favorite} seafood.|Crabul e fructul de mare preferat al meu.
 worm|n|vierme, râmă|The bird caught a worm.|Pasărea a prins un vierme.|There are worms in the soil.|Sunt râme în pământ.
 livestock|n, pl|animale de fermă, șeptel|The farmer keeps livestock.|Fermierul crește animale.|The floods killed much of the livestock.|Inundațiile au ucis o mare parte din animale.
-offspring|n, pl. offspring|urmași, pui|The birds feed their offspring.|Păsările își hrănesc puii.|Parents want the best for their offspring.|Părinții vor ce e mai bun pentru urmașii lor.
+offspring|n, pl. offspring|urmași, copii; pui (de animal)|The birds feed their offspring.|Păsările își hrănesc puii.|Parents want the best for their offspring.|Părinții vor ce e mai bun pentru urmașii lor.
 seed|n|sămânță|Plant the seeds in spring.|Plantează semințele primăvara.|This fruit has no seeds.|Fructul ăsta n-are sâmburi.
 leaf|n, pl. leaves|frunză|The leaves turn red in autumn.|Frunzele se înroșesc toamna.|She turned over a new leaf.|A întors foaia.
 oak|n|stejar|There's an old oak in the park.|E un stejar bătrân în parc.|The table is made of oak.|Masa e din lemn de stejar.
