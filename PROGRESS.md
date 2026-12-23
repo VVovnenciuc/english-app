@@ -143,6 +143,11 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Confirmarea e în pagină, nu în `confirm()`; orice eroare sau renunțare se vede sub butoane.
 - Dacă Android închide aplicația în timpul alegerii, rezultatul e reluat la pornire (`appRestoredResult`).
 
+## 1.0.23 — transcriere fonetică, a doua simulare Cambridge, verdict
+- **Transcriere (IPA)** la toate cuvintele, britanică sau americană după setare: `www/data/ipa.js` (`w.ipa`), generat de `tools/ipa.py` din dicționarele misaki (Apache-2.0), cu espeak-ng pentru ce lipsește. **După orice cuvânt nou rulează `tools/ipa.py`** (pașii sunt în fișier); testul cade dacă un cuvânt n-are transcriere. Corecturile manuale: `FIX` din script. Se ascunde din Setări (`settings.ipa`).
+- **A doua simulare** pe nivel: `exam2_<nivel>.js`. `EXAM_TESTS[nivel]` = lista simulărilor, `EXAMS[nivel]` = prima. Rezultatele au `test` (0/1; cele vechi, fără câmp, sunt simularea 1).
+- **Verdict** (`readiness` din `milestone.js`, ecranul `ExamLevel`): media ultimului rezultat la fiecare simulare. Pregătit = ambele făcute, media ≥ 75% și fiecare parte ≥ 65%; sub 60% = încă nu. Speaking nu intră în calcul.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.

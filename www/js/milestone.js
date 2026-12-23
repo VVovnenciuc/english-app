@@ -37,3 +37,21 @@ export function feedbackLink(contact, kind, info) {
   const enc = encodeURIComponent;
   return contact.email ? `mailto:${contact.email}?subject=${enc(subject)}&body=${enc(body)}` : `${contact.issues}?title=${enc(subject)}&body=${enc(body)}`;
 }
+
+// Verdictul „ești pregătit pentru examen?”: media ultimelor rezultate, câte unul pe simulare.
+// La Cambridge nota de trecere înseamnă cam 60% din total; aici cerem o rezervă, fiindcă la examenul real ai emoții și timp fix.
+export const READY = { total: 75, part: 65, pass: 60 };
+export function readiness(hist, level, tests = 2) {
+  const last = new Map(); // simularea → ultimul rezultat (rezultatele vechi, fără `test`, sunt de la simularea 1)
+  for (const e of hist) if (e.level === level) last.set(e.test || 0, e);
+  const done = last.size;
+  if (!done) return { v: 'none', done };
+  const avg = (l) => Math.round(l.reduce((a, b) => a + b, 0) / l.length);
+  const res = [...last.values()];
+  const sec = Object.fromEntries(Object.keys(res[0].sec).map((k) => [k, avg(res.map((e) => e.sec[k] ?? 0))]));
+  const total = avg(Object.values(sec));
+  const { worst } = bestAndWorst(sec);
+  const safe = total >= READY.total && sec[worst] >= READY.part;
+  const v = total < READY.pass ? 'not' : safe ? (done >= tests ? 'ready' : 'confirm') : 'close';
+  return { v, done, sec, total, worst };
+}
