@@ -9,7 +9,7 @@ const LV = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
 const VOW = /[aeiou]/;
 const cvc = (b) => /^[^aeiou]*[aeiou][^aeiouwxy]$/.test(b);
-const split = (x) => (x ? alts(x).flatMap((y) => y.split('/')).map((y) => y.trim()).filter(Boolean) : []);
+const split = (x) => (x ? [...new Set(alts(x).flatMap((y) => y.split('/')).map((y) => y.trim()).filter(Boolean))] : []);
 export const VERBS = RAW.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l, i) => {
   const [base, ro, past = '', pp = '', level, group, ing = ''] = l.split(/\|(?![^{}]*\})/).map((x) => x.trim());
   const v = { id: base, inf: base, base, ro, level, group, i, ingOv: ing };
@@ -19,6 +19,8 @@ export const VERBS = RAW.split('\n').map((l) => l.trim()).filter((l) => l && !l.
 });
 export const VERB = Object.fromEntries(VERBS.map((v) => [v.id, v]));
 export const IRREG = VERBS.filter((v) => v.group !== 'R');
+// la exersarea timpurilor nu intră verbele rare și nici derivatele de la C1 (rămân în antrenorul de neregulate)
+export const forTenses = (v) => v.group !== 'rar' && !(v.group === 'pref' && v.level === 'C1');
 export const lvOK = (v, maxLevel) => LV.indexOf(v.level) <= LV.indexOf(maxLevel || 'C1');
 // verbe de stare: de regulă nu se folosesc la forma continuă
 export const STATIVE = ['be', 'have', 'know', 'like', 'love', 'hate', 'want', 'need', 'prefer', 'understand', 'believe', 'mean', 'own', 'belong', 'seem', 'remember', 'forget', 'cost', 'contain', 'agree', 'hear', 'see', 'smell', 'taste', 'mind', 'matter', 'wish'];
@@ -183,7 +185,7 @@ export const TENSE = Object.fromEntries(TENSES.map((t) => [t.id, t]));
 
 // verbele potrivite pentru un timp (exersare)
 export function poolFor(t, maxLevel) {
-  let vs = VERBS.filter((v) => lvOK(v, maxLevel));
+  let vs = VERBS.filter((v) => forTenses(v) && lvOK(v, maxLevel));
   if (t.passive) return vs.filter((v) => PASS.includes(v.id));
   if (t.cont) vs = vs.filter((v) => !STATIVE.includes(v.base));
   if (t.imp) vs = vs.filter((v) => v.base !== 'be' || true);

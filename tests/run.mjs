@@ -262,6 +262,13 @@ console.log(`Generate OK: ${gens.length}`);
       }
     }
   }
+  // orice verb neregulat din vocabular trebuie să fie și în lista de verbe neregulate, cu aceleași forme
+  for (const w of WORDS.filter((x) => x.type === 'v' && !/\s/.test(x.en) && x.forms.length)) {
+    if (w.forms.every((f) => /(ed|ing)$/.test(f)) && !C.VERB[w.en]) continue; // regulate cu ortografie specială (emitted, vying)
+    const v = C.VERB[w.en];
+    if (!v || v.group === 'R') { err(`verb neregulat lipsă din listă: ${w.en}`); continue; }
+    for (const f of w.forms.flatMap((x) => x.split('/'))) if (![...v.past, ...v.pp].includes(f.trim())) err(`formă diferită față de vocabular: ${w.en} ${f}`);
+  }
   const ex = (id, fn, k) => fn(C.VERB[id])[k][0];
   const want = [['go', C.presSimple, 2, 'goes'], ['study', C.presSimple, 2, 'studies'], ['play', C.presSimple, 2, 'plays'], ['watch', C.presSimple, 2, 'watches'], ['have', C.presSimple, 2, 'has'], ['be', C.presSimple, 0, 'am'],
     ['run', C.presCont, 0, 'am running'], ['make', C.presCont, 2, 'is making'], ['lie', C.presCont, 5, 'are lying'], ['stop', C.pastSimple, 0, 'stopped'], ['study', C.pastSimple, 0, 'studied'], ['go', C.pastSimple, 3, 'went'],

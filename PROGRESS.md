@@ -148,6 +148,11 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - **A doua simulare** pe nivel: `exam2_<nivel>.js`. `EXAM_TESTS[nivel]` = lista simulărilor, `EXAMS[nivel]` = prima. Rezultatele au `test` (0/1; cele vechi, fără câmp, sunt simularea 1).
 - **Verdict** (`readiness` din `milestone.js`, ecranul `ExamLevel`): media ultimului rezultat la fiecare simulare. Pregătit = ambele făcute, media ≥ 75% și fiecare parte ≥ 65%; sub 60% = încă nu. Speaking nu intră în calcul.
 
+## 1.0.24 — lista completă de verbe neregulate
+- `data/irregular.js`: de la 137 la 349 de verbe neregulate, 15 grupuri. Noi: `ed-n` (prove – proved – proven), `pref` (derivate și compuse: overtake, rewrite, babysit) și `rar` (literare / vechi: smite, beget). Verificate cu lexiconul din `lemminflect`; lăsate intenționat afară: verbele vulgare și cele cu -ed regulat, dar ortografie specială (panicked).
+- La exersarea timpurilor nu intră `rar` și nici `pref` de la C1 (`forTenses` din `conj.js`).
+- Test nou: orice verb neregulat din vocabular trebuie să fie în listă, cu aceleași forme.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.
