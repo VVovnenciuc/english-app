@@ -34,7 +34,7 @@ export function pluralItems(n = 6) {
 const SUBJ3 = ['he', 'she', 'it', 'my sister', 'Tom'];
 const SUBJ = ['I', 'you', 'we', 'they', 'my parents'];
 export function conjItems(n = 8, levels = ['A1']) {
-  const verbs = C.VERBS.filter((v) => levels.includes(v.level) && !['be'].includes(v.base));
+  const verbs = C.VERBS.filter((v) => levels.includes(v.level) && C.forTenses(v) && !['be'].includes(v.base));
   const out = [];
   for (let k = 0; k < n; k++) {
     const v = verbs[Math.floor(Math.random() * verbs.length)];
