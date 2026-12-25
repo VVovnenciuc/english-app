@@ -155,6 +155,12 @@ export const SPEAKING = [
     points: ['beach', 'mountains', 'city', 'camping', 'your {favourite|favorite}'],
     phrases: ["I think the beach is…", "I don't like camping because…", 'For me, the best is…', 'It\u2019s more interesting than…', 'What about you?'],
     model: "I like the beach because I love swimming and the weather is hot. But it's often very busy in summer.\nI don't like camping very much because it isn't comfortable. A big city is interesting — you can see museums and go shopping — but it's expensive.\nFor me, the mountains are the best. I love walking, the air is clean and it's quiet. Last year I went to the Carpathians and it was fantastic." },
+  { id: 'sp-a2-4', level: 'A2', title: 'Unde mâncăm: acasă sau în oraș?', teil: 'A2 Key · Part 2',
+    en: 'Here are some places where people eat: at home, in a restaurant, in the park, at work. Do you like eating in these places? Which do you like best? Why?',
+    ro: 'Discuție pe imagini: acasă, la restaurant, în parc, la serviciu. Îți place să mănânci acolo? Unde îți place cel mai mult și de ce?',
+    points: ['at home', 'restaurant', 'picnic in the park', 'at work'],
+    phrases: ['I like eating at home because…', "It's cheaper than…", 'I sometimes have lunch…', 'The best place for me is…', 'Do you agree?'],
+    model: "I usually eat at home because it's cheap and I like cooking. Restaurants are nice for birthdays, but they're more expensive.\nAt work I only have a sandwich, and I eat it quickly. I don't like that very much.\nThe best place for me is the park. In summer we take some food and sit on the grass with our friends. The food always tastes better outside! Do you agree?" },
 
   // ---------------------------------------------------------------- B1 Preliminary
   { id: 'sp-b1-1', level: 'B1', title: 'Interviu: studii, muncă, planuri', teil: 'B1 Preliminary · Part 1',

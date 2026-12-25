@@ -12,7 +12,7 @@ export const PRON = [
 <div class="tip">Greșeli tipice: <i>think</i> pronunțat „sink” sau „fink”, <i>the</i> pronunțat „de” sau „ze”. Exersează încet în fața oglinzii: trebuie să-ți vezi limba.</div>` },
     { h: 'Exersează', html: `<ul class="ex"><li>Thank you for the birthday present. — Mulțumesc pentru cadoul de ziua mea.</li><li>I think there are three of them. — Cred că sunt trei.</li><li>My mother and father are both thirty-three. — Mama și tata au amândoi 33 de ani.</li></ul>` },
   ],
-  pairs: [['think', 'sink', 'a gândi', 'chiuvetă'], ['thin', 'tin', 'subțire', 'cutie de tablă'], ['three', 'tree', 'trei', 'copac'], ['mouth', 'mouse', 'gură', 'șoarece'], ['they', 'day', 'ei', 'zi'], ['then', 'den', 'apoi', 'vizuină'], ['thank', 'tank', 'a mulțumi', 'rezervor'], ['breathe', 'breeze', 'a respira', 'adiere']],
+  pairs: [['think', 'sink', 'a gândi', 'chiuvetă'], ['thin', 'tin', 'subțire', 'cutie de tablă'], ['three', 'tree', 'trei', 'copac'], ['mouth', 'mouse', 'gură', 'șoarece'], ['they', 'day', 'ei', 'zi'], ['then', 'den', 'apoi', 'vizuină'], ['thank', 'tank', 'a mulțumi', 'rezervor'], ['breathe', 'breeze', 'a respira', 'adiere'], ['thick', 'sick', 'gros', 'bolnav'], ['thought', 'taught', 'gând', 'a predat (trecut)'], ['path', 'pass', 'potecă', 'a trece'], ['thumb', 'some', 'deget mare', 'niște'], ['thigh', 'tie', 'coapsă', 'cravată'], ['thread', 'tread', 'ață', 'a călca'], ['faith', 'face', 'credință', 'față'], ['both', 'boat', 'amândoi', 'barcă'], ['tenth', 'tent', 'al zecelea', 'cort'], ['worth', 'worse', 'care merită', 'mai rău'], ['those', 'doze', 'aceia', 'a moțăi'], ['three', 'free', 'trei', 'liber'], ['growth', 'gross', 'creștere', 'brut'], ['theme', 'team', 'temă', 'echipă']],
   exercises: [
     M('Care cuvânt conține /ð/ (th cu voce)?', ['mother', 'month', 'think'], 'mother'),
     M('Care cuvânt conține /θ/ (th fără voce)?', ['bath', 'this', 'with them'], 'bath'),
@@ -27,7 +27,7 @@ export const PRON = [
 <div class="tip">Românii spun adesea „vot” în loc de <i>what</i> sau „vindou” în loc de <i>window</i>. Gândește-te la „w” ca la un „u” foarte scurt: <b>u-indou</b>, <b>u-ot</b>.</div>` },
     { h: 'Exersează', html: `<ul class="ex"><li>We were very worried. — Eram foarte îngrijorați.</li><li>What would you like to drink: wine or water? — Ce ai vrea să bei: vin sau apă?</li><li>Victor visited Washington on Wednesday. — Victor a vizitat Washingtonul miercuri.</li></ul>` },
   ],
-  pairs: [['west', 'vest', 'vest (punct cardinal)', 'maiou'], ['wine', 'vine', 'vin', 'viță'], ['wet', 'vet', 'ud', 'veterinar'], ['worse', 'verse', 'mai rău', 'vers'], ['wail', 'veil', 'a se tângui', 'văl'], ['wheel', 'veal', 'roată', 'carne de vițel']],
+  pairs: [['west', 'vest', 'vest (punct cardinal)', 'maiou'], ['wine', 'vine', 'vin', 'viță'], ['wet', 'vet', 'ud', 'veterinar'], ['worse', 'verse', 'mai rău', 'vers'], ['wail', 'veil', 'a se tângui', 'văl'], ['wheel', 'veal', 'roată', 'carne de vițel'], ['wary', 'very', 'precaut', 'foarte'], ['while', 'vile', 'în timp ce', 'josnic'], ['wiper', 'viper', 'ștergător de parbriz', 'viperă'], ['went', 'vent', 'a mers (trecut)', 'gură de aerisire'], ['whale', 'veil', 'balenă', 'văl'], ['wane', 'vein', 'a descrește', 'venă'], ['wow', 'vow', 'uau', 'jurământ'], ['wary', 'vary', 'precaut', 'a varia']],
   exercises: [
     M('La sunetul „w”, dinții ating buza de jos?', ['nu, buzele se rotunjesc', 'da, ca la „v”', 'doar la începutul cuvântului'], 'nu, buzele se rotunjesc'),
     M('Care cuvânt începe cu sunetul /w/?', ['one', 'van', 'oven'], 'one', 'one se pronunță /wʌn/ — „uan”.'),
@@ -42,7 +42,7 @@ export const PRON = [
 <div class="tip">Româna are un singur „i”. Dacă spui <i>sheet</i> sau <i>beach</i> cu „i” scurt, poate ieși un cuvânt nepoliticos! Lungește clar vocala: <b>shee-eet</b>, <b>bee-each</b>.</div>` },
     { h: 'u scurt și u lung', html: `<ul><li>/ʊ/ scurt: full, pull, look, good, book</li><li>/uː/ lung: fool, pool, food, moon, blue</li></ul>` },
   ],
-  pairs: [['ship', 'sheep', 'navă', 'oaie'], ['live', 'leave', 'a locui', 'a pleca'], ['sit', 'seat', 'a sta jos', 'loc, scaun'], ['fill', 'feel', 'a umple', 'a simți'], ['hit', 'heat', 'a lovi', 'căldură'], ['bin', 'bean', 'coș de gunoi', 'boabă de fasole'], ['full', 'fool', 'plin', 'prost'], ['pull', 'pool', 'a trage', 'piscină'], ['chip', 'cheap', 'cartof prăjit; cip', 'ieftin']],
+  pairs: [['ship', 'sheep', 'navă', 'oaie'], ['live', 'leave', 'a locui', 'a pleca'], ['sit', 'seat', 'a sta jos', 'loc, scaun'], ['fill', 'feel', 'a umple', 'a simți'], ['hit', 'heat', 'a lovi', 'căldură'], ['bin', 'bean', 'coș de gunoi', 'boabă de fasole'], ['full', 'fool', 'plin', 'prost'], ['pull', 'pool', 'a trage', 'piscină'], ['chip', 'cheap', 'cartof prăjit; cip', 'ieftin'], ['slip', 'sleep', 'a aluneca', 'a dormi'], ['lip', 'leap', 'buză', 'salt'], ['list', 'least', 'listă', 'cel mai puțin'], ['fit', 'feet', 'în formă', 'picioare'], ['rich', 'reach', 'bogat', 'a ajunge'], ['pick', 'peak', 'a alege', 'vârf'], ['it', 'eat', 'el, ea (lucru)', 'a mânca'], ['mill', 'meal', 'moară', 'masă (de mâncare)'], ['grin', 'green', 'a rânji', 'verde'], ['bit', 'beat', 'bucățică', 'a bate'], ['dip', 'deep', 'a înmuia', 'adânc'], ['still', 'steal', 'încă', 'a fura'], ['sin', 'seen', 'păcat', 'văzut'], ['knit', 'neat', 'a tricota', 'ordonat'], ['pitch', 'peach', 'teren de joc', 'piersică'], ['risen', 'reason', 'ridicat', 'motiv'], ['look', 'Luke', 'a privi', 'Luke (nume)'], ['hill', 'heel', 'deal', 'călcâi']],
   exercises: [
     M('Care cuvânt are /iː/ (i lung)?', ['green', 'big', 'six'], 'green'),
     M('Care cuvânt are /ɪ/ (i scurt)?', ['fish', 'tea', 'meet'], 'fish'),
@@ -57,7 +57,7 @@ export const PRON = [
 <div class="tip">Românii pronunță adesea și <i>cat</i>, și <i>cut</i> ca „cat”. Pentru /æ/ deschide gura mult, ca și cum ai spune „e” cu falca lăsată în jos.</div>` },
     { h: 'Scrierea înșală', html: `<p>/ʌ/ se scrie des cu <b>o</b>: <i>son, love, money, come, mother, Monday</i>. Iar <i>said</i>, <i>any</i>, <i>many</i> au /e/.</p>` },
   ],
-  pairs: [['bad', 'bed', 'rău', 'pat'], ['man', 'men', 'bărbat', 'bărbați'], ['cat', 'cut', 'pisică', 'a tăia'], ['hat', 'hut', 'pălărie', 'colibă'], ['cap', 'cup', 'șapcă', 'ceașcă'], ['sad', 'said', 'trist', 'a spus'], ['ran', 'run', 'a alergat', 'a alerga']],
+  pairs: [['bad', 'bed', 'rău', 'pat'], ['man', 'men', 'bărbat', 'bărbați'], ['cat', 'cut', 'pisică', 'a tăia'], ['hat', 'hut', 'pălărie', 'colibă'], ['cap', 'cup', 'șapcă', 'ceașcă'], ['sad', 'said', 'trist', 'a spus'], ['ran', 'run', 'a alergat', 'a alerga'], ['pan', 'pen', 'tigaie', 'pix'], ['bag', 'beg', 'geantă', 'a cerși'], ['land', 'lend', 'pământ', 'a da cu împrumut'], ['sand', 'send', 'nisip', 'a trimite'], ['had', 'head', 'a avut', 'cap'], ['bat', 'but', 'liliac (animal)', 'dar'], ['match', 'much', 'meci', 'mult'], ['track', 'truck', 'pistă', 'camion'], ['drank', 'drunk', 'a băut (trecut)', 'beat (stare)'], ['fan', 'fun', 'ventilator', 'distracție'], ['paddle', 'puddle', 'vâslă', 'băltoacă'], ['sang', 'sung', 'a cântat (trecut)', 'cântat (participiu)'], ['sat', 'set', 'a stat jos (trecut)', 'set'], ['gas', 'guess', 'gaz', 'a ghici'], ['hang', 'hung', 'a atârna', 'atârnat']],
   exercises: [
     M('Care cuvânt are /ʌ/ (ca în „cup”)?', ['money', 'many', 'man'], 'money'),
     M('Care cuvânt are /æ/ (ca în „cat”)?', ['black', 'bed', 'but'], 'black'),
@@ -140,9 +140,10 @@ export const PRON = [
 <tr><td>/ɪz/ — silabă în plus</td><td>după s, z, ʃ, tʃ, dʒ (sh, ch, ge, x)</td><td>${say('buses')}, ${say('watches')}, ${say('boxes')}, ${say('pages')}, ${say("George's")}</td></tr>
 <tr><td>/s/</td><td>după p, t, k, f, θ</td><td>${say('cats')}, ${say('books')}, ${say('stops')}, ${say('laughs')}</td></tr>
 <tr><td>/z/</td><td>după vocale și restul consoanelor</td><td>${say('dogs')}, ${say('plays')}, ${say('lives')}, ${say('cars')}</td></tr></table>
-<div class="tip">Românii spun mai tot timpul /s/. Ascultă bine: <i>dogs</i> se termină cu un „z” scurt.</div>` },
+<div class="tip">Românii spun mai tot timpul /s/. Ascultă bine: <i>dogs</i> se termină cu un „z” scurt.</div>
+<p>La fel, consoana finală schimbă cuvântul: <i>back</i> ≠ <i>bag</i>, <i>leaf</i> ≠ <i>leave</i>. Înaintea consoanei sonore (b, d, g, v, z) vocala e mai lungă.</p>` },
   ],
-  pairs: [['price', 'prize', 'preț', 'premiu'], ['place', 'plays', 'loc', 'joacă'], ['bus', 'buzz', 'autobuz', 'bâzâit'], ['ice', 'eyes', 'gheață', 'ochi']],
+  pairs: [['price', 'prize', 'preț', 'premiu'], ['place', 'plays', 'loc', 'joacă'], ['bus', 'buzz', 'autobuz', 'bâzâit'], ['ice', 'eyes', 'gheață', 'ochi'], ['advice', 'advise', 'sfat', 'a sfătui'], ['rice', 'rise', 'orez', 'a crește'], ['loose', 'lose', 'larg', 'a pierde'], ['peace', 'peas', 'pace', 'mazăre'], ['race', 'raise', 'cursă', 'a ridica'], ['back', 'bag', 'spate', 'geantă'], ['leaf', 'leave', 'frunză', 'a pleca'], ['safe', 'save', 'sigur', 'a salva'], ['half', 'halve', 'jumătate', 'a înjumătăți'], ['write', 'ride', 'a scrie', 'a călări'], ['feet', 'feed', 'picioare', 'a hrăni'], ['cap', 'cab', 'șapcă', 'taxi'], ['pick', 'pig', 'a alege', 'porc'], ['rope', 'robe', 'frânghie', 'robă'], ['seat', 'seed', 'loc, scaun', 'sămânță'], ['dock', 'dog', 'doc', 'câine'], ['once', 'ones', 'o dată', 'unele']],
   exercises: [
     M('Cum se pronunță -s în „dogs”?', ['/z/', '/s/', '/ɪz/'], '/z/'),
     M('Cum se pronunță -s în „books”?', ['/s/', '/z/', '/ɪz/'], '/s/'),
@@ -184,7 +185,7 @@ export const PRON = [
     { h: 'ng /ŋ/', html: `<p>La sfârșitul cuvintelor, <b>ng</b> e un singur sunet nazal, <b>fără „g”</b> la final: <i>sing</i> = „siŋ”, nu „sing-g”. Româna are sunetul în „lungă” sau „bancă”, dar nu la final.</p>
 <ul><li>${say('singing')} · ${say('thing')} · ${say('morning')} · ${say('long')}</li><li>Atenție: în <i>finger</i>, <i>longer</i>, <i>English</i> se aude și „g”.</li></ul>` },
   ],
-  pairs: [['heat', 'eat', 'căldură', 'a mânca'], ['hair', 'air', 'păr', 'aer'], ['hold', 'old', 'a ține', 'vechi'], ['hill', 'ill', 'deal', 'bolnav'], ['sing', 'sin', 'a cânta', 'păcat'], ['thing', 'thin', 'lucru', 'subțire'], ['ran', 'rang', 'a alergat', 'a sunat']],
+  pairs: [['heat', 'eat', 'căldură', 'a mânca'], ['hair', 'air', 'păr', 'aer'], ['hold', 'old', 'a ține', 'vechi'], ['hill', 'ill', 'deal', 'bolnav'], ['sing', 'sin', 'a cânta', 'păcat'], ['thing', 'thin', 'lucru', 'subțire'], ['ran', 'rang', 'a alergat', 'a sunat'], ['hall', 'all', 'hol', 'tot'], ['heart', 'art', 'inimă', 'artă'], ['hedge', 'edge', 'gard viu', 'margine'], ['harm', 'arm', 'vătămare', 'braț'], ['high', 'eye', 'înalt', 'ochi'], ['hate', 'eight', 'a urî', 'opt'], ['hear', 'ear', 'a auzi', 'ureche'], ['win', 'wing', 'a câștiga', 'aripă'], ['ban', 'bang', 'interdicție', 'bubuitură'], ['sun', 'sung', 'soare', 'cântat (participiu)'], ['fan', 'fang', 'ventilator', 'colț (dinte)'], ['rum', 'rung', 'rom', 'treaptă de scară']],
   exercises: [
     M('Cum e „h” englezesc față de cel românesc?', ['mult mai slab, doar o expirație', 'mai puternic, din gât', 'nu se pronunță niciodată'], 'mult mai slab, doar o expirație'),
     M('Se aude „g” la finalul lui „sing”?', ['nu', 'da, clar', 'doar în engleza americană'], 'nu'),

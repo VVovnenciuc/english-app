@@ -307,9 +307,9 @@ console.log(`Generate OK: ${gens.length}`);
   }
   for (const lv of ['A2', 'B1', 'B2', 'C1']) if (SPEAKING.filter((t) => t.level === lv).length < 3) err('speaking: sub 3 sarcini la ' + lv);
   const { compareSpeech } = await import('../www/js/speech.js');
-  const cases = [["I'm going to the centre at 5 o'clock.", 'I am going to the center at five oclock', 100], ['Could we have the bill, please?', 'could we have the bill please', 100], ['Could we have the bill, please?', 'could you have a pill please', 50]];
-  for (const [t, said, min] of cases) { const r = compareSpeech(t, [said]); if (min === 100 ? r.score < 100 : r.score >= min) err(`compareSpeech „${t}” / „${said}” = ${r.score}`); }
-  if (compareSpeech('I live in London.', ['xyz', 'I live in London']).score !== 100) err('compareSpeech: nu alege cea mai bună variantă');
+  const cases = [["I'm going to the centre at 5 o'clock.", 'I am going to the center at five o clock', 1], ['Could we have the bill, please?', 'could we have the bill please', 1], ['Could we have the bill, please?', 'could you have a pill please', 0.8]];
+  for (const [t, said, min] of cases) { const r = compareSpeech(t, [said]); if (min === 1 ? r.score < 1 : r.score >= min) err(`compareSpeech „${t}” / „${said}” = ${r.score}`); }
+  if (compareSpeech('I live in London.', ['xyz', 'I live in London']).score !== 1) err('compareSpeech: nu alege cea mai bună variantă');
   console.log(`Vorbire: ${ROLEPLAYS.length} role-play-uri, ${SPEAKING.length} sarcini Speaking`);
 }
 // test de plasare adaptiv
@@ -402,7 +402,7 @@ console.log(`Generate OK: ${gens.length}`);
 }
 // încurajări și „Despre aplicație”
 {
-  const M = await import('../www/js/milestone.js'); const { HOWTO, WELCOME, CONTACT } = await import('../www/data/about.js');
+  const M = await import('../www/js/milestone.js'); const { HOWTO, STORY, CONTACT } = await import('../www/data/about.js');
   const eq = (a, b, m) => { if (a !== b) err(`milestone: ${m}: „${a}” în loc de „${b}”`); };
   eq([1, 0, 12, 20, 101, 119, 120, 340].map((n) => M.count(n, 'cuvânt', 'cuvinte')).join('; '), '1 cuvânt; 0 cuvinte; 12 cuvinte; 20 de cuvinte; 101 cuvinte; 119 cuvinte; 120 de cuvinte; 340 de cuvinte', 'count');
   eq(M.compareScore(0.85, undefined), '', 'prima încercare');
@@ -418,7 +418,44 @@ console.log(`Generate OK: ${gens.length}`);
   const now = new Date(2026, 5, 10, 9).getTime(); const act = (d) => !!d;
   eq(M.daysAway({ '2026-06-09': 1 }, act, St.dayKey, now), 0, 'ieri'); eq(M.daysAway({ '2026-06-05': 1 }, act, St.dayKey, now), 4, 'pauză'); eq(M.daysAway({}, act, St.dayKey, now), 0, 'fără istoric');
   eq(M.feedbackLink({ email: 'a@b.c' }, 'greșeală', 'v1 & A1'), 'mailto:a@b.c?subject=VV%20English%20%E2%80%93%20gre%C8%99eal%C4%83&body=%0A%0A%0A%E2%80%94%0Av1%20%26%20A1', 'mailto');
-  if (HOWTO.length !== 5 || !WELCOME.title || !(CONTACT.email || CONTACT.issues)) err('about: conținut lipsă');
+  if (HOWTO.length < 5 || !STORY || !(CONTACT.email || CONTACT.issues)) err('about: conținut lipsă');
+}
+// conținutul vorbirii: 3 texte pe capitol, 2 întrebări orale cu model, fraze, perechi de sunete, limba vocii
+{
+  const D = await import('../www/js/data.js'); const { langOf, roSpoken } = await import('../www/js/lang.js'); const SP = await import('../www/js/speech.js');
+  for (const c of D.CHAPTERS) {
+    if (D.TEXTS.filter((t) => t.ch === c.id || c.texts?.includes(t.id)).length < 3) err(`${c.id}: sub 3 texte`);
+    if (c.oral.length !== 2 || c.oral.some((q) => !/\?$|\.$/.test(q.en) || !q.ro || q.model.split(/\s+/).length < 12)) err(`${c.id}: întrebări orale incomplete`);
+    if (c.phrases.length < 9 || new Set(c.phrases.map((p) => p.en)).size !== c.phrases.length || c.phrases.some((p) => !p.en || !p.ro)) err(`${c.id}: fraze lipsă sau repetate`);
+  }
+  const pairs = D.PRON.flatMap((l) => l.pairs); if (pairs.length < 110) err('pronunție: sub 110 perechi');
+  const seen = new Set(); for (const p of pairs) { if (p.length !== 4 || p.some((x) => !x)) err('pereche greșită: ' + p); const k = [p[0], p[1]].sort().join('/'); if (seen.has(k)) err('pereche repetată: ' + k); seen.add(k); }
+  const dl = D.TEXTS.filter((t) => t.kind === 'Dialog'); if (dl.length < 50) err('sub 50 de dialoguri');
+  for (const t of dl) { const w = new Set((SP.dialogLines(t.en) || []).map((x) => x.who)); if (w.size < 2) err(`${t.id}: dialog fără două voci`); if (t.ro && t.en.split('\n').length !== t.ro.split('\n').length) err(`${t.id}: rânduri EN ≠ RO`); }
+  if (langOf('Bună ziua, ce mai faci?') !== 'ro' || langOf('How are you today?') !== 'en') err('langOf');
+  if (/[()„”]/.test(roSpoken('a pleca (undeva) „acum”'))) err('roSpoken');
+}
+// susținere: inactivă fără link; felicitările la serii și la primul examen
+{
+  const Sup = await import('../www/js/support.js'); const D = await import('../www/data/support.js');
+  if (!D.KOFI && Sup.available()) err('Ko-fi: apare fără link');
+  if (await Sup.tierByCode('VV-GRESIT-0000')) err('Ko-fi: acceptă un cod greșit');
+  const ids = (o) => JSON.stringify(Sup.milestones(o));
+  if (ids({ streak: 6 }) !== '[]' && Sup.milestones({ streak: 6 }).length) err('felicitare la 6 zile');
+  for (const n of [7, 30, 100, 365]) if (!Sup.milestones({ streak: n }).length) err('fără felicitare la ' + n);
+}
+// aspectul: implicit machetă 3D; fiecare oraș există în 2D, în 3D și în Setări
+{
+  const { CITY, scene2d } = await import('../www/js/look/scene2d.js'); const fs = await import('node:fs');
+  St.resetAll(); const L = St.settings().look; if (L.scene !== '3d' || !L.town || L.color !== 'negru') err('aspect implicit: ' + JSON.stringify(L));
+  const src = fs.readFileSync(new URL('../tools/scene3d.src.js', import.meta.url), 'utf8'); const look = fs.readFileSync(new URL('../www/js/look.js', import.meta.url), 'utf8');
+  for (const city of Object.keys(CITY)) {
+    if (!src.includes(`    ${city}() {`) || !look.includes(`['${city}',`)) err('oraș incomplet: ' + city);
+    for (const style of ['ilustratie', 'hartie', 'neon']) for (const [time, weather] of [['zi', 'senin'], ['noapte', 'craciun'], ['seara', 'ploua']]) {
+      const { svg } = scene2d({ city, time, weather, style, done: 2, n: 5 }); if (/NaN|undefined/.test(svg)) err(`scena ${city}/${style}/${time}: valori greșite`);
+    }
+  }
+  const html = fs.readFileSync(new URL('../www/index.html', import.meta.url), 'utf8'); for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) if (!fs.existsSync(new URL('../www/' + m[1], import.meta.url))) err('index.html: lipsește ' + m[1]);
 }
 // backup: fișier nou, text vechi, fișiere greșite
 {

@@ -65,11 +65,18 @@ import textsB1 from './texts_b1.js';
 import textsB2 from './texts_b2.js';
 import textsC1 from './texts_c1.js';
 import texts2A1 from './texts2_a1.js';
+import texts3A1 from './texts3_a1.js';
 import texts2A2 from './texts2_a2.js';
+import texts3A2 from './texts3_a2.js';
 import texts2B1 from './texts2_b1.js';
+import texts3B1 from './texts3_b1.js';
 import texts2B2 from './texts2_b2.js';
+import texts3B2 from './texts3_b2.js';
 import texts2C1 from './texts2_c1.js';
+import texts3C1 from './texts3_c1.js';
 import { parseTexts } from '../js/extra.js';
+import { ORAL } from './oral.js';
+import { PHRASES2 } from './phrases2.js';
 import exams from './exams.js';
 import writing from './writing.js';
 import { FRIENDS, TRAP_LESSONS } from './traps.js';
@@ -80,12 +87,12 @@ import { PHRASAL, MINI } from './trainers.js';
 export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabA2, vocabA2b, vocabA2c, vocabA2d, vocabB1, vocabB1b, vocabB1c, vocabB1d, vocabB1e, vocabB1f, vocabB2, vocabB2b, vocabB2c, vocabB2d, vocabB2e, vocabB2f, vocabB2g, vocabB2h, vocabB2i, vocabB2j, vocabB2k, vocabB2l, vocabB2m, vocabB2n, vocabB2o, vocabC1, vocabC1b, vocabC1c, vocabC1d, vocabC1e, vocabC1f, vocabC1g, vocabC1h, vocabC1i, vocabC1j, vocabC1k, vocabC1l, vocabC1m, vocabC1n, vocabC1o, ...DOMAIN_SOURCES];
 export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b, grammarC1, grammarC1b];
 export const EXTRA_SOURCES = [extraA1, extraA2, extraB1, extraB2, extraC1]; // regulă pe scurt + exemple + exerciții în plus
-export const CHAPTERS = chapters;
-const T2 = (first, second) => { // al doilea text al capitolului vine imediat după primul
-  const more = parseTexts(second);
+export const CHAPTERS = chapters.map((c) => ({ ...c, phrases: [...c.phrases, ...(PHRASES2[c.id] || [])], oral: ORAL[c.id] || [] }));
+const T2 = (first, ...rest) => { // al doilea și al treilea text al capitolului vin imediat după primul
+  const more = rest.flatMap(parseTexts);
   return first.flatMap((t) => [t, ...more.filter((x) => x.ch === t.ch)]);
 };
-export const TEXTS = [...T2(textsA1, texts2A1), ...T2(textsA2, texts2A2), ...T2(textsB1, texts2B1), ...T2(textsB2, texts2B2), ...T2(textsC1, texts2C1)];
+export const TEXTS = [...T2(textsA1, texts2A1, texts3A1), ...T2(textsA2, texts2A2, texts3A2), ...T2(textsB1, texts2B1, texts3B1), ...T2(textsB2, texts2B2, texts3B2), ...T2(textsC1, texts2C1, texts3C1)];
 export const EXAMS = exams;
 export const WRITING = writing;
 export { FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, PHRASAL, MINI, COLLOCATIONS };
