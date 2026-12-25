@@ -47,7 +47,7 @@ button:disabled { opacity: .55; }
 .hero-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
 .hero-n { font-size: 20px; font-weight: 700; }
 .bar { height: 8px; background: var(--line); border-radius: 6px; overflow: hidden; margin: 6px 0; }
-.bar > div { height: 100%; background: var(--ok); border-radius: 6px; transition: width .3s; }
+.bar > div, .bar > i { display: block; height: 100%; background: var(--ok); border-radius: 6px; transition: width .3s; }
 .bar > div.mid { background: var(--mid); } .bar > div.bad { background: var(--bad); }
 .bar2 { display: flex; height: 10px; background: var(--line); border-radius: 6px; overflow: hidden; margin: 8px 0 4px; }
 .b-known { background: var(--ok); } .b-learn { background: var(--primary); }
@@ -193,6 +193,7 @@ s { color: var(--bad); }
 .phrase { padding: 9px 0; border-top: 1px solid var(--line); cursor: pointer; }
 .phrase:first-child { border-top: 0; }
 .bar.thin { display: block; height: 5px; margin: 6px 0 0; }
+.form label[hidden] { display: none; }
 .bar.thin > span, .bar.thin > i { display: block; height: 100%; background: var(--ok); border-radius: 6px; }
 .modes { display: grid; gap: 8px; margin-top: 10px; }
 .mode { text-align: left; border: 1.5px solid var(--line); background: var(--card); border-radius: 12px; padding: 12px 14px; }
@@ -328,6 +329,38 @@ button.big .sub { display: block; font-size: 14px; font-weight: 400; opacity: .9
 .expl.ai { background: #eef4ff; border-left: 4px solid var(--primary); padding: 8px 10px; border-radius: 8px; margin-top: 8px; }
 .gl { padding: 7px 0; border-bottom: 1px solid var(--line); gap: 8px; align-items: center; }
 
+/* vorbire: înregistrare, recunoaștere, dialoguri, ascultare pe drum */
+.vbox { margin-top: 12px; } .vbox .row { flex-wrap: wrap; }
+.recording { border-color: var(--bad) !important; color: var(--bad) !important; animation: recp 1.2s ease-in-out infinite; }
+@keyframes recp { 50% { opacity: .55; } }
+.heard { font-size: 18px; line-height: 1.6; } .heard .miss { color: var(--bad); text-decoration: underline wavy; text-underline-offset: 4px; }
+.tx .who { font-size: 13px; color: var(--primary); } .tx .who.w1 { color: #2e9e6b; } .tx .who.w2 { color: #d0567a; }
+.tx p.now { background: var(--midbg); border-radius: 8px; box-shadow: 0 0 0 5px var(--midbg); }
+.msg .tr { opacity: .75; }
+.chat:has(+ .card), .chat:has(+ button) { padding-bottom: 12px; }
+.seg.s3, #who.seg { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.exlv { display: flex; align-items: center; gap: 10px; } .exlv > b { width: 30px; } .exlv.on > b { color: var(--primary); }
+.exsets { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.step.recap { border-style: dashed; }
+.drive { min-height: 46vh; display: flex; flex-direction: column; justify-content: center; }
+.drv button { min-height: 64px; font-size: 24px; }
+body.driving { background: #000; } body.driving #nav { opacity: .25; }
+body.driving .drive { background: #0b0e13; color: #cfd6e1; }
+/* pictograme din www/img/icons */
+.pic { width: 32px; height: 32px; display: block; margin: 0 auto; }
+.tn .pic { width: 30px; height: 30px; } .big-emoji .pic { width: 72px; height: 72px; }
+.pic.sm { display: inline-block; width: 22px; height: 22px; margin: 0 7px 0 0; vertical-align: -5px; }
+#nav img { width: 24px; height: 24px; margin-bottom: 2px; filter: grayscale(1); opacity: .6; } #nav .on img { filter: none; opacity: 1; }
+.icon img { width: 22px; height: 22px; display: block; }
+.rate.r3c { grid-template-columns: repeat(3, 1fr); }
+body.driving #view { min-height: 100vh; } body.driving .drv .ghost { color: #cfd6e1; border-color: #39414d; } body.driving .drv button { font-size: 22px; }
+/* susținere și felicitări */
+a.btn { flex: 1; text-align: center; text-decoration: none; color: inherit; }
+a.step { text-decoration: none; color: inherit; box-sizing: border-box; }
+.tier.top { outline: 2px solid #f2b705; }
+.toptag { font-size: 11px; background: #f2b705; color: #1b2330; border-radius: 8px; padding: 2px 7px; white-space: nowrap; }
+.row.eq > button { flex: 1 1 0; }
+
 /* ---- VV English */
 .word .to { font-weight: 400; color: var(--muted, #888); font-size: .7em; }
 .word .sense, .w-sm .sense { font-weight: 400; color: var(--muted, #888); font-size: .55em; }
@@ -365,7 +398,7 @@ label.chk.dom input { flex: none; margin-top: 2px; }
 
 /* felicitări */
 :root { --c0: #f5b301; --c1: #1f6fd1; --c2: #1e9e5a; --c3: #d2364b; }
-.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 90; }
 .confetti i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; animation: fall 2.6s ease-in forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .2; } }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
@@ -375,3 +408,6 @@ a.mode { display: block; color: inherit; text-decoration: none; }
 
 .verdict { border-left: 5px solid var(--line); }
 .verdict.v-ready { border-color: #2e9e5b; } .verdict.v-close, .verdict.v-confirm { border-color: #d9a300; } .verdict.v-not { border-color: #d64545; }
+.goldf { filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.25) drop-shadow(0 0 3px #f2b705); }
+html[data-icons=glass][data-tone=light] #toast img { filter: brightness(0) invert(1); }
+html[data-icons=glass][data-tone=dark] #toast img { filter: brightness(0) opacity(.75); }

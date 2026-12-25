@@ -1,4 +1,6 @@
 // Încurajări concrete: comparația cu tine însuți, nu laude generale.
+import { dayKey } from './store.js';
+
 const P = (x) => Math.round(x * 100);
 
 // „1 cuvânt”, „12 cuvinte”, „340 de cuvinte”
@@ -48,10 +50,40 @@ export function readiness(hist, level, tests = 2) {
   if (!done) return { v: 'none', done };
   const avg = (l) => Math.round(l.reduce((a, b) => a + b, 0) / l.length);
   const res = [...last.values()];
-  const sec = Object.fromEntries(Object.keys(res[0].sec).map((k) => [k, avg(res.map((e) => e.sec[k] ?? 0))]));
+  // Speaking a intrat în simulări mai târziu: o probă se socotește doar din rezultatele care o au
+  const keys = [...new Set(res.flatMap((e) => Object.keys(e.sec)))];
+  const sec = Object.fromEntries(keys.map((k) => [k, avg(res.filter((e) => e.sec[k] !== undefined).map((e) => e.sec[k]))]));
   const total = avg(Object.values(sec));
   const { worst } = bestAndWorst(sec);
   const safe = total >= READY.total && sec[worst] >= READY.part;
   const v = total < READY.pass ? 'not' : safe ? (done >= tests ? 'ready' : 'confirm') : 'close';
   return { v, done, sec, total, worst };
 }
+
+// ---------------------------------------------------------------- calculele pentru ecranele de felicitare
+const keyAgo = (i, now) => { const d = new Date(now); d.setDate(d.getDate() - i); return dayKey(d.getTime()); };
+// Suma pe zilele [from, from + n), numărate înapoi de azi (0 = azi).
+export function period(days, n, from = 0, now = Date.now()) {
+  const r = { sec: 0, ok: 0, bad: 0, newc: 0, active: 0 };
+  for (let i = from; i < from + n; i++) {
+    const d = days[keyAgo(i, now)]; if (!d) continue;
+    r.sec += d.time || 0; r.ok += d.ok || 0; r.bad += d.bad || 0; r.newc += d.newc || 0;
+    if (d.time >= 60) r.active++;
+  }
+  return r;
+}
+export const accOf = (p) => (p.ok + p.bad ? Math.round(100 * p.ok / (p.ok + p.bad)) : null);
+// Cu cât a crescut precizia față de perioada dinainte; null dacă nu a crescut sau sunt prea puține răspunsuri.
+export function accGain(days, n, now = Date.now()) {
+  const a = period(days, n, 0, now), b = period(days, n, n, now);
+  if (a.ok + a.bad < 30 || b.ok + b.bad < 30) return null;
+  const g = accOf(a) - accOf(b); return g > 0 ? g : null;
+}
+// Câte cuvinte știa acum ~30 de zile: din instantaneul zilei sau, dacă lipsește, din cuvintele noi adăugate între timp.
+export function wordsMonthAgo(days, wordsNow, now = Date.now()) {
+  const first = keyAgo(29, now);
+  if (!Object.keys(days).some((k) => k <= first)) return null;
+  for (let i = 29; i <= 36; i++) { const w = days[keyAgo(i, now)]?.words; if (w !== undefined) return w; }
+  return Math.max(0, wordsNow - period(days, 30, 0, now).newc);
+}
+export const duration = (sec) => { const m = Math.round(sec / 60); return m >= 120 ? count(Math.round(m / 60), 'oră', 'ore') : `${m} min`; };

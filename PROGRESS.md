@@ -153,6 +153,15 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - La exersarea timpurilor nu intră `rar` și nici `pref` de la C1 (`forTenses` din `conj.js`).
 - Test nou: orice verb neregulat din vocabular trebuie să fie în listă, cu aceleași forme.
 
+## 1.0.25 — funcțiile din deutsch-app 2.0.13 (cerute de Victor pe 2026-12-24)
+- **Vorbire**: înregistrare + ce s-a înțeles din ea (`plugins/voice-check`, `native.js`, `voiceBox` în app.js); `compareSpeech` dă `{score 0..1, heard, words, said}`. Dialoguri pe două voci (`dialogLines`, vocile A/B din Setări), „Joacă un rol”, „Ascultare pe drum”, „Vorbirea de azi”, întrebări orale (`data/oral.js`, 2 pe capitol), proba orală în simulări (nu intră în total). Româna e citită cu voce românească (`lang.js`).
+- **Învățare**: modul de repetare la alegere + „Nu știu”; după o greșeală exercițiul revine în altă variantă (`pickVariant` în `gen.js`, `state.miss`); „Cuvinte de știut înainte”; recapitulare la 3 capitole; „Pot deja…” (`state.cando`).
+- **Conținut**: `texts3_<nivel>.js` (50 de dialoguri → 150 de texte), `phrases2.js` (+150 de fraze), 125 de perechi minimale, sarcina `sp-a2-4`.
+- **Aspect**: `js/look.js` + `css/look.css` (setările în `settings.look`, implicit `scene: '3d'`), seturi de pictograme `img/sets/*.json` (emoji fără desen → `LIKE` în look.js), rezerve `img/icons`. Orașe: Londra, Edinburgh, Cornwall, New York, San Francisco, Washington în `js/look/scene2d.js` (SVG) și `tools/scene3d.src.js` (three.js). După o schimbare în 3D: `npm i three esbuild` într-un folder temporar, apoi `esbuild scene3d.src.js --bundle --minify --format=esm --outfile=www/js/vendor/scene3d.js`.
+- **Felicitări** doar la 7/30/100/365 de zile și la primul examen trecut (`support.js`, `data/cheers.js`). **Ko-fi pregătit, inactiv**: se pornește punând linkul în `KOFI` din `data/support.js`; codurile în clar nu stau în repo.
+- Mesajul de bun venit de la prima pornire a fost scos; povestea e doar în „Despre aplicație”.
+- Teste UI: se adaugă la app.js, prin `page.route`, un `window.__go = (n, ...a) => go(eval(n), ...a)` și se parcurg toate ecranele.
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.

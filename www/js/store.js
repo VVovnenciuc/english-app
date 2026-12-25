@@ -9,13 +9,16 @@ const DEFAULTS = {
   chapters: {},     // chapterId -> {best, last} (test de capitol)
   days: {},         // 'YYYY-MM-DD' -> {time, rev, newc, ok, bad, steps:{}}
   mistakes: [],     // ultimele greșeli {t, q, given, exp, rule}
+  miss: {},         // cheia exercițiului greșit ultima dată -> momentul (la repetare se dă altă variantă)
+  cando: {},        // chapterId -> {index: 1}: lista „Pot deja…” bifată de om
   ai: { chat: [] },
-  game: { xp: 0, freezes: 0, freezeMark: '', badges: {}, perfect: 0, init: 0 }, // puncte, protecții de serie, insigne
+  game: { xp: 0, freezes: 0, freezeMark: '', badges: {}, perfect: 0, init: 0, cel: {}, celInit: 0, support: {} }, // puncte, protecții de serie, insigne
   settings: {
     newPerDay: 20,
     itShare: 25,        // % din cuvintele noi din domeniile bifate
     packs: {},          // domeniile de vocabular bifate: { it: true, med: true } (vocabularul general e mereu activ)
     domAsked: false,
+    reviewMode: 'cards', // repetarea cuvintelor: cards | type | mc | sentence | mix
     reviewDir: 'roen',
     variant: 'GB',      // engleza: GB (britanică) sau US (americană)
     variantAsked: false,
@@ -23,6 +26,7 @@ const DEFAULTS = {
     typingInReview: 35, // % din repetări puse ca tastare RO→DE
     autoAudio: true,
     ttsRate: 0.9,
+    look: { bg: 'live', color: 'negru', custom: '#7aa7e8', town: 1, scene: '3d', city: 'auto', weather: 'auto', time: 'auto', icons: 'glass', nav: 'island', nanim: 'ios' }, // aspectul (js/look.js)
     aiProvider: 'claude',
     aiKey: '',
     aiModel: '',
@@ -94,6 +98,17 @@ export function recordAttempt(rule, ok, info) {
   }
   save();
 }
+// Ține minte exact ce exercițiu a fost greșit; un răspuns corect îl scoate din listă.
+export function noteMiss(key, wrong) {
+  if (!key) return;
+  const m = state.miss;
+  if (!wrong) { if (m[key]) { delete m[key]; save(); } return; }
+  m[key] = Date.now();
+  const ks = Object.keys(m);
+  if (ks.length > 600) ks.sort((a, b) => m[a] - m[b]).slice(0, ks.length - 500).forEach((k) => delete m[k]);
+  save();
+}
+export const isMissed = (key) => !!state.miss[key];
 export function ruleAcc(rule) {
   const r = state.rules[rule];
   if (!r || !r.hist.length) return null;
@@ -164,15 +179,16 @@ export function readBackup(txt) {
   try { data = JSON.parse(t); } catch (e) { throw new Error(`Acesta nu e un backup VV English sau fișierul e incomplet (am citit ${t.length} de caractere${t[0] === '{' ? '' : ', alt tip de fișier'}).`); }
   if (isObj(data) && data.app && data.app !== APP_ID) throw new Error('Backupul e din altă aplicație.');
   const st = isObj(data) && data.app ? data.state : data;
-  const ok = isObj(st) && isObj(st.cards) && ['rules', 'lessons', 'chapters', 'days', 'game', 'settings'].every((k) => st[k] === undefined || isObj(st[k])) && (st.mistakes === undefined || Array.isArray(st.mistakes));
+  const ok = isObj(st) && isObj(st.cards) && ['rules', 'lessons', 'chapters', 'days', 'miss', 'cando', 'ai', 'game', 'settings'].every((k) => st[k] === undefined || isObj(st[k])) && (st.mistakes === undefined || Array.isArray(st.mistakes));
   if (!ok) throw new Error('Acesta nu e un backup VV English.');
   return { state: st, savedAt: (data.app && data.savedAt) || 0, words: Object.keys(st.cards).length, xp: st.game?.xp || 0, days: Object.values(st.days || {}).filter(isActive).length };
 }
 export function importData(txt) {
   const { state: data } = readBackup(txt);
-  const key = state.settings.aiKey;
-  state = merge(structuredClone(DEFAULTS), data);
-  if (!state.settings.aiKey) state.settings.aiKey = key;
-  save(true);
+  const next = merge(structuredClone(DEFAULTS), data);
+  if (!next.settings.aiKey) next.settings.aiKey = state.settings.aiKey;
+  // scrie întâi pe telefon: dacă nu încape, progresul de acum rămâne neatins
+  try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) { throw new Error('Backupul nu a putut fi scris pe telefon (nu mai e loc). Progresul de acum a rămas neschimbat.'); }
+  clearTimeout(saveTimer); state = next;
 }
 export function resetAll() { state = structuredClone(DEFAULTS); save(true); }

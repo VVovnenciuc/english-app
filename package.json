@@ -1,6 +1,6 @@
 {
   "name": "english-app",
-  "version": "1.0.24",
+  "version": "1.0.25",
   "private": true,
   "description": "VV English — engleză de la zero (A1–C1) pentru vorbitori de română",
   "scripts": {
@@ -15,7 +15,8 @@
     "@capacitor/cli": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "@capacitor/local-notifications": "^8.3.1",
-    "vv-backup-file": "file:plugins/backup-file"
+    "vv-backup-file": "file:plugins/backup-file",
+    "vv-voice-check": "file:plugins/voice-check"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5"
