@@ -13,6 +13,14 @@ export function dialogLines(text) {
 // textul fără numele vorbitorilor, rând cu rând
 export const plainLines = (text) => (dialogLines(text) || String(text || '').split('\n').map((x) => ({ text: x }))).map((x) => x.text);
 
+// Ascultarea din testul de plasare: propoziție cu propoziție, cu pauză între ele, mai rar la nivelurile mici.
+// li = nivelul (1 = A1 … 5 = C1); max = viteza din Setări, care nu e depășită; slow = „Mai rar”
+const TEST_RATE = [0.65, 0.7, 0.75, 0.8, 0.85];
+export function testSpeech(text, li, { max = 1, slow = false } = {}) {
+  const rate = Math.max(0.5, Math.min(max, TEST_RATE[li - 1] ?? 0.75) - (slow ? 0.15 : 0));
+  return String(text || '').split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter(Boolean).map((t) => ({ text: t, rate: +rate.toFixed(2), pause: slow ? 900 : 600 }));
+}
+
 const UNIT = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
 // 0–999999 în cuvinte, fără „and”; anii 1100–2099 (fără virgulă) pe perechi: 1995 = „nineteen ninety five”

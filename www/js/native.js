@@ -114,7 +114,8 @@ export async function englishVoices() {
     if (TTS) list = (await TTS.getSupportedVoices()).voices || [];
     else if ('speechSynthesis' in window) list = speechSynthesis.getVoices();
   } catch (e) { console.warn('voices', e); }
-  voiceCache = list.map((v, i) => ({ i, name: v.name || v.voiceURI || '', lang: v.lang || '', local: v.localService !== false }))
+  // pe Android `name` e doar limba („English United Kingdom”), la fel la toate vocile; numele propriu e în `voiceURI`
+  voiceCache = list.map((v, i) => ({ i, name: (TTS ? v.voiceURI || v.name : v.name || v.voiceURI) || '', lang: v.lang || '', local: v.localService !== false }))
     .filter((v) => /^en/i.test(v.lang));
   const mine = voiceCache.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(LANG.toLowerCase()));
   if (mine.length) voiceCache = mine;

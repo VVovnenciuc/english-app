@@ -162,6 +162,10 @@ Aplicație Android „VV English” (com.vvlearn.english), engleză A1→C1 pent
 - Mesajul de bun venit de la prima pornire a fost scos; povestea e doar în „Despre aplicație”.
 - Teste UI: se adaugă la app.js, prin `page.route`, un `window.__go = (n, ...a) => go(eval(n), ...a)` și se parcurg toate ecranele.
 
+## 1.0.26 — ascultarea din testul de plasare, mai rară și mai clară (cerută de Victor pe 2026-12-25)
+- `testSpeech` (speech.js) + `sayTest` (app.js): viteză pe nivel (A1 0,65 … C1 0,85, fără să treacă de cea din Setări), pauză între propoziții, 0,9 s înainte de prima redare; „Din nou” și „🐢 Mai rar”, câte o dată; probă de sunet înainte de test. Folosește Vocea 1, dacă e aleasă în Setări.
+- Reparat: pe Android toate vocile aveau același nume în Setări, deci alegerea vocii nu avea efect (`englishVoices` folosește acum `voiceURI`).
+
 ## Convenții de conținut
 - Vocabular: `engleză|pos, forme|română|ex|exRo|ex2|ex2Ro`; `#Temă` = temă; pos: n, v, adj, adv, prep, pron, conj, num, det, excl, phr, mod; forme: `pl. X`, `unc`, `pl`, `v, went, gone`.
 - Capitolele leagă temele de vocabular (după nume) și lecțiile; fiecare lecție într-un singur capitol, fiecare temă a nivelului într-un capitol.

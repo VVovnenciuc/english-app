@@ -5,7 +5,7 @@ import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, cloze
 import { createPlacement, MIN_Q, MAX_Q } from './placement.js';
 import { VARIANT } from './variant.js';
 import { speak, speakSeq, stopSpeech, englishVoices, canRecord, startRecording, stopRecording, playRecording, stopPlayback, canListen, checkRecording, listen, stopListening, keepAwake, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission, saveFile, openFile, onRestoredFile, whenNoVoice } from './native.js';
-import { compareSpeech, dialogLines, plainLines } from './speech.js';
+import { compareSpeech, dialogLines, plainLines, testSpeech } from './speech.js';
 import { TIPS, WEEK, HOURS } from '../data/tips.js';
 import { CONTACT, STORY, HOWTO, CREDITS } from '../data/about.js';
 import { count, compareScore, bestAndWorst, readiness, READY, daysAway, feedbackLink, period, accOf, accGain, wordsMonthAgo, duration } from './milestone.js';
@@ -241,7 +241,8 @@ function askItem(tok, item, prog) {
     const ans = $('#ans'); const fb = $('#fb');
     let finished = false;
     item._hinted = false;
-    if (item.sayFirst) (item.forceSay ? say : sayAuto)(item.sayFirst);
+    if (item.play) item.play();
+    else if (item.sayFirst) (item.forceSay ? say : sayAuto)(item.sayFirst);
 
     if (item.canPrev) bindNav(() => { if (!finished) { finished = true; done({ prev: true }); } }, null);
     const finish = (given, r) => {
@@ -2456,25 +2457,37 @@ async function selfGradeWriting(tok, W, text, nWords) {
 
 const PL_KIND = { g: 'Gramatică', v: 'Vocabular', r: 'Citire', l: 'Ascultare' };
 const PL_DONT = 'Nu știu 🤷';
+// Frazele de ascultat: rar și cu pauze, cu vocea 1 dacă e aleasă în Setări; lead = răgaz înainte, cât apare întrebarea
+async function sayTest(text, li, { slow = false, lead = 0 } = {}) {
+  const tok = navToken; const st = St.settings();
+  const voice = st.voiceA ? (await englishVoices()).find((v) => v.name === st.voiceA) || null : null;
+  if (tok !== navToken) return;
+  speakSeq([{ text: '', pause: lead }, ...testSpeech(text, li, { max: st.ttsRate || 0.9, slow }).map((x) => ({ ...x, voice }))]);
+}
 function placementItem(it) {
   const q = esc(it.q).replace(/_{3,}/g, '<span class="gap">_____</span>');
   const base = { t: 'mc', exam: true, fixedOrder: true, a: [it.a], opts: [...shuffle(it.opts), PL_DONT], tag: `🧭 ${PL_KIND[it.k]}` };
   if (it.k === 'r') return { ...base, q: `<div class="pltext">${esc(it.text)}</div><div class="plq">${q}</div>` };
-  if (it.k === 'l') return { ...base, q: `<button class="ghost plsay" data-say="${esc(it.audio)}">🔊 Ascultă din nou</button><div class="plq">${q}</div>`, sayFirst: it.audio, forceSay: true };
+  if (it.k === 'l') return { ...base, q: `<div class="row plsays"><button class="ghost plsay">🔊 Din nou</button><button class="ghost plsay" data-slow="1">🐢 Mai rar</button></div><div class="plq">${q}</div>`, play: () => sayTest(it.audio, it.li, { lead: 900 }) };
   return { ...base, q };
 }
 async function Placement() {
   setTitle('🧭 Test de plasare'); const tok = navToken;
   await screen(tok, `<div class="card"><h2>Test de plasare adaptiv</h2>
       <p>Între ${MIN_Q} și ${MAX_Q} de întrebări (~25 min): gramatică, vocabular și colocații, texte scurte de citit și fraze de ascultat. Începe pe la A2–B1; după un răspuns corect întrebările devin mai grele, după unul greșit mai ușoare. Testul se oprește când nivelul tău e clar.</p>
-      <p class="muted small">Fără feedback pe parcurs. Dacă nu știi, alege „Nu știu” — nu ghici, altfel rezultatul iese mai puțin exact. La ascultare fraza se citește o dată; o poți reasculta o singură dată.</p></div>
-    <button id="go" class="primary wide">Încep</button>`, (done) => { $('#go').onclick = () => done(); });
+      <p class="muted small">Fără feedback pe parcurs. Dacă nu știi, alege „Nu știu” — nu ghici, altfel rezultatul iese mai puțin exact. La ascultare fraza se citește o dată; o poți reasculta o dată normal și o dată mai rar.</p>
+      <button id="plt" class="ghost wide">🔊 Probă de sunet</button>
+      <p class="muted small">Dacă vocea nu se aude clar, alege alta la Setări → Audio → Vocea 1.</p></div>
+    <button id="go" class="primary wide">Încep</button>`, (done) => {
+    $('#plt').onclick = () => sayTest("Hello! My name is Emma. I'm from Canada and I work in a small bookshop.", 1);
+    $('#go').onclick = () => { stopSpeech(); done(); };
+  });
   const P = createPlacement(PLACEMENT);
   while (!P.done()) {
     const it = P.next(); if (!it) break;
     const n = P.st.n;
     const pr = askItem(tok, placementItem(it), { i: n, n: Math.max(MIN_Q, n + 1), label: '🧭 Test de plasare' });
-    const b = $('.plsay'); if (b) b.onclick = () => { say(b.dataset.say); b.disabled = true; };
+    $$('.plsay').forEach((b) => b.onclick = () => { b.disabled = true; sayTest(it.audio, it.li, { slow: !!b.dataset.slow }); });
     const r = await pr;
     stopSpeech();
     P.answer(it, r.res === 'ok');
@@ -3542,7 +3555,7 @@ function Settings(restoredText = null) {
       <h3>Audio</h3>
       <label class="chk"><input id="aa" type="checkbox" ${st.autoAudio !== false ? 'checked' : ''}> Pronunție automată</label>
       <label>Viteză voce <select id="rate">${[0.6, 0.75, 0.9, 1.0, 1.1].map((v) => `<option value="${v}" ${v === st.ttsRate ? 'selected' : ''}>${v}×</option>`).join('')}</select></label>
-      <label>Vocea 1 în dialoguri <select id="vA"><option value="">automat</option></select></label>
+      <label>Vocea 1 (dialoguri și testul de plasare) <select id="vA"><option value="">automat</option></select></label>
       <label>Vocea 2 în dialoguri <select id="vB"><option value="">automat</option></select></label>
       <div class="row"><button id="ttsd" class="ghost">🎭 Test dialog</button><button id="tts" class="ghost">🔊 Test engleză</button><button id="ttsro" class="ghost">🔊 Test română</button>${isNative ? '<button id="inst" class="ghost">Instalează voci</button>' : ''}</div>
       <p class="muted small">Dacă nu se aude nimic: Setări Android → Sistem → Limbi → Ieșire text-în-vorbire → descarcă limba engleză (${VARIANT === 'US' ? 'Statele Unite' : 'Regatul Unit'}) și limba română.</p>

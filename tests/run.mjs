@@ -333,6 +333,13 @@ console.log(`Generate OK: ${gens.length}`);
     if (p.k === 'l' && !p.audio) err('plasare: audio lipsă ' + p.id);
     if (/[{}|]/.test([p.q, p.text, p.audio, ...p.opts].join(' '))) err('plasare: marcaj GB/US rămas ' + p.id);
   }
+  // ascultarea: rar, propoziție cu propoziție, fără text pierdut, niciodată peste viteza din Setări
+  const { testSpeech } = await import('../www/js/speech.js');
+  for (const p of PLACEMENT.filter((x) => x.k === 'l')) {
+    const n = testSpeech(p.audio, p.li, { max: 0.9 }), s = testSpeech(p.audio, p.li, { max: 0.9, slow: true });
+    if (n.map((x) => x.text).join(' ') !== p.audio) err('plasare: audio împărțit greșit ' + p.id);
+    if (n.some((x) => x.rate > 0.85) || s[0].rate >= n[0].rate || testSpeech(p.audio, p.li, { max: 0.6 })[0].rate > 0.6) err('plasare: viteza vocii ' + p.id);
+  }
   // simulare: un elev „B1” și unul „C1” ajung aproape de nivelul lor, în 35–50 de întrebări
   let seed = 7; const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   for (const [t, want] of [[3.6, 'B1'], [5.8, 'C1'], [0.3, '< A1']]) {
